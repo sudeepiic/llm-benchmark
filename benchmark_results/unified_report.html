@@ -324,6 +324,60 @@
       padding: 10px 14px;
       font: inherit;
     }
+    .compare-metric-stack {
+      display: grid;
+      gap: 18px;
+    }
+    .compare-metric-section {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    .compare-metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .compare-metric-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .compare-metric-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .compare-model-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .compare-model-toggle {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+      line-height: 1.2;
+    }
+    .compare-model-toggle.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .compare-model-toggle-meta {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      opacity: 0.78;
+    }
     .learning-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -532,19 +586,11 @@
         <div class="section-head">
           <div>
             <h2>All-Model Comparison</h2>
-            <p class="lead">Pick one metric and compare every model that has data for it on a single graph.</p>
+            <p class="lead">Each metric stays on the page. Use the global model toggles here to show or hide models across every comparison graph in this tab.</p>
           </div>
         </div>
-        <div class="compare-controls">
-          <label for="compareMetricSelect">Metric</label>
-          <select id="compareMetricSelect" class="compare-select"></select>
-        </div>
-        <div id="compareMetricNote" class="note"></div>
-        <div class="chart-card" style="margin-top:18px;">
-          <h3 id="compareChartTitle">All-Model Comparison</h3>
-          <div class="chart-frame tall"><canvas id="allModelsCompareChart"></canvas></div>
-          <div id="allModelsCompareEmpty" class="empty-state" style="display:none;"></div>
-        </div>
+        <div id="compareModelToggles" class="compare-model-strip"></div>
+        <div id="compareMetricSections" class="compare-metric-stack"></div>
       </div>
     </div>
 
@@ -1301,16 +1347,16 @@
 
     let localAccuracyChart = null;
     let localLatencyChart = null;
-    let allModelsCompareChart = null;
     let suiteTpsChart = null;
     let suiteLatencyChart = null;
     let suiteReasoningChart = null;
+    let compareMetricCharts = [];
+    let compareSelectedModels = new Set();
 
     function resizeAllCharts() {
       [
         localAccuracyChart,
         localLatencyChart,
-        allModelsCompareChart,
         suiteTpsChart,
         suiteLatencyChart,
         suiteReasoningChart,
@@ -1319,6 +1365,7 @@
         explorerSuiteTpsChart,
         explorerSuiteLatencyChart
       ].filter(Boolean).forEach((chart) => chart.resize());
+      compareMetricCharts.forEach((chart) => chart && chart.resize());
       suiteBenchmarkCharts.forEach((chart) => chart.resize());
       explorerBenchmarkCharts.forEach((chart) => chart.resize());
     }
@@ -1334,7 +1381,7 @@
         suiteBenchmarkCharts = renderBenchmarkBlocks('suiteBenchmarkCharts', suiteBenchmarkData, 'suite-benchmark');
       }
       if (tabName === 'compare') {
-        renderAllModelsCompareChart();
+        renderAllCompareMetricSections();
       }
       requestAnimationFrame(() => resizeAllCharts());
     }
@@ -1797,48 +1844,120 @@
 
     const compareMetricOptions = buildCompareMetricOptions();
 
-    function renderAllModelsCompareChart() {
-      const select = document.getElementById('compareMetricSelect');
-      const note = document.getElementById('compareMetricNote');
-      const title = document.getElementById('compareChartTitle');
-      const option = compareMetricOptions[Number(select.value) || 0];
+    compareSelectedModels = new Set(
+      [...new Set(compareMetricOptions.flatMap((option) => option.rows.map((row) => row.label)))]
+    );
 
-      if (allModelsCompareChart) {
-        allModelsCompareChart.destroy();
-        allModelsCompareChart = null;
-      }
-
-      if (!option) {
-        setChartState(
-          'allModelsCompareChart',
-          'allModelsCompareEmpty',
-          false,
-          'No comparison metrics are available for this report.'
-        );
-        note.textContent = 'No comparison metrics are available for this report.';
-        title.textContent = 'All-Model Comparison';
+    function renderAllCompareMetricSections() {
+      renderCompareModelToggles();
+      const container = document.getElementById('compareMetricSections');
+      if (!compareMetricOptions.length) {
+        container.innerHTML = '<div class="empty-state">No comparison metrics are available for this report.</div>';
+        destroyChartList(compareMetricCharts);
+        compareMetricCharts = [];
         return;
       }
 
-      const sortedRows = [...option.rows].sort((a, b) =>
+      container.innerHTML = compareMetricOptions.map((option, index) => {
+        const rows = [...option.rows].sort((a, b) =>
+          option.better === 'lower' ? a.value - b.value : b.value - a.value
+        );
+        return `
+          <div class="compare-metric-section">
+            <div class="compare-metric-head">
+              <div>
+                <h3>${escapeHtml(option.label)}</h3>
+                <p id="compareMetricNote-${index}"></p>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-frame tall"><canvas id="compareMetricChart-${index}"></canvas></div>
+              <div id="compareMetricEmpty-${index}" class="empty-state" style="display:none;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      destroyChartList(compareMetricCharts);
+      compareMetricCharts = new Array(compareMetricOptions.length).fill(null);
+      compareMetricOptions.forEach((_, index) => renderCompareMetricChart(index));
+    }
+
+    function renderCompareModelToggles() {
+      const container = document.getElementById('compareModelToggles');
+      const modelRows = Array.from(
+        new Map(
+          compareMetricOptions
+            .flatMap((option) => option.rows)
+            .map((row) => [row.label, row])
+        ).values()
+      ).sort((a, b) => a.label.localeCompare(b.label));
+
+      if (!modelRows.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = modelRows.map((row) => `
+        <button
+          type="button"
+          class="compare-model-toggle${compareSelectedModels.has(row.label) ? ' active' : ''}"
+          data-compare-model="${escapeHtml(row.label)}"
+        >
+          ${escapeHtml(compactModelLabel(row.label))}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.compare-model-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+          const modelName = button.dataset.compareModel;
+          if (compareSelectedModels.has(modelName)) {
+            if (compareSelectedModels.size === 1) {
+              return;
+            }
+            compareSelectedModels.delete(modelName);
+          } else {
+            compareSelectedModels.add(modelName);
+          }
+          renderCompareModelToggles();
+          compareMetricOptions.forEach((_, index) => renderCompareMetricChart(index));
+        });
+      });
+    }
+
+    function renderCompareMetricChart(index) {
+      const option = compareMetricOptions[index];
+      const note = document.getElementById(`compareMetricNote-${index}`);
+
+      if (compareMetricCharts[index]) {
+        compareMetricCharts[index].destroy();
+        compareMetricCharts[index] = null;
+      }
+
+      if (!option) {
+        return;
+      }
+
+      const filteredRows = option.rows.filter((row) => compareSelectedModels.has(row.label));
+      const sortedRows = [...filteredRows].sort((a, b) =>
         option.better === 'lower' ? a.value - b.value : b.value - a.value
       );
-      const missingCount = Math.max(modelNames.length - sortedRows.length, 0);
+      const hiddenCount = option.rows.length - sortedRows.length;
 
       setChartState(
-        'allModelsCompareChart',
-        'allModelsCompareEmpty',
+        `compareMetricChart-${index}`,
+        `compareMetricEmpty-${index}`,
         sortedRows.length > 0,
-        `No model data is available for ${option.label}.`
+        `No models are currently selected for ${option.label}.`
       );
-      title.textContent = option.label;
-      note.textContent = `${option.note} Showing ${sortedRows.length} model${sortedRows.length === 1 ? '' : 's'}${missingCount ? `; ${missingCount} excluded because this metric has no data.` : '.'}`;
+
+      note.textContent = `${option.note} Showing ${sortedRows.length} of ${option.rows.length} model${option.rows.length === 1 ? '' : 's'}${hiddenCount ? `; ${hiddenCount} hidden.` : '.'}`;
 
       if (!sortedRows.length) {
         return;
       }
 
-      allModelsCompareChart = new Chart(document.getElementById('allModelsCompareChart'), {
+      compareMetricCharts[index] = new Chart(document.getElementById(`compareMetricChart-${index}`), {
         type: 'bar',
         data: {
           labels: sortedRows.map((row) => compactModelLabel(row.label)),
@@ -2441,11 +2560,6 @@
     document.querySelectorAll('.model-tab').forEach((button) => {
       button.addEventListener('click', () => renderModelExplorer(button.dataset.model));
     });
-    const compareMetricSelect = document.getElementById('compareMetricSelect');
-    compareMetricSelect.innerHTML = compareMetricOptions.length
-      ? compareMetricOptions.map((option, index) => `<option value="${index}">${escapeHtml(option.label)}</option>`).join('')
-      : '<option value="0">No metrics available</option>';
-    compareMetricSelect.addEventListener('change', renderAllModelsCompareChart);
     window.addEventListener('resize', () => resizeAllCharts());
     activateTab('overview');
   </script>
