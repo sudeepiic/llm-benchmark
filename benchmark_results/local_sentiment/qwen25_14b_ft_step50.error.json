@@ -1,0 +1,6 @@
+{
+  "model_id": "qwen25_14b_ft_step50",
+  "label": "Qwen2.5-14B Fine-Tuned Step-50",
+  "timestamp": "2026-03-20T13:04:52.506657",
+  "error": "OSError(\"Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/syd/qwen25_14b_real_estate_lora_step50'. Use `repo_type` argument if needed.\")"
+}

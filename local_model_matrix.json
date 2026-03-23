@@ -1,0 +1,127 @@
+[
+  {
+    "id": "qwen25_7b_base",
+    "label": "Qwen2.5-7B Base",
+    "family": "qwen25_7b",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+    "load_in_4bit": true,
+    "notes": "Strong baseline for instruction following."
+  },
+  {
+    "id": "qwen25_7b_ft",
+    "label": "Qwen2.5-7B Fine-Tuned",
+    "family": "qwen25_7b",
+    "kind": "adapter",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_source": "/home/syd/qwen_real_estate_lora",
+    "adapter_dir": "/home/syd/qwen_real_estate_lora",
+    "load_in_4bit": true,
+    "notes": "Legacy LoRA trained on the real-estate dataset."
+  },
+  {
+    "id": "deepseek_r1_7b_base",
+    "label": "DeepSeek-R1-Distill-Qwen-7B Base",
+    "family": "deepseek_r1_7b",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+    "load_in_4bit": true,
+    "notes": "Reasoning-heavy baseline; may over-answer."
+  },
+  {
+    "id": "deepseek_r1_7b_ft",
+    "label": "DeepSeek-R1-Distill-Qwen-7B Fine-Tuned",
+    "family": "deepseek_r1_7b",
+    "kind": "adapter",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+    "tokenizer_source": "/home/syd/deepseek_real_estate_lora",
+    "adapter_dir": "/home/syd/deepseek_real_estate_lora",
+    "load_in_4bit": true,
+    "notes": "Legacy LoRA trained on the real-estate dataset."
+  },
+  {
+    "id": "qwen35_9b_base",
+    "label": "Qwen3.5-9B Base",
+    "family": "qwen35_9b",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--Qwen3.5-9B/snapshots/2da3e7c54ea56d5e12f44d81f16a763234b4e832",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--unsloth--Qwen3.5-9B/snapshots/2da3e7c54ea56d5e12f44d81f16a763234b4e832",
+    "load_in_4bit": true,
+    "notes": "Current main baseline."
+  },
+  {
+    "id": "qwen35_9b_ft",
+    "label": "Qwen3.5-9B Fine-Tuned",
+    "family": "qwen35_9b",
+    "kind": "adapter",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--Qwen3.5-9B/snapshots/2da3e7c54ea56d5e12f44d81f16a763234b4e832",
+    "tokenizer_source": "/home/syd/qwen35_9b_real_estate_lora",
+    "adapter_dir": "/home/syd/qwen35_9b_real_estate_lora",
+    "load_in_4bit": false,
+    "notes": "Latest completed fine-tune; PEFT load may warn on missing keys."
+  },
+  {
+    "id": "qwen25_14b_awq_base",
+    "label": "Qwen2.5-14B-Instruct-AWQ Base",
+    "family": "qwen25_14b",
+    "kind": "base",
+    "base_model": "/home/syd/models/Qwen2.5-14B-Instruct-AWQ",
+    "tokenizer_source": "/home/syd/models/Qwen2.5-14B-Instruct-AWQ",
+    "load_in_4bit": false,
+    "notes": "Best local larger Qwen baseline likely worth fine-tuning next."
+  },
+  {
+    "id": "qwen25_14b_unsloth_base",
+    "label": "Qwen2.5-14B Unsloth 4bit Base",
+    "family": "qwen25_14b",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--qwen2.5-14b-instruct-unsloth-bnb-4bit/snapshots/f38e4535425655bdf439dd8f47be11a9157081b1",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--unsloth--qwen2.5-14b-instruct-unsloth-bnb-4bit/snapshots/f38e4535425655bdf439dd8f47be11a9157081b1",
+    "load_in_4bit": false,
+    "notes": "Most practical local 14B training/inference candidate."
+  },
+  {
+    "id": "qwen25_14b_ft",
+    "label": "Qwen2.5-14B Fine-Tuned",
+    "family": "qwen25_14b",
+    "kind": "adapter",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--qwen2.5-14b-instruct-unsloth-bnb-4bit/snapshots/f38e4535425655bdf439dd8f47be11a9157081b1",
+    "tokenizer_source": "/home/syd/qwen25_14b_real_estate_lora",
+    "adapter_dir": "/home/syd/qwen25_14b_real_estate_lora",
+    "load_in_4bit": false,
+    "notes": "Current 14B Unsloth LoRA run on the real-estate dataset."
+  },
+  {
+    "id": "qwen25_14b_ft_step50",
+    "label": "Qwen2.5-14B Fine-Tuned Step-50",
+    "family": "qwen25_14b",
+    "kind": "adapter",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--qwen2.5-14b-instruct-unsloth-bnb-4bit/snapshots/f38e4535425655bdf439dd8f47be11a9157081b1",
+    "tokenizer_source": "/home/syd/qwen25_14b_real_estate_lora_step50",
+    "adapter_dir": "/home/syd/qwen25_14b_real_estate_lora_step50",
+    "load_in_4bit": false,
+    "notes": "Short 50-step recovery run to benchmark the best early-training regime."
+  },
+  {
+    "id": "qwen3_30b_a3b_base",
+    "label": "Qwen3-30B-A3B Base",
+    "family": "qwen3_30b_a3b",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen3-30B-A3B/snapshots/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen3-30B-A3B/snapshots/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+    "load_in_4bit": false,
+    "notes": "High-upside MoE baseline; may hit memory/runtime limits."
+  },
+  {
+    "id": "phi4_base",
+    "label": "Phi-4 Reasoning+ 4bit Base",
+    "family": "phi4",
+    "kind": "base",
+    "base_model": "/home/syd/.cache/huggingface/hub/models--unsloth--Phi-4-reasoning-plus-unsloth-bnb-4bit/snapshots/dea1b859b766661386945670477d27eeac52ff52",
+    "tokenizer_source": "/home/syd/.cache/huggingface/hub/models--unsloth--Phi-4-reasoning-plus-unsloth-bnb-4bit/snapshots/dea1b859b766661386945670477d27eeac52ff52",
+    "load_in_4bit": true,
+    "notes": "Uses the cached Unsloth Phi-4 reasoning 4bit snapshot that is present locally."
+  }
+]

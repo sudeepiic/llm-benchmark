@@ -1,0 +1,31 @@
+[
+  {
+    "test_name": "Single Q&A Performance",
+    "model": "/home/syd/.cache/huggingface/hub/models--unsloth--qwen2.5-14b-instruct-unsloth-bnb-4bit/snapshots/f38e4535425655bdf439dd8f47be11a9157081b1",
+    "timestamp": "2026-03-21T00:12:54.949449",
+    "concurrency": 1,
+    "context_length": 0,
+    "total_requests": 50,
+    "successful_requests": 50,
+    "failed_requests": 0,
+    "total_input_tokens": 1790,
+    "total_output_tokens": 10331,
+    "total_time_seconds": 317.150443,
+    "requests_per_second": 0.15765388667610974,
+    "tokens_per_second": 38.218455208022526,
+    "input_tps": 5.644009143004729,
+    "output_tps": 32.574446065017796,
+    "latency_mean_ms": 6437.360735120005,
+    "latency_median_ms": 6900.140467000028,
+    "latency_p95_ms": 9431.574823999996,
+    "latency_p99_ms": 9495.126818000017,
+    "ttft_mean_ms": 6437.360735120005,
+    "ttft_median_ms": 6900.140467000028,
+    "ttft_p95_ms": 9431.574823999996,
+    "tpot_mean_ms": 33.10171400769478,
+    "tpot_median_ms": 33.54664540234364,
+    "gpu_utilization": 46.0,
+    "gpu_memory_used_gb": 30.5498046875,
+    "error_messages": []
+  }
+]

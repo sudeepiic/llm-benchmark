@@ -1,0 +1,187 @@
+{
+  "model": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "test_name": "Concurrency vs Context Length",
+  "timestamp": "2026-03-20T14:39:48.974677",
+  "detailed_io": [
+    {
+      "request_id": 1,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens for benchmarking purposes.\n2. **Benchmarking**: Performance of language models is typically measured in tokens per second for both input processing and output generation.\n3. **Context Length**: Context length significantly impacts both latency and throughput in language models.",
+      "output_tokens": 84,
+      "latency_ms": 998.22
+    },
+    {
+      "request_id": 3,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The text discusses the use of the sentence \"The quick brown fox jumps over the lazy dog\" as a benchmark for measuring the performance of language models. Specifically, it highlights that:\n\n1. **Benchmarking Sentence**: The sentence is used to generate context tokens for benchmarking purposes.\n2. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n3. **Context Length Impact**: Context length significantly affects both latency (response time) and throughput (amount of work done per unit time).\n\nThese points emphasize the importance of context length in evaluating language model performance.",
+      "output_tokens": 123,
+      "latency_ms": 1453.65
+    },
+    {
+      "request_id": 5,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The text provides several key points about language model benchmarking:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence to generate context tokens for benchmarking purposes.\n\n2. **Benchmarking Purpose**: This sentence is utilized to measure the performance of language models in terms of tokens processed per second, both for input processing and output generation.\n\n3. **Performance Measurement**: Language model performance is typically evaluated by measuring the number of tokens processed per second.\n\n4. **Context Length Impact**: The length of the context (i.e., the amount of text) has a significant impact on both latency (delay or response time) and throughput (amount of data processed per unit of time).\n\nThese points highlight the importance of context length in evaluating the efficiency and effectiveness of language models.",
+      "output_tokens": 165,
+      "latency_ms": 1953.09
+    },
+    {
+      "request_id": 2,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The text contains repeated sentences that describe the use of a sample sentence (\"The quick brown fox jumps over the lazy dog\") for benchmarking purposes, specifically for generating context tokens. Key points include:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a reference sentence for generating context tokens.\n2. **Benchmarking**: This sentence is used to benchmark the performance of language models.\n3. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n4. **Context Length Impact**: The length of the context significantly affects both latency (time delay) and throughput (amount of data processed per unit time).\n\nThe repetition in the text suggests multiple instances of the same content, which might be intended for emphasis or redundancy in testing scenarios.",
+      "output_tokens": 166,
+      "latency_ms": 1950.4
+    },
+    {
+      "request_id": 4,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Benchmarking Sentence**: The sentence \"The quick brown fox jumps over the lazy dog\" is used as a sample for generating context tokens to benchmark the performance of language models.\n2. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n3. **Context Length Impact**: The length of the context significantly affects both latency (time taken to process or generate output) and throughput (amount of data processed per unit time).",
+      "output_tokens": 106,
+      "latency_ms": 1257.95
+    },
+    {
+      "request_id": 6,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 2,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sentence Used for Benchmarking**: The sentence \"The quick brown fox jumps over the lazy dog\" is used as a sample for generating context tokens to benchmark the performance of language models.\n\n2. **Performance Measurement**: The performance of language models is typically measured in tokens per second for both input processing and output generation.\n\n3. **Impact of Context Length**: Context length significantly affects both latency (delay in response) and throughput (amount of data processed per unit time).\n\nThese points emphasize the importance of context length in evaluating and optimizing language model performance.",
+      "output_tokens": 120,
+      "latency_ms": 1408.56
+    },
+    {
+      "request_id": 2,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens.\n2. **Benchmarking Purpose**: This sentence is used for benchmarking the performance of language models.\n3. **Performance Metrics**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n4. **Context Length Impact**: Context length significantly affects both latency and throughput.\n\nThese points highlight the use of a standard sentence for benchmarking, the measurement units used to evaluate language models, and the importance of context length in performance metrics.",
+      "output_tokens": 129,
+      "latency_ms": 1523.69
+    },
+    {
+      "request_id": 6,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sentence Usage**: The sentence \"The quick brown fox jumps over the lazy dog\" is used as a benchmark to generate context tokens.\n2. **Benchmarking Purpose**: This sentence serves to test and measure the performance of language models.\n3. **Performance Metrics**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n4. **Context Length Impact**: The length of the context (i.e., the number of tokens) significantly affects both latency and throughput.\n\nThese points highlight the use of a standard sentence for benchmarking, the metrics used to evaluate language models, and how context length influences performance.",
+      "output_tokens": 138,
+      "latency_ms": 1633.15
+    },
+    {
+      "request_id": 10,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the provided text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens.\n2. **Benchmarking Purpose**: This sentence is used for benchmarking purposes to measure the performance of language models.\n3. **Performance Measurement**: Language model performance is typically measured in tokens per second, including both input processing and output generation.\n4. **Context Length Impact**: Context length significantly affects both latency and throughput.\n\nThese points highlight the use of a standard sentence for benchmarking, the metric for measuring performance, and the impact of context length on model performance.",
+      "output_tokens": 131,
+      "latency_ms": 1540.16
+    },
+    {
+      "request_id": 1,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the provided text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens.\n2. **Benchmarking Purpose**: This sentence is utilized for benchmarking the performance of language models.\n3. **Performance Metrics**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n4. **Context Length Impact**: The length of the context significantly affects both latency (time delay) and throughput (amount of data processed per unit time).\n\nThese points highlight the importance of context length in evaluating language model performance.",
+      "output_tokens": 127,
+      "latency_ms": 1508.31
+    },
+    {
+      "request_id": 5,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The text discusses the use of a sample sentence, \"The quick brown fox jumps over the lazy dog,\" for benchmarking purposes in language model performance testing. Key points include:\n\n1. **Benchmarking Sentence**: The sentence is used to generate context tokens for evaluating language models.\n2. **Performance Metrics**: Language model performance is measured in tokens per second for both input processing and output generation.\n3. **Context Length Impact**: The length of the context significantly affects both latency (the time taken to process the input) and throughput (the number of tokens processed per second).\n\nThese points highlight the importance of context length in assessing the efficiency of language models.",
+      "output_tokens": 131,
+      "latency_ms": 1553.0
+    },
+    {
+      "request_id": 9,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Benchmarking Sentence**: The sentence \"The quick brown fox jumps over the lazy dog\" is used for generating context tokens to benchmark the performance of language models.\n2. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n3. **Context Length Impact**: Context length significantly affects both latency (delay) and throughput (amount of data processed per unit time).\n\nThese points highlight the use of a specific sentence for benchmarking, the metric for measuring performance, and the importance of context length in determining model efficiency.",
+      "output_tokens": 124,
+      "latency_ms": 1470.79
+    },
+    {
+      "request_id": 3,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the provided text are:\n\n1. **Benchmarking Sentence**: The sentence \"The quick brown fox jumps over the lazy dog\" is used as a context for generating tokens to benchmark the performance of language models.\n\n2. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n\n3. **Context Length Impact**: Context length significantly affects both latency (delay) and throughput (amount of data processed per unit time).\n\nThese points highlight the use of a standard sentence for benchmarking, the metric used to measure language model performance, and the importance of context length on model performance metrics.",
+      "output_tokens": 130,
+      "latency_ms": 1532.55
+    },
+    {
+      "request_id": 8,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sentence Usage**: The sentence \"The quick brown fox jumps over the lazy dog\" is used as a sample for generating context tokens to benchmark language model performance.\n\n2. **Benchmarking Purpose**: This sentence helps in measuring how well language models process and generate text, specifically in terms of tokens per second.\n\n3. **Performance Metrics**: Language model performance is typically evaluated using tokens per second for both input processing and output generation.\n\n4. **Context Length Impact**: The length of the context (i.e., the amount of text processed at once) significantly affects both latency (the time taken to process or generate text) and throughput (the rate at which text can be processed or generated).\n\n5. **Repetition**: The sentence is repeated multiple times, which might be intended to emphasize its importance or to test consistency across multiple iterations.",
+      "output_tokens": 177,
+      "latency_ms": 2080.66
+    },
+    {
+      "request_id": 12,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Benchmarking Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens to benchmark the performance of language models.\n\n2. **Performance Measurement**: The performance of language models is typically measured in tokens per second, which includes both input processing and output generation.\n\n3. **Context Length Impact**: Context length significantly affects both latency (the time taken to process or generate tokens) and throughput (the number of tokens processed or generated per second).\n\nThese points emphasize the use of a standard sentence for benchmarking and highlight how context length influences model performance metrics.",
+      "output_tokens": 131,
+      "latency_ms": 1550.24
+    },
+    {
+      "request_id": 4,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the provided text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens.\n2. **Benchmarking**: This sentence is used for benchmarking purposes to measure the performance of language models.\n3. **Performance Metrics**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n4. **Context Length**: Context length significantly affects both latency (time taken to process) and throughput (number of tokens processed per second).\n\nThese points highlight the use of a standard sentence for benchmarking and the importance of context length in evaluating language model performance.",
+      "output_tokens": 136,
+      "latency_ms": 1600.48
+    },
+    {
+      "request_id": 7,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens in benchmarking.\n2. **Benchmarking Purpose**: This sentence is used to measure the performance of language models in terms of tokens per second for both input processing and output generation.\n3. **Performance Measurement**: Language model performance is evaluated based on tokens processed per second.\n4. **Context Length Impact**: The length of the context significantly affects both latency (time taken to process) and throughput (amount of data processed per unit time).\n\nThese points highlight the importance of context length in evaluating the efficiency and effectiveness of language models.",
+      "output_tokens": 141,
+      "latency_ms": 1670.55
+    },
+    {
+      "request_id": 11,
+      "test_name": "Concurrency vs Context Length",
+      "concurrency": 4,
+      "context_length": 145,
+      "input": "The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performance of language \n    models is typically measured in tokens per second for both input processing and \n    output generation. Context length significantly impacts both latency and throughput.\n    \n    The quick brown fox jumps over the lazy dog. This is a sample sentence used for \n    generating context tokens for benchmarking purposes. The performa\\n\\nPlease summarize the key points from the text above.",
+      "output": "The key points from the provided text are:\n\n1. **Sample Sentence**: \"The quick brown fox jumps over the lazy dog\" is used as a sample sentence for generating context tokens to benchmark language model performance.\n\n2. **Benchmarking Purpose**: This sentence serves as a context for measuring how well language models process and generate tokens.\n\n3. **Performance Measurement**: Language model performance is typically measured in tokens per second for both input processing and output generation.\n\n4. **Context Length Impact**: The length of the context (i.e., the number of tokens) significantly affects both latency (delay in response time) and throughput (number of tokens processed or generated per unit time).\n\nThese points highlight the importance of context length in evaluating the efficiency and effectiveness of language models.",
+      "output_tokens": 153,
+      "latency_ms": 1808.41
+    }
+  ]
+}

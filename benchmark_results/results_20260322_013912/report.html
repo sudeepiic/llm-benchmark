@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vLLM Benchmark Report - /home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 40px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .metric { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #007bff; }
+        .metric-label { color: #666; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .chart-container { margin: 30px 0; }
+        .test-section { margin: 40px 0; padding: 20px; background: #fafafa; border-radius: 8px; }
+        .timestamp { color: #888; font-size: 0.9em; }
+        .io-samples { margin: 20px 0; }
+        .io-sample { background: white; border: 1px solid #e0e0e0; border-radius: 6px; margin: 15px 0; padding: 15px; }
+        .io-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        .io-badge { background: #007bff; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+        .io-metric { color: #666; font-size: 0.9em; }
+        .io-content { }
+        .io-input { margin-bottom: 12px; }
+        .io-output { }
+        .io-input strong, .io-output strong { display: block; margin-bottom: 6px; color: #333; }
+        .io-input p { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; }
+        .io-output p { background: #e8f5e9; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 vLLM Benchmark Report</h1>
+        <p class="timestamp">Generated: 2026-03-22 01:40:30</p>
+        <p><strong>Model:</strong> /home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf</p>
+        
+        <h2>📊 Summary</h2>
+        <div class="summary">
+            <div class="metric">
+                <div class="metric-value">89</div>
+                <div class="metric-label">Test Runs</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0.0</div>
+                <div class="metric-label">Max TPS</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0.0</div>
+                <div class="metric-label">Min Median Latency (ms)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">18.0%</div>
+                <div class="metric-label">Max GPU Util</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency vs Context Length</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>8.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>8.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>12.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>14.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>6.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>14.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>14.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>6.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>12.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>14.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>145</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>16.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>289</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>577</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>1150</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>6.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>2297</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>4591</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>12.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>9180</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency Scaling</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>8.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Multi-turn Conversation</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>4.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>12.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>8.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>6.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>7.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>4.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>4.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>15.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>1.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>9.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>1.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>12.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>2.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>1</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>13.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>3</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>5</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>1.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>10</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>15</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>20</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>10.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Reasoning Benchmark</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>4.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>4.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>18.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>3.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Reasoning Benchmark</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3.22ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Solve this carefully and return only the final answer in the form &quot;FINAL: &lt;value&gt;&quot;.
+A bakery sells muffins in boxes of 6 and 8.
+A customer buys 3 boxes of 6 and 2 boxes of 8.
+She gives 10 muffins away.
+How many muffins does she have left?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 1.56ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Solve this word problem and return only &quot;FINAL: &lt;value&gt;&quot;.
+A train travels 180 km in 3 hours, then 140 km in 2 hours.
+What is the average speed over the whole trip in km/h?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 1.51ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Answer with only &quot;FINAL: &lt;letter&gt;&quot;.
+Three boxes are labeled:
+A: &quot;Gold is in box A&quot;
+B: &quot;Gold is not in box B&quot;
+C: &quot;Gold is in box A&quot;
+Exactly one statement is true.
+Which box contains the gold? (A, B, or C)</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 1.8ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Return only &quot;FINAL: &lt;day&gt;&quot;.
+If yesterday was two days before Thursday, what day is today?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 1.56ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Work step by step internally, but output only &quot;FINAL: &lt;value&gt;&quot;.
+Start with 3.
+Double it.
+Add 7.
+Divide by 2.
+Subtract 1.
+What is the final result?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 1.88ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Output only &quot;FINAL: &lt;value&gt;&quot;.
+In a group of 14 people, 5 are engineers and 4 are designers.
+The rest are analysts.
+How many analysts are there?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 1.67ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How many r&#x27;s are in the word &quot;strawberry&quot;?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 1.43ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;I really liked the product, but I&#x27;d have to think twice before spending that much right now.&quot;
+Question: What issue does this sentence most likely indicate?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 1.43ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;For companies our size, something in this price range is difficult to justify.&quot;
+Question: Identify the underlying concern expressed in this statement.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 1.63ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;The product itself seems good, but between the subscription fee and the onboarding time, it&#x27;s a bit of a commitment.&quot;
+Question: What issues are being suggested here?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Single Q&A Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>0.0</td>
+                        <td>5.0</td>
+                        <td>0.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <h2>📉 Performance Charts</h2>
+        <div class="chart-container">
+            <canvas id="tpsChart" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="latencyChart" width="400" height="200"></canvas>
+        </div>
+        
+        <script>
+            const data = [{"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:20.720081", "concurrency": 2, "context_length": 145, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.527518834998773, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 8.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:21.318686", "concurrency": 4, "context_length": 145, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5313482400015346, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:21.920805", "concurrency": 6, "context_length": 145, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5307883839996066, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:22.538633", "concurrency": 10, "context_length": 145, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5477092959990841, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:23.184540", "concurrency": 20, "context_length": 145, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5488066550024087, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 12.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:23.821906", "concurrency": 30, "context_length": 145, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5648230779988808, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 16.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:24.433249", "concurrency": 2, "context_length": 289, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5284789759971318, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 8.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:25.036876", "concurrency": 4, "context_length": 289, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5292669059999753, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:25.649552", "concurrency": 6, "context_length": 289, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5327146909985458, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 14.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:26.268976", "concurrency": 10, "context_length": 289, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5463336770044407, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 14.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:26.890699", "concurrency": 20, "context_length": 289, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5451315760001307, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:27.522128", "concurrency": 30, "context_length": 289, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5565307610013406, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:28.125550", "concurrency": 2, "context_length": 577, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5244951199929346, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:28.736019", "concurrency": 4, "context_length": 577, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5305913720003446, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:29.340585", "concurrency": 6, "context_length": 577, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5297017140037497, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:29.946141", "concurrency": 10, "context_length": 577, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.537960171001032, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 14.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:30.567062", "concurrency": 20, "context_length": 577, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5499869620034588, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:31.182734", "concurrency": 30, "context_length": 577, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5521734550056863, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:31.780341", "concurrency": 2, "context_length": 1150, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5253895140049281, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:32.387491", "concurrency": 4, "context_length": 1150, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5316344630045933, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:32.988124", "concurrency": 6, "context_length": 1150, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5319082339992747, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:31.098731", "concurrency": 10, "context_length": 1150, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5359789850044763, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:31.716025", "concurrency": 20, "context_length": 1150, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5475312580019818, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:32.355190", "concurrency": 30, "context_length": 1150, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5579757630039239, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 6.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:32.957700", "concurrency": 2, "context_length": 2297, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5247660109962453, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:33.565308", "concurrency": 4, "context_length": 2297, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.529269070000737, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:34.176380", "concurrency": 6, "context_length": 2297, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5380935699940892, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:34.779696", "concurrency": 10, "context_length": 2297, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5382679860049393, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:35.399943", "concurrency": 20, "context_length": 2297, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5557784849952441, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:36.018438", "concurrency": 30, "context_length": 2297, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5557611749973148, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:36.630417", "concurrency": 2, "context_length": 4591, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5288219249996473, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:37.225798", "concurrency": 4, "context_length": 4591, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5294214179957635, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:37.844673", "concurrency": 6, "context_length": 4591, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5444033080057125, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 6.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:38.464333", "concurrency": 10, "context_length": 4591, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5398644820015761, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 6.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:39.085374", "concurrency": 20, "context_length": 4591, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5531897830005619, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:39.725389", "concurrency": 30, "context_length": 4591, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5602782450005179, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 12.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:40.331979", "concurrency": 2, "context_length": 9180, "total_requests": 20, "successful_requests": 0, "failed_requests": 20, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5264118740014965, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 12.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:40.928973", "concurrency": 4, "context_length": 9180, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5309041900036391, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:41.539904", "concurrency": 6, "context_length": 9180, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5385935849990346, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:42.154036", "concurrency": 10, "context_length": 9180, "total_requests": 100, "successful_requests": 0, "failed_requests": 100, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5374010150044342, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:42.789971", "concurrency": 20, "context_length": 9180, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5584057750020293, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 14.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:43.434172", "concurrency": 30, "context_length": 9180, "total_requests": 300, "successful_requests": 0, "failed_requests": 300, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.5664494509983342, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:14.277367", "concurrency": 2, "context_length": 0, "total_requests": 40, "successful_requests": 0, "failed_requests": 40, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.044601542998862, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:15.413069", "concurrency": 4, "context_length": 0, "total_requests": 80, "successful_requests": 0, "failed_requests": 80, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0552763509986107, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 8.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:16.561457", "concurrency": 6, "context_length": 0, "total_requests": 120, "successful_requests": 0, "failed_requests": 120, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0604819729996962, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:17.710475", "concurrency": 10, "context_length": 0, "total_requests": 200, "successful_requests": 0, "failed_requests": 200, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0729698269933579, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:18.871426", "concurrency": 20, "context_length": 0, "total_requests": 400, "successful_requests": 0, "failed_requests": 400, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0864158160038642, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:20.020300", "concurrency": 30, "context_length": 0, "total_requests": 600, "successful_requests": 0, "failed_requests": 600, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0767786059950595, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:46.383083", "concurrency": 2, "context_length": 1, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.785886729005142, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:47.837402", "concurrency": 4, "context_length": 1, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.390935007002554, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:48.887692", "concurrency": 6, "context_length": 1, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.9703412379967631, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 4.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:49.623686", "concurrency": 10, "context_length": 1, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.6664143340021838, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:50.046442", "concurrency": 20, "context_length": 1, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.34645340900169685, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:50.363032", "concurrency": 30, "context_length": 1, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.24555574000260094, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:53.237634", "concurrency": 2, "context_length": 3, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.795493229998101, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:54.702745", "concurrency": 4, "context_length": 3, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.4003316439993796, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:55.740441", "concurrency": 6, "context_length": 3, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.97109656399698, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 4.0, "gpu_memory_used_gb": 17.3603515625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:56.470525", "concurrency": 10, "context_length": 3, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.6608871310018003, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:56.884361", "concurrency": 20, "context_length": 3, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.34429760199418524, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:57.211984", "concurrency": 30, "context_length": 3, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.2480845909958589, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:00.042977", "concurrency": 2, "context_length": 5, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.7547038800039445, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:01.502194", "concurrency": 4, "context_length": 5, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.376671301004535, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 6.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:02.530885", "concurrency": 6, "context_length": 5, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.9524524949956685, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:00.654142", "concurrency": 10, "context_length": 5, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.6514993509990745, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 1.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:01.060801", "concurrency": 20, "context_length": 5, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.33839140299824066, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 1.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:01.394903", "concurrency": 30, "context_length": 5, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.23454868399858242, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 1.0, "gpu_memory_used_gb": 17.3564453125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:04.223306", "concurrency": 2, "context_length": 10, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.7497443050015136, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 4.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:05.693301", "concurrency": 4, "context_length": 10, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.3865111889972468, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:06.824275", "concurrency": 6, "context_length": 10, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.0623851159980404, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:07.553238", "concurrency": 10, "context_length": 10, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.6556540390010923, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:07.974721", "concurrency": 20, "context_length": 10, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.34755541799677303, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 12.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:08.300918", "concurrency": 30, "context_length": 10, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.24507966999954078, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:11.123193", "concurrency": 2, "context_length": 15, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.752560316999734, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 12.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:12.573908", "concurrency": 4, "context_length": 15, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.3792984719984815, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:13.623094", "concurrency": 6, "context_length": 15, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.9710623179998947, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:14.354950", "concurrency": 10, "context_length": 15, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.669604654001887, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:14.777765", "concurrency": 20, "context_length": 15, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.3536090380002861, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 2.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:15.084349", "concurrency": 30, "context_length": 15, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.23790446899511153, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:17.954036", "concurrency": 2, "context_length": 20, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.7871481589972973, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 8.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:19.448220", "concurrency": 4, "context_length": 20, "total_requests": 52, "successful_requests": 0, "failed_requests": 52, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.402386697998736, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 7.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:20.505620", "concurrency": 6, "context_length": 20, "total_requests": 54, "successful_requests": 0, "failed_requests": 54, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.9841454350025742, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 15.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:21.244115", "concurrency": 10, "context_length": 20, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.6604760779955541, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 9.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:21.669210", "concurrency": 20, "context_length": 20, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.34386538399849087, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 13.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:22.026050", "concurrency": 30, "context_length": 20, "total_requests": 60, "successful_requests": 0, "failed_requests": 60, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.2490196839935379, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 10.0, "gpu_memory_used_gb": 17.3349609375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:27.815276", "concurrency": 1, "context_length": 0, "total_requests": 105, "successful_requests": 0, "failed_requests": 105, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 5.489704947998689, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 4.0, "gpu_memory_used_gb": 17.392578125, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:30.717117", "concurrency": 2, "context_length": 0, "total_requests": 105, "successful_requests": 0, "failed_requests": 105, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 2.7701202820026083, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 4.0, "gpu_memory_used_gb": 17.3935546875, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:32.238678", "concurrency": 4, "context_length": 0, "total_requests": 105, "successful_requests": 0, "failed_requests": 105, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 1.4150365000023157, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 18.0, "gpu_memory_used_gb": 17.3955078125, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:40:30.552097", "concurrency": 8, "context_length": 0, "total_requests": 105, "successful_requests": 0, "failed_requests": 105, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.7455268960038666, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 3.0, "gpu_memory_used_gb": 17.39453125, "error_messages": []}, {"test_name": "Single Q&A Performance", "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf", "timestamp": "2026-03-22T01:39:13.078854", "concurrency": 1, "context_length": 0, "total_requests": 50, "successful_requests": 0, "failed_requests": 50, "total_input_tokens": 0, "total_output_tokens": 0, "total_time_seconds": 0.073146, "requests_per_second": 0.0, "tokens_per_second": 0.0, "input_tps": 0.0, "output_tps": 0.0, "latency_mean_ms": 0, "latency_median_ms": 0.0, "latency_p95_ms": 0.0, "latency_p99_ms": 0.0, "ttft_mean_ms": 0, "ttft_median_ms": 0.0, "ttft_p95_ms": 0.0, "tpot_mean_ms": 0, "tpot_median_ms": 0.0, "gpu_utilization": 5.0, "gpu_memory_used_gb": 17.3310546875, "error_messages": ["Request 1 failed", "Request 2 failed", "Request 3 failed", "Request 4 failed", "Request 5 failed", "Request 6 failed", "Request 7 failed", "Request 8 failed", "Request 9 failed", "Request 10 failed"]}];
+            
+            // TPS Chart
+            new Chart(document.getElementById('tpsChart'), {
+                type: 'line',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Output TPS',
+                        data: data.map(r => r.output_tps || 0),
+                        borderColor: '#007bff',
+                        tension: 0.1
+                    }, {
+                        label: 'Input TPS',
+                        data: data.map(r => r.input_tps || 0),
+                        borderColor: '#28a745',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Throughput by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Latency Chart
+            new Chart(document.getElementById('latencyChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Median Latency (ms)',
+                        data: data.map(r => r.latency_median_ms || 0),
+                        backgroundColor: '#dc3545'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Latency by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

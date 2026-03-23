@@ -1,0 +1,6 @@
+{
+  "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf",
+  "test_name": "Concurrency Scaling",
+  "timestamp": "2026-03-22T01:39:20.020833",
+  "detailed_io": []
+}

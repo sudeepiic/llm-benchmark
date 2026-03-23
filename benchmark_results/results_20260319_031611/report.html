@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vLLM Benchmark Report - Qwen/Qwen2.5-7B-Instruct</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 40px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .metric { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #007bff; }
+        .metric-label { color: #666; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .chart-container { margin: 30px 0; }
+        .test-section { margin: 40px 0; padding: 20px; background: #fafafa; border-radius: 8px; }
+        .timestamp { color: #888; font-size: 0.9em; }
+        .io-samples { margin: 20px 0; }
+        .io-sample { background: white; border: 1px solid #e0e0e0; border-radius: 6px; margin: 15px 0; padding: 15px; }
+        .io-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        .io-badge { background: #007bff; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+        .io-metric { color: #666; font-size: 0.9em; }
+        .io-content { }
+        .io-input { margin-bottom: 12px; }
+        .io-output { }
+        .io-input strong, .io-output strong { display: block; margin-bottom: 6px; color: #333; }
+        .io-input p { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; }
+        .io-output p { background: #e8f5e9; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 vLLM Benchmark Report</h1>
+        <p class="timestamp">Generated: 2026-03-19 03:22:38</p>
+        <p><strong>Model:</strong> Qwen/Qwen2.5-7B-Instruct</p>
+        
+        <h2>📊 Summary</h2>
+        <div class="summary">
+            <div class="metric">
+                <div class="metric-value">18</div>
+                <div class="metric-label">Test Runs</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">1987.1</div>
+                <div class="metric-label">Max TPS</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">1443.4</div>
+                <div class="metric-label">Min Median Latency (ms)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">94.0%</div>
+                <div class="metric-label">Max GPU Util</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency vs Context Length</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>145</td>
+                        <td>160.80</td>
+                        <td>274.07</td>
+                        <td>1508.0</td>
+                        <td>1932.3</td>
+                        <td>1508.0</td>
+                        <td>90.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>289</td>
+                        <td>160.28</td>
+                        <td>489.91</td>
+                        <td>1539.4</td>
+                        <td>1664.0</td>
+                        <td>1539.4</td>
+                        <td>58.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>577</td>
+                        <td>159.36</td>
+                        <td>858.00</td>
+                        <td>1737.4</td>
+                        <td>2041.8</td>
+                        <td>1737.4</td>
+                        <td>72.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>145</td>
+                        <td>295.24</td>
+                        <td>523.06</td>
+                        <td>1443.4</td>
+                        <td>1765.8</td>
+                        <td>1443.4</td>
+                        <td>92.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>289</td>
+                        <td>288.79</td>
+                        <td>868.90</td>
+                        <td>1586.3</td>
+                        <td>2106.7</td>
+                        <td>1586.3</td>
+                        <td>94.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>577</td>
+                        <td>305.08</td>
+                        <td>1682.03</td>
+                        <td>1766.2</td>
+                        <td>2021.9</td>
+                        <td>1766.2</td>
+                        <td>94.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency Scaling</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>148.91</td>
+                        <td>25.83</td>
+                        <td>3129.1</td>
+                        <td>3303.8</td>
+                        <td>3129.1</td>
+                        <td>50.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>283.42</td>
+                        <td>42.77</td>
+                        <td>3223.7</td>
+                        <td>3424.9</td>
+                        <td>3223.7</td>
+                        <td>92.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>0</td>
+                        <td>597.74</td>
+                        <td>92.13</td>
+                        <td>3013.1</td>
+                        <td>3092.5</td>
+                        <td>3013.1</td>
+                        <td>91.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Multi-turn Conversation</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>161.37</td>
+                        <td>21.69</td>
+                        <td>3077.6</td>
+                        <td>3143.1</td>
+                        <td>3077.6</td>
+                        <td>90.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>153.98</td>
+                        <td>164.92</td>
+                        <td>3204.7</td>
+                        <td>3296.0</td>
+                        <td>3204.7</td>
+                        <td>86.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>5</td>
+                        <td>159.15</td>
+                        <td>319.18</td>
+                        <td>3093.0</td>
+                        <td>3211.8</td>
+                        <td>3093.0</td>
+                        <td>47.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>323.35</td>
+                        <td>43.42</td>
+                        <td>3066.7</td>
+                        <td>3101.4</td>
+                        <td>3066.7</td>
+                        <td>31.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>312.75</td>
+                        <td>333.79</td>
+                        <td>3083.7</td>
+                        <td>3202.4</td>
+                        <td>3083.7</td>
+                        <td>92.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>312.19</td>
+                        <td>625.10</td>
+                        <td>3083.1</td>
+                        <td>3187.7</td>
+                        <td>3083.1</td>
+                        <td>70.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Reasoning Benchmark</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>84.43</td>
+                        <td>14.70</td>
+                        <td>4843.2</td>
+                        <td>5128.7</td>
+                        <td>4843.2</td>
+                        <td>89.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>147.06</td>
+                        <td>24.37</td>
+                        <td>4372.3</td>
+                        <td>6183.5</td>
+                        <td>4372.3</td>
+                        <td>78.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Single Q&A Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>87.74</td>
+                        <td>14.74</td>
+                        <td>2861.1</td>
+                        <td>2987.9</td>
+                        <td>2861.1</td>
+                        <td>87.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <h2>📉 Performance Charts</h2>
+        <div class="chart-container">
+            <canvas id="tpsChart" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="latencyChart" width="400" height="200"></canvas>
+        </div>
+        
+        <script>
+            const data = [{"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:18:38.899147", "concurrency": 2, "context_length": 145, "total_requests": 10, "successful_requests": 10, "failed_requests": 0, "total_input_tokens": 2110, "total_output_tokens": 1238, "total_time_seconds": 7.698898030999771, "requests_per_second": 1.2988871861576545, "tokens_per_second": 434.8674299255827, "input_tps": 274.0651962792651, "output_tps": 160.80223364631763, "latency_mean_ms": 1470.4199793999578, "latency_median_ms": 1508.0200259999401, "latency_p95_ms": 1932.2753599999487, "latency_p99_ms": 1932.2753599999487, "ttft_mean_ms": 1470.4199793999578, "ttft_median_ms": 1508.0200259999401, "ttft_p95_ms": 1932.2753599999487, "tpot_mean_ms": 11.879239545470995, "tpot_median_ms": 11.844999822228097, "gpu_utilization": 90.0, "gpu_memory_used_gb": 27.4736328125, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:19:34.458417", "concurrency": 4, "context_length": 145, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 4220, "total_output_tokens": 2382, "total_time_seconds": 8.06792557800054, "requests_per_second": 2.4789519693309523, "tokens_per_second": 818.3020450761472, "input_tps": 523.0588655288309, "output_tps": 295.2431795473164, "latency_mean_ms": 1442.4797901999682, "latency_median_ms": 1443.4289490000083, "latency_p95_ms": 1765.760240000418, "latency_p99_ms": 1765.760240000418, "ttft_mean_ms": 1442.4797901999682, "ttft_median_ms": 1443.4289490000083, "ttft_p95_ms": 1765.760240000418, "tpot_mean_ms": 12.12603858126668, "tpot_median_ms": 12.117079565894162, "gpu_utilization": 92.0, "gpu_memory_used_gb": 27.4736328125, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:18:55.151513", "concurrency": 2, "context_length": 289, "total_requests": 10, "successful_requests": 10, "failed_requests": 0, "total_input_tokens": 3940, "total_output_tokens": 1289, "total_time_seconds": 8.042221390999657, "requests_per_second": 1.2434375421685562, "tokens_per_second": 650.193490799938, "input_tps": 489.9143916144111, "output_tps": 160.2790991855269, "latency_mean_ms": 1523.3377184999881, "latency_median_ms": 1539.4051200000831, "latency_p95_ms": 1664.03593799987, "latency_p99_ms": 1664.03593799987, "ttft_mean_ms": 1523.3377184999881, "ttft_median_ms": 1539.4051200000831, "ttft_p95_ms": 1664.03593799987, "tpot_mean_ms": 11.81797090031117, "tpot_median_ms": 11.83103852671947, "gpu_utilization": 58.0, "gpu_memory_used_gb": 27.47265625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:19:04.280545", "concurrency": 4, "context_length": 289, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 7880, "total_output_tokens": 2619, "total_time_seconds": 9.068911285000468, "requests_per_second": 2.2053363817858727, "tokens_per_second": 1157.691333618494, "input_tps": 868.9025344236338, "output_tps": 288.78879919486, "latency_mean_ms": 1595.8904319999874, "latency_median_ms": 1586.34796700062, "latency_p95_ms": 2106.6542399994432, "latency_p99_ms": 2106.6542399994432, "ttft_mean_ms": 1595.8904319999874, "ttft_median_ms": 1586.34796700062, "ttft_p95_ms": 2106.6542399994432, "tpot_mean_ms": 12.183663173347956, "tpot_median_ms": 12.017787628792576, "gpu_utilization": 94.0, "gpu_memory_used_gb": 27.47265625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:19:13.179132", "concurrency": 2, "context_length": 577, "total_requests": 10, "successful_requests": 10, "failed_requests": 0, "total_input_tokens": 7570, "total_output_tokens": 1406, "total_time_seconds": 8.822832888999983, "requests_per_second": 1.1334228048757071, "tokens_per_second": 1017.3603096564348, "input_tps": 858.0010632909103, "output_tps": 159.35924636552443, "latency_mean_ms": 1679.9454601000434, "latency_median_ms": 1737.3995940006353, "latency_p95_ms": 2041.7921999996906, "latency_p99_ms": 2041.7921999996906, "ttft_mean_ms": 1679.9454601000434, "ttft_median_ms": 1737.3995940006353, "ttft_p95_ms": 2041.7921999996906, "tpot_mean_ms": 11.945909833625112, "tpot_median_ms": 11.866485780700986, "gpu_utilization": 72.0, "gpu_memory_used_gb": 27.47265625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:20:09.651826", "concurrency": 4, "context_length": 577, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 15140, "total_output_tokens": 2746, "total_time_seconds": 9.00100859199938, "requests_per_second": 2.2219732150658276, "tokens_per_second": 1987.1106462333696, "input_tps": 1682.0337238048314, "output_tps": 305.0769224285381, "latency_mean_ms": 1718.0188785498103, "latency_median_ms": 1766.2066550001327, "latency_p95_ms": 2021.85575600015, "latency_p99_ms": 2021.85575600015, "ttft_mean_ms": 1718.0188785498103, "ttft_median_ms": 1766.2066550001327, "ttft_p95_ms": 2021.85575600015, "tpot_mean_ms": 12.507022350240529, "tpot_median_ms": 12.38537530572931, "gpu_utilization": 94.0, "gpu_memory_used_gb": 27.4794921875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:17:27.353300", "concurrency": 2, "context_length": 0, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 708, "total_output_tokens": 4082, "total_time_seconds": 27.411706937999952, "requests_per_second": 0.7296152715055717, "tokens_per_second": 174.74285752558444, "input_tps": 25.82838061129724, "output_tps": 148.9144769142872, "latency_mean_ms": 2538.7827767499402, "latency_median_ms": 3129.068868000104, "latency_p95_ms": 3303.827341000215, "latency_p99_ms": 3303.827341000215, "ttft_mean_ms": 2538.7827767499402, "ttft_median_ms": 3129.068868000104, "ttft_p95_ms": 3303.827341000215, "tpot_mean_ms": 12.924258647819077, "tpot_median_ms": 12.460516851561465, "gpu_utilization": 50.0, "gpu_memory_used_gb": 27.3203125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:18:00.297182", "concurrency": 4, "context_length": 0, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 1406, "total_output_tokens": 9317, "total_time_seconds": 32.87366629299959, "requests_per_second": 1.216779401588011, "tokens_per_second": 326.188138080706, "input_tps": 42.76979596581858, "output_tps": 283.4183421148874, "latency_mean_ms": 2961.172952549964, "latency_median_ms": 3223.685904999911, "latency_p95_ms": 3424.9397459998363, "latency_p99_ms": 3441.0551479995775, "ttft_mean_ms": 2961.172952549964, "ttft_median_ms": 3223.685904999911, "ttft_p95_ms": 3424.9397459998363, "tpot_mean_ms": 12.917177598390627, "tpot_median_ms": 12.746775570313673, "gpu_utilization": 92.0, "gpu_memory_used_gb": 27.3203125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:18:31.055033", "concurrency": 8, "context_length": 0, "total_requests": 80, "successful_requests": 80, "failed_requests": 0, "total_input_tokens": 2827, "total_output_tokens": 18342, "total_time_seconds": 30.685768316000576, "requests_per_second": 2.6070717596562623, "tokens_per_second": 689.8637760020426, "input_tps": 92.12739830685317, "output_tps": 597.7363776951895, "latency_mean_ms": 2707.578410387407, "latency_median_ms": 3013.1439599999794, "latency_p95_ms": 3092.5324009995165, "latency_p99_ms": 3103.971451999314, "ttft_mean_ms": 2707.578410387407, "ttft_median_ms": 3013.1439599999794, "ttft_p95_ms": 3092.5324009995165, "tpot_mean_ms": 12.028398544987684, "tpot_median_ms": 11.822198562501995, "gpu_utilization": 91.0, "gpu_memory_used_gb": 27.4736328125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:20:44.713746", "concurrency": 2, "context_length": 1, "total_requests": 22, "successful_requests": 22, "failed_requests": 0, "total_input_tokens": 757, "total_output_tokens": 5632, "total_time_seconds": 34.90101439499995, "requests_per_second": 0.630354171114058, "tokens_per_second": 183.06058178398712, "input_tps": 21.68991397878827, "output_tps": 161.37066780519885, "latency_mean_ms": 3072.0477596363794, "latency_median_ms": 3077.577949999977, "latency_p95_ms": 3143.1012869998085, "latency_p99_ms": 3143.346345000282, "ttft_mean_ms": 3072.0477596363794, "ttft_median_ms": 3077.577949999977, "ttft_p95_ms": 3143.1012869998085, "tpot_mean_ms": 12.000186561079607, "tpot_median_ms": 12.02178886718741, "gpu_utilization": 90.0, "gpu_memory_used_gb": 27.3994140625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:20:16.348024", "concurrency": 4, "context_length": 1, "total_requests": 24, "successful_requests": 24, "failed_requests": 0, "total_input_tokens": 825, "total_output_tokens": 6144, "total_time_seconds": 19.001039931999912, "requests_per_second": 1.2630887617672584, "tokens_per_second": 366.76939919816766, "input_tps": 43.418676185749504, "output_tps": 323.35072301241814, "latency_mean_ms": 3065.6923678749686, "latency_median_ms": 3066.65537400022, "latency_p95_ms": 3101.3781769997877, "latency_p99_ms": 3103.0005369993887, "ttft_mean_ms": 3065.6923678749686, "ttft_median_ms": 3066.65537400022, "ttft_p95_ms": 3101.3781769997877, "tpot_mean_ms": 11.975360812011596, "tpot_median_ms": 11.97912255468836, "gpu_utilization": 31.0, "gpu_memory_used_gb": 27.3994140625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:20:51.911933", "concurrency": 2, "context_length": 3, "total_requests": 22, "successful_requests": 22, "failed_requests": 0, "total_input_tokens": 5864, "total_output_tokens": 5475, "total_time_seconds": 35.555852451000646, "requests_per_second": 0.6187448333665491, "tokens_per_second": 318.90671207015, "input_tps": 164.92362285733836, "output_tps": 153.98308921281165, "latency_mean_ms": 3124.065663681863, "latency_median_ms": 3204.681389999678, "latency_p95_ms": 3296.0402130001967, "latency_p99_ms": 3382.9059009995035, "ttft_mean_ms": 3124.065663681863, "ttft_median_ms": 3204.681389999678, "ttft_p95_ms": 3296.0402130001967, "tpot_mean_ms": 12.554756326527558, "tpot_median_ms": 12.557224308594073, "gpu_utilization": 86.0, "gpu_memory_used_gb": 27.3916015625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:21:11.137580", "concurrency": 4, "context_length": 3, "total_requests": 24, "successful_requests": 24, "failed_requests": 0, "total_input_tokens": 6396, "total_output_tokens": 5993, "total_time_seconds": 19.16201453800022, "requests_per_second": 1.252477914177842, "tokens_per_second": 646.5395366145534, "input_tps": 333.78536412839486, "output_tps": 312.7541724861586, "latency_mean_ms": 3022.9232153332455, "latency_median_ms": 3083.7486279997393, "latency_p95_ms": 3202.4076380002953, "latency_p99_ms": 3248.950166999748, "ttft_mean_ms": 3022.9232153332455, "ttft_median_ms": 3083.7486279997393, "ttft_p95_ms": 3202.4076380002953, "tpot_mean_ms": 12.10380337054746, "tpot_median_ms": 12.090867019530549, "gpu_utilization": 92.0, "gpu_memory_used_gb": 27.3896484375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:21:45.602670", "concurrency": 2, "context_length": 5, "total_requests": 22, "successful_requests": 22, "failed_requests": 0, "total_input_tokens": 10982, "total_output_tokens": 5476, "total_time_seconds": 34.40744362300029, "requests_per_second": 0.6393965282934794, "tokens_per_second": 478.32673012064015, "input_tps": 319.1751215326814, "output_tps": 159.15160858795878, "latency_mean_ms": 3018.0747931817677, "latency_median_ms": 3093.0187820003994, "latency_p95_ms": 3211.816125999576, "latency_p99_ms": 3236.3149339998927, "ttft_mean_ms": 3018.0747931817677, "ttft_median_ms": 3093.0187820003994, "ttft_p95_ms": 3211.816125999576, "tpot_mean_ms": 12.126377982052714, "tpot_median_ms": 12.13469012499857, "gpu_utilization": 47.0, "gpu_memory_used_gb": 27.3896484375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:22:04.821420", "concurrency": 4, "context_length": 5, "total_requests": 24, "successful_requests": 24, "failed_requests": 0, "total_input_tokens": 11980, "total_output_tokens": 5983, "total_time_seconds": 19.16478638999979, "requests_per_second": 1.252296765098474, "tokens_per_second": 937.2919496443287, "input_tps": 625.1048019116549, "output_tps": 312.18714773267374, "latency_mean_ms": 3015.925500999932, "latency_median_ms": 3083.0505909998465, "latency_p95_ms": 3187.70457500068, "latency_p99_ms": 3188.3378740003536, "ttft_mean_ms": 3015.925500999932, "ttft_median_ms": 3083.0505909998465, "ttft_p95_ms": 3187.70457500068, "tpot_mean_ms": 12.096882263003097, "tpot_median_ms": 12.105457140624054, "gpu_utilization": 70.0, "gpu_memory_used_gb": 27.3896484375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:22:26.060186", "concurrency": 1, "context_length": 0, "total_requests": 5, "successful_requests": 5, "failed_requests": 0, "total_input_tokens": 310, "total_output_tokens": 1781, "total_time_seconds": 21.094703859999754, "requests_per_second": 0.2370263186998852, "tokens_per_second": 99.12440648029198, "input_tps": 14.695631759392882, "output_tps": 84.4287747208991, "latency_mean_ms": 4118.449428200074, "latency_median_ms": 4843.158745999972, "latency_p95_ms": 5128.656595999928, "latency_p99_ms": 5128.656595999928, "ttft_mean_ms": 4118.449428200074, "ttft_median_ms": 4843.158745999972, "ttft_p95_ms": 5128.656595999928, "tpot_mean_ms": 11.53425775119621, "tpot_median_ms": 11.543884830272638, "gpu_utilization": 89.0, "gpu_memory_used_gb": 27.4599609375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:22:38.853046", "concurrency": 2, "context_length": 0, "total_requests": 5, "successful_requests": 5, "failed_requests": 0, "total_input_tokens": 310, "total_output_tokens": 1871, "total_time_seconds": 12.72269573199992, "requests_per_second": 0.39299847338359906, "tokens_per_second": 171.4259340899259, "input_tps": 24.36590534978314, "output_tps": 147.06002874014277, "latency_mean_ms": 4469.883288999881, "latency_median_ms": 4372.2704809997595, "latency_p95_ms": 6183.476991000134, "latency_p99_ms": 6183.476991000134, "ttft_mean_ms": 4469.883288999881, "ttft_median_ms": 4372.2704809997595, "ttft_p95_ms": 6183.476991000134, "tpot_mean_ms": 11.962588968811668, "tpot_median_ms": 11.930390479012855, "gpu_utilization": 78.0, "gpu_memory_used_gb": 27.4716796875, "error_messages": []}, {"test_name": "Single Q&A Performance", "model": "Qwen/Qwen2.5-7B-Instruct", "timestamp": "2026-03-19T03:16:59.818406", "concurrency": 1, "context_length": 0, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 716, "total_output_tokens": 4261, "total_time_seconds": 48.56136, "requests_per_second": 0.41185007998128553, "tokens_per_second": 102.4888924033429, "input_tps": 14.744232863330021, "output_tps": 87.74465954001288, "latency_mean_ms": 2425.963630849901, "latency_median_ms": 2861.0923689993797, "latency_p95_ms": 2987.9340549996414, "latency_p99_ms": 2987.9340549996414, "ttft_mean_ms": 2425.963630849901, "ttft_median_ms": 2861.0923689993797, "ttft_p95_ms": 2987.9340549996414, "tpot_mean_ms": 13.225342155021718, "tpot_median_ms": 11.346611785157279, "gpu_utilization": 87.0, "gpu_memory_used_gb": 27.318359375, "error_messages": []}];
+            
+            // TPS Chart
+            new Chart(document.getElementById('tpsChart'), {
+                type: 'line',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Output TPS',
+                        data: data.map(r => r.output_tps || 0),
+                        borderColor: '#007bff',
+                        tension: 0.1
+                    }, {
+                        label: 'Input TPS',
+                        data: data.map(r => r.input_tps || 0),
+                        borderColor: '#28a745',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Throughput by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Latency Chart
+            new Chart(document.getElementById('latencyChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Median Latency (ms)',
+                        data: data.map(r => r.latency_median_ms || 0),
+                        backgroundColor: '#dc3545'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Latency by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

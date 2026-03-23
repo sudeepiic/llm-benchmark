@@ -1,0 +1,567 @@
+{
+  "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "test_name": "Concurrency Scaling",
+  "timestamp": "2026-03-20T17:18:44.462578",
+  "detailed_io": [
+    {
+      "request_id": 2,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "How do airplanes fly?",
+      "output_tokens": 256,
+      "latency_ms": 3111.03
+    },
+    {
+      "request_id": 4,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3072.03
+    },
+    {
+      "request_id": 6,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "Explain the stock market.",
+      "output_tokens": 256,
+      "latency_ms": 3114.85
+    },
+    {
+      "request_id": 7,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "What is artificial intelligence?",
+      "output_tokens": 98,
+      "latency_ms": 1190.29
+    },
+    {
+      "request_id": 9,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "How do airplanes fly?",
+      "output_tokens": 256,
+      "latency_ms": 3111.37
+    },
+    {
+      "request_id": 1,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3110.55
+    },
+    {
+      "request_id": 3,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "What causes seasons on Earth?",
+      "output_tokens": 256,
+      "latency_ms": 3066.14
+    },
+    {
+      "request_id": 5,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "Explain how vaccines work.",
+      "output_tokens": 256,
+      "latency_ms": 3116.0
+    },
+    {
+      "request_id": 8,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "How do airplanes fly?",
+      "output_tokens": 256,
+      "latency_ms": 3098.61
+    },
+    {
+      "request_id": 10,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 2,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 3100.28
+    },
+    {
+      "request_id": 3,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "How does photosynthesis work?",
+      "output_tokens": 256,
+      "latency_ms": 3030.24
+    },
+    {
+      "request_id": 7,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3114.24
+    },
+    {
+      "request_id": 10,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3111.37
+    },
+    {
+      "request_id": 13,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is artificial intelligence?",
+      "output_tokens": 256,
+      "latency_ms": 3148.72
+    },
+    {
+      "request_id": 17,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "Explain quantum entanglement in simple terms.",
+      "output_tokens": 256,
+      "latency_ms": 3100.39
+    },
+    {
+      "request_id": 2,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3029.46
+    },
+    {
+      "request_id": 8,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "Explain how vaccines work.",
+      "output_tokens": 256,
+      "latency_ms": 3115.15
+    },
+    {
+      "request_id": 12,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "How does photosynthesis work?",
+      "output_tokens": 256,
+      "latency_ms": 3110.84
+    },
+    {
+      "request_id": 15,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "Write a short poem about the ocean.",
+      "output_tokens": 256,
+      "latency_ms": 3155.7
+    },
+    {
+      "request_id": 19,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is the theory of relativity?",
+      "output_tokens": 256,
+      "latency_ms": 3100.1
+    },
+    {
+      "request_id": 4,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3031.51
+    },
+    {
+      "request_id": 6,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is machine learning?",
+      "output_tokens": 256,
+      "latency_ms": 3113.69
+    },
+    {
+      "request_id": 11,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "How does the internet work?",
+      "output_tokens": 256,
+      "latency_ms": 3112.09
+    },
+    {
+      "request_id": 16,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3156.14
+    },
+    {
+      "request_id": 20,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "Explain quantum entanglement in simple terms.",
+      "output_tokens": 256,
+      "latency_ms": 3100.69
+    },
+    {
+      "request_id": 1,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3030.67
+    },
+    {
+      "request_id": 5,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3112.58
+    },
+    {
+      "request_id": 9,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 3110.71
+    },
+    {
+      "request_id": 14,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is the theory of relativity?",
+      "output_tokens": 256,
+      "latency_ms": 3155.23
+    },
+    {
+      "request_id": 18,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 4,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3099.5
+    },
+    {
+      "request_id": 5,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 4267.62
+    },
+    {
+      "request_id": 15,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Write a short poem about the ocean.",
+      "output_tokens": 256,
+      "latency_ms": 3009.41
+    },
+    {
+      "request_id": 21,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3037.51
+    },
+    {
+      "request_id": 29,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3013.87
+    },
+    {
+      "request_id": 33,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is climate change?",
+      "output_tokens": 189,
+      "latency_ms": 2238.53
+    },
+    {
+      "request_id": 6,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "How does photosynthesis work?",
+      "output_tokens": 256,
+      "latency_ms": 4270.91
+    },
+    {
+      "request_id": 14,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain the stock market.",
+      "output_tokens": 256,
+      "latency_ms": 3010.02
+    },
+    {
+      "request_id": 22,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3039.21
+    },
+    {
+      "request_id": 30,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the theory of relativity?",
+      "output_tokens": 256,
+      "latency_ms": 3014.84
+    },
+    {
+      "request_id": 38,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3031.73
+    },
+    {
+      "request_id": 1,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Describe the water cycle.",
+      "output_tokens": 253,
+      "latency_ms": 4232.31
+    },
+    {
+      "request_id": 9,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 2997.07
+    },
+    {
+      "request_id": 17,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 3014.45
+    },
+    {
+      "request_id": 25,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 3011.19
+    },
+    {
+      "request_id": 34,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Write a short poem about the ocean.",
+      "output_tokens": 256,
+      "latency_ms": 3042.98
+    },
+    {
+      "request_id": 2,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "How does the internet work?",
+      "output_tokens": 256,
+      "latency_ms": 4258.98
+    },
+    {
+      "request_id": 10,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3010.0
+    },
+    {
+      "request_id": 18,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain the stock market.",
+      "output_tokens": 256,
+      "latency_ms": 3026.72
+    },
+    {
+      "request_id": 26,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain quantum entanglement in simple terms.",
+      "output_tokens": 256,
+      "latency_ms": 3011.77
+    },
+    {
+      "request_id": 35,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3034.26
+    },
+    {
+      "request_id": 4,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "How do airplanes fly?",
+      "output_tokens": 256,
+      "latency_ms": 4260.52
+    },
+    {
+      "request_id": 12,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3009.59
+    },
+    {
+      "request_id": 19,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Write a short poem about the ocean.",
+      "output_tokens": 256,
+      "latency_ms": 3026.57
+    },
+    {
+      "request_id": 28,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What causes seasons on Earth?",
+      "output_tokens": 256,
+      "latency_ms": 3011.72
+    },
+    {
+      "request_id": 36,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3034.05
+    },
+    {
+      "request_id": 3,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Describe the water cycle.",
+      "output_tokens": 256,
+      "latency_ms": 4260.16
+    },
+    {
+      "request_id": 11,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What causes seasons on Earth?",
+      "output_tokens": 256,
+      "latency_ms": 3009.74
+    },
+    {
+      "request_id": 20,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "How does photosynthesis work?",
+      "output_tokens": 256,
+      "latency_ms": 3026.19
+    },
+    {
+      "request_id": 27,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain how vaccines work.",
+      "output_tokens": 256,
+      "latency_ms": 3010.47
+    },
+    {
+      "request_id": 37,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3033.58
+    },
+    {
+      "request_id": 7,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "How do airplanes fly?",
+      "output_tokens": 256,
+      "latency_ms": 4270.68
+    },
+    {
+      "request_id": 16,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3010.06
+    },
+    {
+      "request_id": 24,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain how vaccines work.",
+      "output_tokens": 256,
+      "latency_ms": 3039.29
+    },
+    {
+      "request_id": 31,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3014.51
+    },
+    {
+      "request_id": 39,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is artificial intelligence?",
+      "output_tokens": 256,
+      "latency_ms": 3031.58
+    },
+    {
+      "request_id": 8,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Write a short poem about the ocean.",
+      "output_tokens": 256,
+      "latency_ms": 4269.29
+    },
+    {
+      "request_id": 13,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is climate change?",
+      "output_tokens": 256,
+      "latency_ms": 3008.41
+    },
+    {
+      "request_id": 23,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What are the benefits of exercise?",
+      "output_tokens": 256,
+      "latency_ms": 3038.64
+    },
+    {
+      "request_id": 32,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "What is the capital of France?",
+      "output_tokens": 256,
+      "latency_ms": 3014.39
+    },
+    {
+      "request_id": 40,
+      "test_name": "Concurrency Scaling",
+      "concurrency": 8,
+      "input": "Explain the stock market.",
+      "output_tokens": 256,
+      "latency_ms": 3030.68
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf",
+  "test_name": "Multi-turn Conversation",
+  "timestamp": "2026-03-22T01:38:33.457395",
+  "detailed_io": []
+}

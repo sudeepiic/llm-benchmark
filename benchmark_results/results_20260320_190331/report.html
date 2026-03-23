@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vLLM Benchmark Report - Qwen3.5-9B Base</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 40px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .metric { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #007bff; }
+        .metric-label { color: #666; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .chart-container { margin: 30px 0; }
+        .test-section { margin: 40px 0; padding: 20px; background: #fafafa; border-radius: 8px; }
+        .timestamp { color: #888; font-size: 0.9em; }
+        .io-samples { margin: 20px 0; }
+        .io-sample { background: white; border: 1px solid #e0e0e0; border-radius: 6px; margin: 15px 0; padding: 15px; }
+        .io-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        .io-badge { background: #007bff; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+        .io-metric { color: #666; font-size: 0.9em; }
+        .io-content { }
+        .io-input { margin-bottom: 12px; }
+        .io-output { }
+        .io-input strong, .io-output strong { display: block; margin-bottom: 6px; color: #333; }
+        .io-input p { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; }
+        .io-output p { background: #e8f5e9; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 vLLM Benchmark Report</h1>
+        <p class="timestamp">Generated: 2026-03-20 20:38:24</p>
+        <p><strong>Model:</strong> Qwen3.5-9B Base</p>
+        
+        <h2>📊 Summary</h2>
+        <div class="summary">
+            <div class="metric">
+                <div class="metric-value">77</div>
+                <div class="metric-label">Test Runs</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">8387.8</div>
+                <div class="metric-label">Max TPS</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">1781.8</div>
+                <div class="metric-label">Min Median Latency (ms)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">66.0%</div>
+                <div class="metric-label">Max GPU Util</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency vs Context Length</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>145</td>
+                        <td>56.52</td>
+                        <td>89.76</td>
+                        <td>4508.5</td>
+                        <td>6161.5</td>
+                        <td>4508.5</td>
+                        <td>39.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>289</td>
+                        <td>71.59</td>
+                        <td>194.14</td>
+                        <td>4125.9</td>
+                        <td>4994.1</td>
+                        <td>4125.9</td>
+                        <td>53.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>577</td>
+                        <td>60.62</td>
+                        <td>300.88</td>
+                        <td>4922.4</td>
+                        <td>6992.6</td>
+                        <td>4922.4</td>
+                        <td>53.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1150</td>
+                        <td>58.37</td>
+                        <td>513.95</td>
+                        <td>5959.4</td>
+                        <td>7816.1</td>
+                        <td>5959.4</td>
+                        <td>50.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>2297</td>
+                        <td>60.89</td>
+                        <td>983.49</td>
+                        <td>5909.9</td>
+                        <td>8282.2</td>
+                        <td>5909.9</td>
+                        <td>56.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>145</td>
+                        <td>127.32</td>
+                        <td>198.87</td>
+                        <td>4089.3</td>
+                        <td>5508.4</td>
+                        <td>4089.3</td>
+                        <td>57.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>289</td>
+                        <td>118.44</td>
+                        <td>311.40</td>
+                        <td>4884.1</td>
+                        <td>6282.8</td>
+                        <td>4884.1</td>
+                        <td>42.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>577</td>
+                        <td>135.15</td>
+                        <td>668.39</td>
+                        <td>4341.6</td>
+                        <td>5659.5</td>
+                        <td>4341.6</td>
+                        <td>56.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1150</td>
+                        <td>130.50</td>
+                        <td>1172.85</td>
+                        <td>4935.4</td>
+                        <td>6255.2</td>
+                        <td>4935.4</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>2297</td>
+                        <td>121.87</td>
+                        <td>2042.28</td>
+                        <td>5354.1</td>
+                        <td>7292.6</td>
+                        <td>5354.1</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>145</td>
+                        <td>206.84</td>
+                        <td>323.68</td>
+                        <td>3718.8</td>
+                        <td>4661.6</td>
+                        <td>3718.8</td>
+                        <td>54.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>289</td>
+                        <td>173.89</td>
+                        <td>468.65</td>
+                        <td>4931.8</td>
+                        <td>6154.9</td>
+                        <td>4931.8</td>
+                        <td>53.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>577</td>
+                        <td>173.35</td>
+                        <td>855.65</td>
+                        <td>4671.9</td>
+                        <td>7038.2</td>
+                        <td>4671.9</td>
+                        <td>44.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>1150</td>
+                        <td>178.41</td>
+                        <td>1594.19</td>
+                        <td>5127.5</td>
+                        <td>6994.5</td>
+                        <td>5127.5</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>2297</td>
+                        <td>144.18</td>
+                        <td>2500.76</td>
+                        <td>6573.2</td>
+                        <td>9329.6</td>
+                        <td>6573.2</td>
+                        <td>43.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>145</td>
+                        <td>307.09</td>
+                        <td>482.64</td>
+                        <td>4324.5</td>
+                        <td>5249.5</td>
+                        <td>4324.5</td>
+                        <td>35.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>289</td>
+                        <td>327.35</td>
+                        <td>890.83</td>
+                        <td>4148.4</td>
+                        <td>5615.2</td>
+                        <td>4148.4</td>
+                        <td>49.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>577</td>
+                        <td>262.16</td>
+                        <td>1258.55</td>
+                        <td>5553.2</td>
+                        <td>7137.7</td>
+                        <td>5553.2</td>
+                        <td>47.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>1150</td>
+                        <td>250.52</td>
+                        <td>2233.68</td>
+                        <td>6324.8</td>
+                        <td>8252.2</td>
+                        <td>6324.8</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>2297</td>
+                        <td>234.23</td>
+                        <td>4058.18</td>
+                        <td>6726.7</td>
+                        <td>9840.6</td>
+                        <td>6726.7</td>
+                        <td>45.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>145</td>
+                        <td>527.22</td>
+                        <td>829.51</td>
+                        <td>4842.8</td>
+                        <td>6157.2</td>
+                        <td>4842.8</td>
+                        <td>40.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>289</td>
+                        <td>610.17</td>
+                        <td>1624.27</td>
+                        <td>4469.6</td>
+                        <td>5798.4</td>
+                        <td>4469.6</td>
+                        <td>43.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>577</td>
+                        <td>552.42</td>
+                        <td>2741.23</td>
+                        <td>5107.1</td>
+                        <td>6796.9</td>
+                        <td>5107.1</td>
+                        <td>48.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>1150</td>
+                        <td>480.90</td>
+                        <td>4145.82</td>
+                        <td>6653.9</td>
+                        <td>9650.6</td>
+                        <td>6653.9</td>
+                        <td>57.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>2297</td>
+                        <td>331.70</td>
+                        <td>5689.86</td>
+                        <td>9465.9</td>
+                        <td>13573.3</td>
+                        <td>9465.9</td>
+                        <td>37.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>145</td>
+                        <td>853.14</td>
+                        <td>1367.02</td>
+                        <td>4320.1</td>
+                        <td>5663.7</td>
+                        <td>4320.1</td>
+                        <td>35.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>289</td>
+                        <td>730.76</td>
+                        <td>1965.14</td>
+                        <td>5534.2</td>
+                        <td>7083.8</td>
+                        <td>5534.2</td>
+                        <td>42.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>577</td>
+                        <td>695.87</td>
+                        <td>3437.49</td>
+                        <td>6032.6</td>
+                        <td>7941.4</td>
+                        <td>6032.6</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>1150</td>
+                        <td>550.86</td>
+                        <td>4975.01</td>
+                        <td>8285.0</td>
+                        <td>11282.0</td>
+                        <td>8285.0</td>
+                        <td>42.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>2297</td>
+                        <td>414.38</td>
+                        <td>7125.21</td>
+                        <td>11722.3</td>
+                        <td>17007.3</td>
+                        <td>11722.3</td>
+                        <td>46.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Concurrency vs Context Length</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 4052.14ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Usage**: The repeated sentence (&quot;The quick brown fox jumps over the lazy dog...&quot;) serves as a standard sample for generating context tokens.
+*   **Primary Purpose**: It is specifically designed for **benchmarking** language models.
+*   **Performance Metrics**: Model performance is evaluated in **tokens per second**, covering both input processing and output generation.
+*   **Impact of Context Length**: The length of the context significantly affects two critical factors: **latency** and **throughput**.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 4343.61ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Here is a summary of the key points from the text:
+
+*   **Purpose of the Text**: The repeated sentence (&quot;The quick brown fox jumps over the lazy dog...&quot;) serves as a sample input for generating context tokens specifically for **benchmarking** language models.
+*   **Performance Metrics**: The performance of these models is typically measured in **tokens per second**, covering both:
+    *   Input processing.
+    *   Output generation.
+*   **Impact of Context Length**: The length of the context significantly affects model performance, specifically influencing **latency** (speed) and **throughput** (volume of data processed).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 4477.64ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Data:** The text repeatedly uses &quot;The quick brown fox jumps over the lazy dog&quot; as a sample sentence.
+*   **Purpose:** This sample is specifically intended for generating context tokens to serve as a benchmark.
+*   **Performance Metrics:** Language model performance is typically measured in **tokens per second**, covering both:
+    *   Input processing.
+    *   Output generation.
+*   **Impact of Context Length:** The length of the context significantly affects both **latency** (speed of response) and **throughput** (volume of data processed).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 5074.08ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Here are the key points from the text:
+
+*   **Sample Text**: The provided content repeatedly uses the pangram &quot;The quick brown fox jumps over the lazy dog&quot; as a base for generating context tokens.
+*   **Benchmarking Purpose**: The text is specifically designed to test language model performance by generating context tokens.
+*   **Performance Metrics**: Model efficiency is evaluated in **tokens per second**, covering both input processing (encoding) and output generation (decoding).
+*   **Impact of Context Length**: The size of the context significantly influences two critical factors:
+    *   **Latency**: The time delay in processing.
+    *   **Throughput**: The volume of tokens processed per unit of time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 5628.03ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Text Usage:** The repeated sentence &quot;The quick brown fox jumps over the lazy dog...&quot; is used as a sample for generating context tokens.
+*   **Purpose:** The primary goal of using this sample is for **benchmarking** language models.
+*   **Performance Metrics:** Model performance is measured in **tokens per second**, covering both:
+    *   Input processing (parsing the context).
+    *   Output generation (creating new text).
+*   **Impact of Context Length:** The length of the input context significantly affects two critical factors:
+    *   **Latency:** The time delay before a response is generated.
+    *   **Throughput:** The rate at which the model can process and generate data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 4326.93ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Text:** The input consists of a repeated sample sentence (&quot;The quick brown fox jumps over the lazy dog...&quot;) used to generate context tokens.
+*   **Purpose:** The primary goal of this sample text is **benchmarking** language models.
+*   **Performance Metrics:** Model performance is evaluated based on **tokens per second**, covering both input processing and output generation speeds.
+*   **Critical Factor:** **Context length** is identified as a significant variable that directly impacts both **latency** (response time) and **throughput** (processing speed).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 4387.98ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Here is a summary of the key points from the text:
+
+*   **Sample Data**: The text repeatedly uses the sentence &quot;The quick brown fox jumps over the lazy dog&quot; as a sample input for generating context tokens.
+*   **Benchmarking Purpose**: This sample is specifically designed for benchmarking language model performance.
+*   **Performance Metrics**: Model performance is typically measured in **tokens per second**, covering both input processing and output generation.
+*   **Impact of Context Length**: The length of the context significantly affects two critical factors: **latency** and **throughput**.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 4287.4ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Text:** The text utilizes a repeated version of &quot;The quick brown fox jumps over the lazy dog&quot; to serve as a standard input for generating context tokens.
+*   **Purpose:** This sample is specifically designed for **benchmarking** language model performance.
+*   **Performance Metrics:** Model efficiency is measured in **tokens per second**, covering both input processing and output generation.
+*   **Impact of Context Length:** The length of the context significantly influences both **latency** (response time) and **throughput** (volume of work handled).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 3491.24ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Sample Data:** The text repeatedly uses the &quot;quick brown fox&quot; sentence as a standard sample for generating context tokens.
+*   **Performance Metrics:** Language model performance is typically measured in **tokens per second**, covering both input processing and output generation.
+*   **Impact of Context Length:** The length of the context significantly affects both **latency** (speed of response) and **throughput** (volume of data processed).
+
+*(Note: The provided text appears to be a repetition of the same paragraph with a truncated ending.)*</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 5508.38ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the text provided, here are the key points:
+
+*   **Purpose of Sample Text**: The repeated sentence (&quot;The quick brown fox jumps over the lazy dog...&quot;) is used specifically to generate context tokens for benchmarking language models.
+*   **Performance Metrics**: Language model performance is typically measured in **tokens per second**, covering both input processing and output generation.
+*   **Impact of Context Length**: The length of the context significantly affects two critical factors:
+    1.  **Latency** (response time)
+    2.  **Throughput** (volume of work processed)
+
+*Note: The input text appears to be a repetition of the same paragraph with a minor truncation at the very end.*</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency Scaling</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>65.30</td>
+                        <td>5.35</td>
+                        <td>6921.7</td>
+                        <td>11695.5</td>
+                        <td>6921.7</td>
+                        <td>48.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>125.23</td>
+                        <td>9.78</td>
+                        <td>8229.0</td>
+                        <td>8880.0</td>
+                        <td>8229.0</td>
+                        <td>35.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>0</td>
+                        <td>181.29</td>
+                        <td>14.36</td>
+                        <td>8145.3</td>
+                        <td>8989.8</td>
+                        <td>8145.3</td>
+                        <td>50.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>0</td>
+                        <td>303.93</td>
+                        <td>24.05</td>
+                        <td>6877.3</td>
+                        <td>9075.6</td>
+                        <td>6877.3</td>
+                        <td>40.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>0</td>
+                        <td>614.44</td>
+                        <td>48.42</td>
+                        <td>7268.5</td>
+                        <td>8800.1</td>
+                        <td>7268.5</td>
+                        <td>41.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>0</td>
+                        <td>877.40</td>
+                        <td>69.37</td>
+                        <td>7399.6</td>
+                        <td>9127.3</td>
+                        <td>7399.6</td>
+                        <td>33.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Concurrency Scaling</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 8687.39ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the capital of France?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 11695.52ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How does the internet work?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 9038.76ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How does photosynthesis work?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 8923.44ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the capital of France?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 8027.98ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the theory of relativity?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 8688.03ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is artificial intelligence?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 11696.85ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the capital of France?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 9039.53ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What are the benefits of exercise?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 2472.87ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What causes seasons on Earth?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 73</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 8993.37ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Write a short poem about the ocean.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Multi-turn Conversation</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>62.95</td>
+                        <td>4.28</td>
+                        <td>8107.9</td>
+                        <td>8840.4</td>
+                        <td>8107.9</td>
+                        <td>32.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>64.81</td>
+                        <td>62.68</td>
+                        <td>7477.9</td>
+                        <td>8895.4</td>
+                        <td>7477.9</td>
+                        <td>25.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>5</td>
+                        <td>65.45</td>
+                        <td>122.25</td>
+                        <td>7706.2</td>
+                        <td>8443.3</td>
+                        <td>7706.2</td>
+                        <td>34.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>10</td>
+                        <td>61.30</td>
+                        <td>385.72</td>
+                        <td>3906.6</td>
+                        <td>8559.0</td>
+                        <td>3906.6</td>
+                        <td>33.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>15</td>
+                        <td>61.64</td>
+                        <td>939.19</td>
+                        <td>3467.1</td>
+                        <td>4955.2</td>
+                        <td>3467.1</td>
+                        <td>38.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>20</td>
+                        <td>56.28</td>
+                        <td>1255.99</td>
+                        <td>3877.3</td>
+                        <td>4489.9</td>
+                        <td>3877.3</td>
+                        <td>17.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>128.21</td>
+                        <td>8.71</td>
+                        <td>7864.2</td>
+                        <td>8736.0</td>
+                        <td>7864.2</td>
+                        <td>56.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>133.69</td>
+                        <td>129.29</td>
+                        <td>7221.7</td>
+                        <td>8279.0</td>
+                        <td>7221.7</td>
+                        <td>40.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>130.81</td>
+                        <td>244.66</td>
+                        <td>7384.0</td>
+                        <td>9191.9</td>
+                        <td>7384.0</td>
+                        <td>39.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>10</td>
+                        <td>126.00</td>
+                        <td>783.58</td>
+                        <td>3935.2</td>
+                        <td>7867.8</td>
+                        <td>3935.2</td>
+                        <td>54.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>15</td>
+                        <td>102.07</td>
+                        <td>1570.86</td>
+                        <td>4222.8</td>
+                        <td>5023.6</td>
+                        <td>4222.8</td>
+                        <td>48.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>20</td>
+                        <td>116.66</td>
+                        <td>2588.80</td>
+                        <td>3588.3</td>
+                        <td>4310.8</td>
+                        <td>3588.3</td>
+                        <td>43.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>1</td>
+                        <td>205.55</td>
+                        <td>13.96</td>
+                        <td>7019.0</td>
+                        <td>8442.8</td>
+                        <td>7019.0</td>
+                        <td>37.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>3</td>
+                        <td>187.13</td>
+                        <td>180.95</td>
+                        <td>8012.4</td>
+                        <td>9187.6</td>
+                        <td>8012.4</td>
+                        <td>49.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>5</td>
+                        <td>208.17</td>
+                        <td>389.85</td>
+                        <td>6975.9</td>
+                        <td>8148.9</td>
+                        <td>6975.9</td>
+                        <td>41.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>10</td>
+                        <td>165.06</td>
+                        <td>1079.31</td>
+                        <td>3791.4</td>
+                        <td>8771.7</td>
+                        <td>3791.4</td>
+                        <td>14.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>15</td>
+                        <td>151.88</td>
+                        <td>2289.14</td>
+                        <td>3669.4</td>
+                        <td>6238.4</td>
+                        <td>3669.4</td>
+                        <td>20.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>20</td>
+                        <td>141.83</td>
+                        <td>3154.25</td>
+                        <td>4517.8</td>
+                        <td>4965.8</td>
+                        <td>4517.8</td>
+                        <td>34.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>1</td>
+                        <td>291.08</td>
+                        <td>19.78</td>
+                        <td>8782.2</td>
+                        <td>9009.2</td>
+                        <td>8782.2</td>
+                        <td>52.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>3</td>
+                        <td>370.97</td>
+                        <td>358.79</td>
+                        <td>6790.9</td>
+                        <td>6845.8</td>
+                        <td>6790.9</td>
+                        <td>55.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>5</td>
+                        <td>293.54</td>
+                        <td>548.46</td>
+                        <td>8415.4</td>
+                        <td>9261.8</td>
+                        <td>8415.4</td>
+                        <td>24.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>245.39</td>
+                        <td>1459.50</td>
+                        <td>8673.9</td>
+                        <td>9635.2</td>
+                        <td>8673.9</td>
+                        <td>34.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>15</td>
+                        <td>241.63</td>
+                        <td>3667.94</td>
+                        <td>4049.7</td>
+                        <td>9817.9</td>
+                        <td>4049.7</td>
+                        <td>39.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>20</td>
+                        <td>181.11</td>
+                        <td>3926.70</td>
+                        <td>5410.8</td>
+                        <td>6716.6</td>
+                        <td>5410.8</td>
+                        <td>35.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>1</td>
+                        <td>612.87</td>
+                        <td>41.66</td>
+                        <td>8482.9</td>
+                        <td>8878.5</td>
+                        <td>8482.9</td>
+                        <td>61.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>3</td>
+                        <td>675.64</td>
+                        <td>653.47</td>
+                        <td>7124.6</td>
+                        <td>8322.4</td>
+                        <td>7124.6</td>
+                        <td>33.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>5</td>
+                        <td>575.16</td>
+                        <td>1074.38</td>
+                        <td>8346.2</td>
+                        <td>9754.0</td>
+                        <td>8346.2</td>
+                        <td>25.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>10</td>
+                        <td>367.00</td>
+                        <td>2427.72</td>
+                        <td>5611.5</td>
+                        <td>11569.2</td>
+                        <td>5611.5</td>
+                        <td>43.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>15</td>
+                        <td>278.82</td>
+                        <td>4235.49</td>
+                        <td>5937.2</td>
+                        <td>8475.4</td>
+                        <td>5937.2</td>
+                        <td>38.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>20</td>
+                        <td>309.36</td>
+                        <td>6919.37</td>
+                        <td>6961.1</td>
+                        <td>9291.1</td>
+                        <td>6961.1</td>
+                        <td>32.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>1</td>
+                        <td>1012.06</td>
+                        <td>68.79</td>
+                        <td>7558.0</td>
+                        <td>7575.9</td>
+                        <td>7558.0</td>
+                        <td>56.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>3</td>
+                        <td>871.03</td>
+                        <td>842.45</td>
+                        <td>8787.2</td>
+                        <td>8870.0</td>
+                        <td>8787.2</td>
+                        <td>52.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>5</td>
+                        <td>880.04</td>
+                        <td>1643.88</td>
+                        <td>8756.9</td>
+                        <td>9131.2</td>
+                        <td>8756.9</td>
+                        <td>66.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>10</td>
+                        <td>567.99</td>
+                        <td>3486.46</td>
+                        <td>7120.0</td>
+                        <td>11832.6</td>
+                        <td>7120.0</td>
+                        <td>55.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>15</td>
+                        <td>356.16</td>
+                        <td>5609.13</td>
+                        <td>7294.3</td>
+                        <td>11643.7</td>
+                        <td>7294.3</td>
+                        <td>42.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>30</td>
+                        <td>20</td>
+                        <td>361.80</td>
+                        <td>8025.99</td>
+                        <td>8639.6</td>
+                        <td>13676.8</td>
+                        <td>8639.6</td>
+                        <td>52.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Multi-turn Conversation</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 8107.94ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is climate change?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Climate change** refers to long-term shifts in temperatures and weather patterns. While these shifts can be natural, since the 1800s, human activities have been the main driver of climate change, primarily due to burning fossil fuels like coal, oil, and gas.
+
+Here is a breakdown of the key aspects:
+
+### 1. The Core Mechanism: The Greenhouse Effect
+The Earth&#x27;s atmosphere acts like a blanket, trapping heat from the sun to keep the planet warm enough to support life. This natural process is called the **greenhouse effect**. However, human activities have thickened this blanket.
+*   **Emissions**: Burning fossil fuels for electricity, heat, and transportation releases greenhouse gases (GHGs) such as **carbon dioxide (CO₂)** and **methane (CH₄)** into the atmosphere.
+*   **Trapping Heat**: These gases trap more heat than they would naturally, causing the Earth&#x27;s average temperature to rise. This is known as **global warming**, which is the primary component of modern climate change.
+
+### 2. Observable Impacts
+As the planet warms, it triggers a cascade of environmental changes:
+*   **Rising Temperatures**: Global average temperatures have risen by approximately</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 8294.04ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Space exploration** is the ongoing discovery and exploration of celestial phenomena in outer space. It encompasses a wide range of activities, from launching artificial satellites and probes to sending humans to the Moon and beyond. This endeavor has fundamentally changed our understanding of the universe, driven by scientific curiosity, national prestige, and the search for new resources and life.
+
+Here is an overview of the key aspects of space exploration:
+
+### 1. Historical Milestones
+*   **The Space Race (1957–1975):** Initiated by the rivalry between the United States and the Soviet Union, this era saw the launch of **Sputnik 1** (the first artificial satellite) and **Vostok 1** (the first human in space, Yuri Gagarin). The race culminated in the **Apollo 11 mission in 1969**, which landed Neil Armstrong and Buzz Aldrin on the Moon.
+*   **The Golden Age of Probes (1970s–1990s):** Automated missions began exploring the solar system in detail. Notable achievements include **Voyager 1 and 2** (which flew by Jupiter, Saturn, Uranus, and Neptune and entered interstellar space</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 8177.3ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is blockchain?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Blockchain** is a decentralized, distributed digital ledger technology that records data across a network of computers in a way that makes it difficult or impossible to alter, hack, or cheat the system.
+
+Think of it as a **digital ledger** (like a record of transactions) that is shared among many computers rather than kept on a single server. Here is a breakdown of how it works and why it is significant:
+
+### Core Concepts
+
+1.  **Blocks and Chains**:
+    *   Data is grouped together into &quot;blocks.&quot;
+    *   Each block contains a list of transactions, a timestamp, and a reference to the previous block (like a chain link).
+    *   This creates a chronological chain of blocks, hence the name &quot;blockchain.&quot;
+
+2.  **Decentralization**:
+    *   Unlike traditional databases controlled by a central authority (like a bank), a blockchain is maintained by a network of nodes (computers).
+    *   Every node has a copy of the entire ledger. For a transaction to be valid, it must be verified by the majority of the network.
+
+3.  **Immutability**:
+    *   Once data is added to a block and the block is added to the chain, it</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 8109.12ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about machine learning.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Machine Learning (ML)** is a subset of artificial intelligence (AI) that enables computers to learn from data, identify patterns, and make decisions with minimal human intervention. Instead of being explicitly programmed to perform a specific task, ML systems improve their performance on a task through experience.
+
+Here is a comprehensive overview of how it works, its key types, and where it is used.
+
+### 1. How It Works
+At its core, machine learning is about **data** and **algorithms**.
+- **Data**: The fuel for the system. This can be structured (numbers, text) or unstructured (images, audio).
+- **Algorithm**: The mathematical model or set of rules used to process the data.
+- **Training**: The process where the algorithm analyzes the data, adjusts its internal parameters, and minimizes errors.
+- **Prediction**: Once trained, the model can apply what it has learned to new, unseen data to make predictions or classifications.
+
+### 2. Main Types of Machine Learning
+There are three primary paradigms in machine learning:
+
+| Type | Description | Example |
+| :--- | :--- | :--- |
+| **Supervised Learning** | The model is trained on labeled data (</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 8296.13ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is climate change?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Climate change** refers to long-term shifts in temperatures and weather patterns. While these shifts can be natural, the term today is most commonly used to describe the rapid changes caused by human activities, primarily since the Industrial Revolution.
+
+Here is a breakdown of the key aspects:
+
+### 1. The Core Mechanism: The Greenhouse Effect
+The Earth&#x27;s climate is regulated by a natural process called the **greenhouse effect**. Certain gases in the atmosphere—known as greenhouse gases (GHGs), such as carbon dioxide ($CO_2$), methane ($CH_4$), and nitrous oxide ($N_2O$)—trap heat from the sun, keeping the planet warm enough to support life.
+
+However, human activities have drastically increased the concentration of these gases. When we burn fossil fuels (coal, oil, and natural gas) for energy, drive cars, or clear forests, we release massive amounts of $CO_2$ and other GHGs. This thickens the &quot;blanket&quot; around the Earth, trapping more heat and causing the planet&#x27;s average temperature to rise—a phenomenon known as **global warming**, which is the primary driver of current climate change.
+
+### 2. Primary Causes
+*   **Fossil Fuel Combustion</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 8175.99ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Space exploration is one of humanity&#x27;s most ambitious and transformative endeavors, spanning from ancient stargazing to the robotic rovers currently traversing the surface of Mars. It represents our collective curiosity about the universe and our drive to understand our place within it.
+
+Here is an overview of the key aspects of space exploration:
+
+### 1. Historical Milestones
+The journey began in earnest during the **Space Race** of the mid-20th century, a competition between the United States and the Soviet Union.
+*   **1957**: The Soviet Union launched **Sputnik 1**, the first artificial satellite, marking the start of the space age.
+*   **1961**: Yuri Gagarin became the first human to orbit Earth.
+*   **1969**: NASA&#x27;s **Apollo 11** mission successfully landed astronauts Neil Armstrong and Buzz Aldrin on the Moon, fulfilling President Kennedy&#x27;s goal of landing a man on the Moon before the end of the decade.
+*   **1970s–Present**: This era saw the launch of the Space Shuttle program, the Hubble Space Telescope, and the deployment of numerous robotic probes to explore planets, moons, and asteroids.
+
+### 2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 8725.3ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Space exploration is one of humanity&#x27;s most ambitious and transformative endeavors, spanning from ancient stargazing to the robotic rovers currently walking on Mars. It represents our drive to understand our place in the universe, seek new resources, and ensure the long-term survival of our species.
+
+Here is an overview of its key aspects, milestones, and future:
+
+### 1. The Golden Age of Exploration (1957–1970s)
+The modern era began with the **Sputnik 1** launch by the Soviet Union in 1957, marking the start of the Space Age. This was quickly followed by the intense **Space Race** between the US and USSR.
+*   **Firsts**: Yuri Gagarin became the first human in space in 1961, and Neil Armstrong walked on the Moon in 1969 during the Apollo 11 mission.
+*   **Legacy**: These missions not only proved human spaceflight was possible but also spurred massive technological advancements in computing, materials science, and telecommunications.
+
+### 2. From Planets to Probes
+While humans have only visited the Moon, robotic explorers have visited every planet in our solar system and many asteroids.
+*</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 8730.21ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is blockchain?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Blockchain** is a specialized type of **distributed ledger technology (DLT)** that records data across a network of computers in a way that makes it difficult or impossible to change, hack, or cheat the system.
+
+Think of it as a **digital ledger** (like a spreadsheet or a record book) that is shared among many participants rather than being kept by a single central authority (like a bank or a government). Here is a breakdown of how it works and why it matters:
+
+### Core Characteristics
+
+1.  **Decentralization**:
+    Unlike traditional databases controlled by one entity, a blockchain is maintained by a peer-to-peer network of computers (nodes). Every node holds a copy of the entire ledger. This eliminates the need for a &quot;middleman&quot; to verify transactions.
+
+2.  **Blocks and Chains**:
+    Data is grouped into &quot;blocks.&quot; Once a block is filled with verified transactions, it is cryptographically linked to the previous block, forming a chronological &quot;chain.&quot;
+    *   **Immutability**: Because each block contains a unique hash (a digital fingerprint) of the previous block, altering data in an old block would require changing all subsequent blocks simultaneously on more than 50% of the network. This makes retro</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 8736.32ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about human biology.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Human biology is the comprehensive study of the structure, function, growth, origin, and evolution of humans. It is an interdisciplinary field that draws from anatomy, physiology, genetics, biochemistry, and molecular biology to understand how the human body works as a complex, integrated system.
+
+Here is an overview of the key pillars of human biology:
+
+### 1. Cellular Foundation
+Everything in the human body begins at the cellular level.
+*   **Structure**: Human cells are typically eukaryotic, meaning they have a nucleus containing DNA. They are specialized into different types (e.g., neurons for signaling, red blood cells for oxygen transport, muscle cells for movement).
+*   **Function**: Cells carry out essential processes like metabolism (energy production), protein synthesis, and waste removal. They communicate with one another via chemical signals to coordinate body functions.
+*   **The Cell Cycle**: Cells grow, replicate their DNA, and divide (mitosis) to repair tissues and support growth.
+
+### 2. Tissues, Organs, and Systems
+Cells group together to form **tissues** (e.g., muscle tissue, nervous tissue), which combine to form **organs** (e.g., heart, lungs, liver). These organs work in</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 8726.73ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about machine learning.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Machine Learning (ML)** is a branch of artificial intelligence (AI) that enables computers to learn from data, identify patterns, and make decisions with minimal human intervention. Instead of being explicitly programmed to perform a specific task, ML algorithms improve their performance over time as they are exposed to more data.
+
+Here is a comprehensive overview of how it works, its types, applications, and future:
+
+### 1. How It Works
+At its core, machine learning relies on three key components:
+*   **Data**: The fuel for the system. Algorithms analyze historical data to find correlations and patterns.
+*   **Algorithms**: The mathematical models used to process the data. These can range from simple linear equations to complex neural networks.
+*   **Evaluation**: A feedback loop where the model makes predictions, compares them to actual outcomes, and adjusts its internal parameters to reduce errors.
+
+### 2. Main Types of Machine Learning
+ML is generally categorized into three primary approaches:
+
+| Type | Description | Real-World Example |
+| :--- | :--- | :--- |
+| **Supervised Learning** | The algorithm is trained on labeled data (input + correct output). It learns a mapping function to predict outputs for new, unseen data</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Reasoning Benchmark</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>37.50</td>
+                        <td>37.75</td>
+                        <td>1781.8</td>
+                        <td>5874.2</td>
+                        <td>1781.8</td>
+                        <td>52.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>56.83</td>
+                        <td>59.06</td>
+                        <td>2159.9</td>
+                        <td>8530.6</td>
+                        <td>2159.9</td>
+                        <td>52.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>135.68</td>
+                        <td>137.35</td>
+                        <td>1816.8</td>
+                        <td>6775.1</td>
+                        <td>1816.8</td>
+                        <td>32.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>0</td>
+                        <td>169.44</td>
+                        <td>171.03</td>
+                        <td>2266.5</td>
+                        <td>8296.1</td>
+                        <td>2266.5</td>
+                        <td>44.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Reasoning Benchmark</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 185.01ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Solve this carefully and return only the final answer in the form &quot;FINAL: &lt;value&gt;&quot;.
+A bakery sells muffins in boxes of 6 and 8.
+A customer buys 3 boxes of 6 and 2 boxes of 8.
+She gives 10 muffins away.
+How many muffins does she have left?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: 38</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 177.55ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Solve this word problem and return only &quot;FINAL: &lt;value&gt;&quot;.
+A train travels 180 km in 3 hours, then 140 km in 2 hours.
+What is the average speed over the whole trip in km/h?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: 80</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 133.28ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Answer with only &quot;FINAL: &lt;letter&gt;&quot;.
+Three boxes are labeled:
+A: &quot;Gold is in box A&quot;
+B: &quot;Gold is not in box B&quot;
+C: &quot;Gold is in box A&quot;
+Exactly one statement is true.
+Which box contains the gold? (A, B, or C)</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 162.37ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Return only &quot;FINAL: &lt;day&gt;&quot;.
+If yesterday was two days before Thursday, what day is today?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: Friday</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 191.53ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Work step by step internally, but output only &quot;FINAL: &lt;value&gt;&quot;.
+Start with 3.
+Double it.
+Add 7.
+Divide by 2.
+Subtract 1.
+What is the final result?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: 10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 159.97ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Output only &quot;FINAL: &lt;value&gt;&quot;.
+In a group of 14 people, 5 are engineers and 4 are designers.
+The rest are analysts.
+How many analysts are there?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>FINAL: 5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 2510.9ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How many r&#x27;s are in the word &quot;strawberry&quot;?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>To determine the number of &quot;r&quot;s in the word **strawberry**, let&#x27;s break it down letter by letter:
+
+1.  s
+2.  t
+3.  **r** (1)
+4.  a
+5.  w
+6.  b
+7.  e
+8.  **r** (2)
+9.  **r** (3)
+10. y
+
+There are **3** r&#x27;s in the word &quot;strawberry&quot;.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 1790.31ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;I really liked the product, but I&#x27;d have to think twice before spending that much right now.&quot;
+Question: What issue does this sentence most likely indicate?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>The sentence most likely indicates an issue with **budget constraints** or **financial hesitation**.
+
+The speaker expresses satisfaction with the product (&quot;I really liked the product&quot;) but identifies the high cost (&quot;spending that much&quot;) as a barrier that requires further consideration (&quot;think twice&quot;) before making a purchase. This suggests the price is currently prohibitive or not aligned with their immediate financial situation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 1882.11ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;For companies our size, something in this price range is difficult to justify.&quot;
+Question: Identify the underlying concern expressed in this statement.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>The underlying concern expressed in the statement is **cost-effectiveness** or **value for money**.
+
+The speaker is indicating that the price of the item or service exceeds the perceived benefit or necessity for a company of their specific size. They are suggesting that the financial outlay is disproportionate to the return on investment or operational need, making the purchase an unjustifiable expense within their budgetary or strategic framework.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 3117.15ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>&quot;The product itself seems good, but between the subscription fee and the onboarding time, it&#x27;s a bit of a commitment.&quot;
+Question: What issues are being suggested here?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Based on the statement provided, the following issues are being suggested:
+
+1.  **High Financial Cost**: The mention of the &quot;subscription fee&quot; implies that the recurring cost is a significant barrier or concern for the user.
+2.  **High Time Commitment**: The reference to &quot;onboarding time&quot; suggests that the process of getting started is lengthy, complex, or requires a substantial investment of time before the user can see value.
+3.  **Overall Barrier to Entry**: The combination of cost and time creates a &quot;commitment&quot; that feels heavy or risky, potentially deterring users who prefer lower-cost or quicker-to-implement solutions.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Single Q&A Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>38.32</td>
+                        <td>3.26</td>
+                        <td>6120.1</td>
+                        <td>7499.4</td>
+                        <td>6120.1</td>
+                        <td>49.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Single Q&A Performance</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 11908.31ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the capital of France?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>The capital of France is **Paris**.
+
+Located in the north-central part of the country along the Seine River, Paris is not only the political center but also the largest city in France. It is renowned globally for its art, fashion, gastronomy, and culture, and has served as the nation&#x27;s capital since the Middle Ages.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 5742.66ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain quantum entanglement in simple terms.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Imagine you have two special coins. In the normal world, if you flip one coin and it lands on **Heads**, the other coin has nothing to do with it; it could be Heads or Tails, depending on how it was flipped.
+
+**Quantum entanglement** is like having two magic coins that are linked together so perfectly that they stop acting like independent objects. Here is how it works in simple terms:
+
+1.  **The Link**: You create a pair of these &quot;magic coins&quot; (quantum particles). Even if you separate them by miles or put them in different boxes, they remain connected.
+2.  **The Mystery State**: Before you look at either coin, both coins are in a strange state where they are effectively **both Heads and Tails at the same time**. This is called a &quot;superposition.&quot;
+3.  **The Moment of Measurement**: The moment you look at the first coin and see it is **Heads**, something magical happens instantly. The second coin *immediately* becomes **Tails**. It doesn&#x27;t matter how far away the second coin is; the connection happens faster than the speed of light.
+
+### A Simple Analogy
+Think of it like a pair of **magic gloves</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 1765.93ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Write a short poem about the ocean.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>A vast and breathing blue expanse,
+Where endless waves in rhythm dance.
+The salt spray kisses wind and shore,
+And secrets held for ages more.
+
+From depths where ancient sunlight dies,
+To where the horizon meets the skies,
+The ocean sings a low, deep tune,
+Beneath the moon&#x27;s and stars&#x27; own moon.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 6008.76ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What are the benefits of exercise?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Exercise offers a wide range of benefits that touch upon almost every aspect of your health, from your physical body to your mental well-being. Here are the key advantages:
+
+### 🧠 Mental &amp; Emotional Health
+*   **Stress Reduction**: Physical activity triggers the release of endorphins and dopamine, often called &quot;feel-good&quot; hormones, which can improve mood and reduce feelings of anxiety and depression.
+*   **Sharper Brain Function**: Regular exercise increases blood flow to the brain and promotes the growth of new brain cells, which can improve memory, focus, and cognitive function as you age.
+*   **Better Sleep**: Engaging in regular physical activity can help you fall asleep faster and enjoy deeper sleep, though it&#x27;s best to avoid vigorous exercise right before bedtime.
+
+### 💪 Physical Health
+*   **Weight Management**: Exercise helps burn calories and build muscle, which boosts your metabolism and makes it easier to maintain a healthy weight.
+*   **Stronger Heart &amp; Lungs**: Cardiovascular exercises (like running, swimming, or cycling) strengthen your heart muscle, improve circulation, and increase lung capacity, reducing the risk of heart disease and stroke.
+*   **Increased Energy**: While it might seem counterintuitive, spending time moving actually</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 6004.73ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How does photosynthesis work?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Photosynthesis is the biological process by which plants, algae, and certain bacteria convert light energy into chemical energy. This process is fundamental to life on Earth because it produces oxygen and forms the base of the food chain.
+
+At its core, photosynthesis can be summarized by this general equation:
+$$6CO_2 + 6H_2O + \text{light energy} \rightarrow C_6H_{12}O_6 (\text{glucose}) + 6O_2$$
+
+The process occurs primarily in the **chloroplasts** of plant cells, specifically within structures called **thylakoids** and the surrounding **stroma**. It is generally divided into two main stages: the **Light-Dependent Reactions** and the **Light-Independent Reactions** (also known as the Calvin Cycle).
+
+### 1. Light-Dependent Reactions
+This stage takes place in the **thylakoid membranes**. Its primary goal is to capture solar energy and convert it into chemical carriers (ATP and NADPH), while releasing oxygen as a byproduct.
+
+*   **Photon Absorption**: Chlorophyll and other pigments in photosystems II and I absorb photons (light particles). This exc</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 5988.82ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the theory of relativity?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**The Theory of Relativity** is a fundamental framework in physics developed by Albert Einstein in the early 20th century. It revolutionized our understanding of space, time, gravity, and the universe. It is actually composed of two distinct but related theories:
+
+### 1. Special Relativity (1905)
+This theory deals with objects moving at constant speeds, particularly those approaching the speed of light, in the absence of gravitational fields. Its core principles are:
+
+*   **The Principle of Relativity**: The laws of physics are the same for all observers in uniform motion (inertial frames). There is no &quot;absolute&quot; state of rest.
+*   **The Constancy of the Speed of Light**: The speed of light in a vacuum ($c \approx 300,000$ km/s) is the same for all observers, regardless of their motion or the motion of the light source.
+
+**Key Consequences:**
+Because the speed of light is constant, space and time are not absolute; they are relative to the observer&#x27;s motion. This leads to several counter-intuitive phenomena:
+*   **Time Dilation**: Time moves slower for an object in motion compared to an object at rest. The</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 5978.05ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Describe the water cycle.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>The **water cycle**, also known as the **hydrologic cycle**, is the continuous movement of water on, above, and below the surface of the Earth. Driven by solar energy and gravity, this process circulates water through various states (liquid, vapor, and ice) and locations, ensuring that water is constantly recycled and purified.
+
+Here are the key stages of the water cycle:
+
+### 1. Evaporation
+The cycle begins when the sun heats up water in oceans, lakes, and rivers. This heat energy causes water molecules to move faster and rise into the atmosphere as **water vapor** (a gas). This is the primary way water enters the air.
+
+### 2. Transpiration
+While evaporation comes from bodies of water, **transpiration** is the release of water vapor from plants. Plants absorb water through their roots and release it through tiny pores in their leaves. Together, evaporation and transpiration are often referred to as **evapotranspiration**.
+
+### 3. Condensation
+As water vapor rises higher into the atmosphere, it encounters cooler temperatures. This cooling causes the vapor to lose energy and change back into liquid water droplets. These droplets cluster together to form **clouds**. This process is similar to</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 5874.12ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What causes seasons on Earth?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>The primary cause of the seasons on Earth is the **tilt of Earth&#x27;s axis** relative to its orbit around the Sun, not the changing distance between the Earth and the Sun.
+
+Here is a breakdown of how this works:
+
+1.  **Axial Tilt**: Earth does not stand upright as it travels around the Sun; instead, its axis is tilted at an angle of approximately **23.5 degrees**. This tilt remains pointed in the same direction in space (toward the North Star, Polaris) throughout the year.
+2.  **Uneven Sunlight**: Because of this fixed tilt, different parts of the Earth receive varying amounts of direct sunlight at different times of the year.
+    *   **Summer**: When a hemisphere is tilted **toward** the Sun, sunlight strikes that part of the Earth more directly. The sun appears higher in the sky, days are longer, and more solar energy is concentrated on the surface, leading to warmer temperatures.
+    *   **Winter**: When a hemisphere is tilted **away** from the Sun, sunlight hits at a slant. The sun appears lower in the sky, days are shorter, and the same amount of solar energy is spread over a larger area, resulting in cooler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 5955.5ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain how vaccines work.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Vaccines work by training your immune system to recognize and fight off specific diseases without you having to actually get sick. Think of them as a **rehearsal** or a &quot;dress run&quot; for your body&#x27;s defense forces.
+
+Here is a step-by-step breakdown of how the process works:
+
+### 1. The Immune System&#x27;s Natural Response
+To understand vaccines, it helps to understand how your immune system normally fights an infection:
+*   When a virus or bacteria enters your body, immune cells (like white blood cells) detect it as a threat.
+*   They create **antibodies** (proteins that neutralize the pathogen) and activate **T-cells** (which hunt down and destroy infected cells).
+*   Crucially, your body creates **memory cells**. These cells &quot;remember&quot; the specific shape of the invader. If the same pathogen attacks again, these memory cells trigger a rapid and powerful response, often stopping the infection before you even feel sick.
+
+### 2. How Vaccines Mimic This Process
+Vaccines introduce a harmless version of the germ (or a piece of it) into your body to trick the immune system into thinking it has encountered the real thing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 5899.02ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is machine learning?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>**Machine Learning (ML)** is a subset of artificial intelligence (AI) that enables computer systems to learn from data, identify patterns, and make decisions with minimal human intervention.
+
+Instead of being explicitly programmed with specific rules for every scenario (traditional programming), machine learning algorithms use statistical techniques to analyze input data, build mathematical models, and improve their performance over time as they are exposed to more data.
+
+### How It Works
+The core process generally involves three steps:
+1.  **Data Collection**: Gathering a large dataset relevant to the problem (e.g., images of cats and dogs, historical stock prices, or customer purchase history).
+2.  **Training**: The algorithm processes this data to find underlying patterns and relationships. During this phase, the model adjusts its internal parameters to minimize errors.
+3.  **Prediction/Application**: Once trained, the model can apply what it has learned to new, unseen data to make predictions or classifications (e.g., identifying a new image as a &quot;cat&quot; or predicting next month&#x27;s stock trend).
+
+### Key Types of Machine Learning
+There are three primary paradigms in machine learning:
+
+*   **Supervised Learning**: The algorithm is trained on labeled data (input-output pairs). It learns to map inputs</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <h2>📉 Performance Charts</h2>
+        <div class="chart-container">
+            <canvas id="tpsChart" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="latencyChart" width="400" height="200"></canvas>
+        </div>
+        
+        <script>
+            const data = [{"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:23:54.337406", "concurrency": 2, "context_length": 145, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 4340, "total_output_tokens": 2733, "total_time_seconds": 48.351304342999356, "requests_per_second": 0.4136393065660025, "tokens_per_second": 146.2835407670668, "input_tps": 89.75972952482255, "output_tps": 56.52381124224424, "latency_mean_ms": 4681.70850070037, "latency_median_ms": 4508.468481002637, "latency_p95_ms": 6161.482180999883, "latency_p99_ms": 6161.482180999883, "ttft_mean_ms": 4681.70850070037, "ttft_median_ms": 4508.468481002637, "ttft_p95_ms": 6161.482180999883, "tpot_mean_ms": 34.236025003042876, "tpot_median_ms": 34.03962123855375, "gpu_utilization": 39.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:24:36.720513", "concurrency": 4, "context_length": 145, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 8680, "total_output_tokens": 5557, "total_time_seconds": 43.64705531299842, "requests_per_second": 0.9164421222269192, "tokens_per_second": 326.1846623536162, "input_tps": 198.86794052324146, "output_tps": 127.31672183037475, "latency_mean_ms": 4079.7597922497516, "latency_median_ms": 4089.339262001886, "latency_p95_ms": 5508.383590000449, "latency_p99_ms": 5743.699678001576, "ttft_mean_ms": 4079.7597922497516, "ttft_median_ms": 4089.339262001886, "ttft_p95_ms": 5508.383590000449, "tpot_mean_ms": 29.37529349606762, "tpot_median_ms": 28.391797588233647, "gpu_utilization": 57.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:25:16.337156", "concurrency": 6, "context_length": 145, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 13020, "total_output_tokens": 8320, "total_time_seconds": 40.22434499699739, "requests_per_second": 1.491633984455901, "tokens_per_second": 530.5244871381487, "input_tps": 323.6845746269305, "output_tps": 206.83991251121827, "latency_mean_ms": 3812.9116589503005, "latency_median_ms": 3718.799541999033, "latency_p95_ms": 4661.627650999435, "latency_p99_ms": 4931.376177999482, "ttft_mean_ms": 3812.9116589503005, "ttft_median_ms": 3718.799541999033, "ttft_p95_ms": 4661.627650999435, "tpot_mean_ms": 27.490755584559416, "tpot_median_ms": 27.599742842452642, "gpu_utilization": 54.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:26:00.685422", "concurrency": 10, "context_length": 145, "total_requests": 100, "successful_requests": 100, "failed_requests": 0, "total_input_tokens": 21700, "total_output_tokens": 13807, "total_time_seconds": 44.961205317998974, "requests_per_second": 2.2241396620203098, "tokens_per_second": 789.7252697935514, "input_tps": 482.63830665840726, "output_tps": 307.0869631351442, "latency_mean_ms": 4292.512604119911, "latency_median_ms": 4324.456428999838, "latency_p95_ms": 5249.516388998018, "latency_p99_ms": 5472.118931997102, "ttft_mean_ms": 4292.512604119911, "ttft_median_ms": 4324.456428999838, "ttft_p95_ms": 5249.516388998018, "tpot_mean_ms": 31.10972623649899, "tpot_median_ms": 32.44874967392694, "gpu_utilization": 35.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:26:51.731444", "concurrency": 20, "context_length": 145, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 43400, "total_output_tokens": 27584, "total_time_seconds": 52.320116819999384, "requests_per_second": 3.822621434276881, "tokens_per_second": 1356.7247994535505, "input_tps": 829.5088512380831, "output_tps": 527.2159482154674, "latency_mean_ms": 4938.306736689901, "latency_median_ms": 4842.8300929990655, "latency_p95_ms": 6157.166020999284, "latency_p99_ms": 6606.295376001071, "ttft_mean_ms": 4938.306736689901, "ttft_median_ms": 4842.8300929990655, "ttft_p95_ms": 6157.166020999284, "tpot_mean_ms": 35.7902379624847, "tpot_median_ms": 35.9410951273884, "gpu_utilization": 40.0, "gpu_memory_used_gb": 31.3115234375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:27:38.747441", "concurrency": 30, "context_length": 145, "total_requests": 300, "successful_requests": 300, "failed_requests": 0, "total_input_tokens": 65100, "total_output_tokens": 40628, "total_time_seconds": 47.62198193999939, "requests_per_second": 6.299611813258435, "tokens_per_second": 2220.151192640626, "input_tps": 1367.0157634770806, "output_tps": 853.1354291635457, "latency_mean_ms": 4458.93802406669, "latency_median_ms": 4320.119780997629, "latency_p95_ms": 5663.689080996846, "latency_p99_ms": 6805.958706001547, "ttft_mean_ms": 4458.93802406669, "ttft_median_ms": 4320.119780997629, "ttft_p95_ms": 5663.689080996846, "tpot_mean_ms": 32.904224291324226, "tpot_median_ms": 31.70832100000726, "gpu_utilization": 35.0, "gpu_memory_used_gb": 31.3115234375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:28:18.988952", "concurrency": 2, "context_length": 289, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 8060, "total_output_tokens": 2972, "total_time_seconds": 41.51705238700015, "requests_per_second": 0.4817297676523494, "tokens_per_second": 265.7221398370359, "input_tps": 194.1370963638968, "output_tps": 71.58504347313912, "latency_mean_ms": 4061.647112000537, "latency_median_ms": 4125.868413000717, "latency_p95_ms": 4994.134419001057, "latency_p99_ms": 4994.134419001057, "ttft_mean_ms": 4061.647112000537, "ttft_median_ms": 4125.868413000717, "ttft_p95_ms": 4994.134419001057, "tpot_mean_ms": 27.314842219050746, "tpot_median_ms": 27.505789420004778, "gpu_utilization": 53.0, "gpu_memory_used_gb": 31.3115234375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:29:10.170899", "concurrency": 4, "context_length": 289, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 16120, "total_output_tokens": 6131, "total_time_seconds": 51.766711385000235, "requests_per_second": 0.7726973363733953, "tokens_per_second": 429.83221079111047, "input_tps": 311.39702655847833, "output_tps": 118.43518423263217, "latency_mean_ms": 4808.647148799537, "latency_median_ms": 4884.107321002375, "latency_p95_ms": 6282.799116001115, "latency_p99_ms": 6483.617598001729, "ttft_mean_ms": 4808.647148799537, "ttft_median_ms": 4884.107321002375, "ttft_p95_ms": 6282.799116001115, "tpot_mean_ms": 31.48005405047588, "tpot_median_ms": 32.542815103035096, "gpu_utilization": 42.0, "gpu_memory_used_gb": 31.3115234375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:30:00.526585", "concurrency": 6, "context_length": 289, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 24180, "total_output_tokens": 8972, "total_time_seconds": 51.594956970002386, "requests_per_second": 1.1629043519676614, "tokens_per_second": 642.5434179405319, "input_tps": 468.6504538429675, "output_tps": 173.89296409756432, "latency_mean_ms": 4998.779860999822, "latency_median_ms": 4931.846532999771, "latency_p95_ms": 6154.922027999419, "latency_p99_ms": 6754.852377001953, "ttft_mean_ms": 4998.779860999822, "ttft_median_ms": 4931.846532999771, "ttft_p95_ms": 6154.922027999419, "tpot_mean_ms": 33.40643278013168, "tpot_median_ms": 33.55893262359428, "gpu_utilization": 53.0, "gpu_memory_used_gb": 31.3203125, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:30:45.166673", "concurrency": 10, "context_length": 289, "total_requests": 100, "successful_requests": 100, "failed_requests": 0, "total_input_tokens": 40300, "total_output_tokens": 14809, "total_time_seconds": 45.238840891997825, "requests_per_second": 2.210489880559445, "tokens_per_second": 1218.1788682775045, "input_tps": 890.8274218654562, "output_tps": 327.3514464120482, "latency_mean_ms": 4263.532416230228, "latency_median_ms": 4148.38918699752, "latency_p95_ms": 5615.205340000102, "latency_p99_ms": 6882.59287800247, "ttft_mean_ms": 4263.532416230228, "ttft_median_ms": 4148.38918699752, "ttft_p95_ms": 5615.205340000102, "tpot_mean_ms": 28.771829691661328, "tpot_median_ms": 28.85838120303833, "gpu_utilization": 49.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:31:33.495786", "concurrency": 20, "context_length": 289, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 80600, "total_output_tokens": 30278, "total_time_seconds": 49.62217800600047, "requests_per_second": 4.030455897679771, "tokens_per_second": 2234.4444451146883, "input_tps": 1624.2737267649477, "output_tps": 610.1707183497405, "latency_mean_ms": 4582.514180059898, "latency_median_ms": 4469.574790000479, "latency_p95_ms": 5798.41299400141, "latency_p99_ms": 6686.676724002609, "ttft_mean_ms": 4582.514180059898, "ttft_median_ms": 4469.574790000479, "ttft_p95_ms": 5798.41299400141, "tpot_mean_ms": 30.272106575868797, "tpot_median_ms": 30.09372206016499, "gpu_utilization": 43.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:32:33.723934", "concurrency": 30, "context_length": 289, "total_requests": 300, "successful_requests": 300, "failed_requests": 0, "total_input_tokens": 120900, "total_output_tokens": 44958, "total_time_seconds": 61.522359664999385, "requests_per_second": 4.876275904135593, "tokens_per_second": 2695.8978963604036, "input_tps": 1965.139189366644, "output_tps": 730.7587069937599, "latency_mean_ms": 5582.582255539976, "latency_median_ms": 5534.166795998317, "latency_p95_ms": 7083.835518998967, "latency_p99_ms": 7534.759988000587, "ttft_mean_ms": 5582.582255539976, "ttft_median_ms": 5534.166795998317, "ttft_p95_ms": 7083.835518998967, "tpot_mean_ms": 37.28649339092854, "tpot_median_ms": 37.019146039229405, "gpu_utilization": 42.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:33:24.444947", "concurrency": 2, "context_length": 577, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 15440, "total_output_tokens": 3111, "total_time_seconds": 51.31627376599863, "requests_per_second": 0.3897399115765824, "tokens_per_second": 361.503254982859, "input_tps": 300.8792117371216, "output_tps": 60.62404324573739, "latency_mean_ms": 4951.93522024947, "latency_median_ms": 4922.419459999219, "latency_p95_ms": 6992.551346000255, "latency_p99_ms": 6992.551346000255, "ttft_mean_ms": 4951.93522024947, "ttft_median_ms": 4922.419459999219, "ttft_p95_ms": 6992.551346000255, "tpot_mean_ms": 31.7064141050191, "tpot_median_ms": 33.94442400970998, "gpu_utilization": 53.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:34:09.362944", "concurrency": 4, "context_length": 577, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 30880, "total_output_tokens": 6244, "total_time_seconds": 46.200258936001774, "requests_per_second": 0.8657960132952807, "tokens_per_second": 803.5452799393499, "input_tps": 668.3945222639567, "output_tps": 135.15075767539332, "latency_mean_ms": 4384.531440524734, "latency_median_ms": 4341.559484000754, "latency_p95_ms": 5659.4577159994515, "latency_p99_ms": 5978.793162998045, "ttft_mean_ms": 4384.531440524734, "ttft_median_ms": 4341.559484000754, "ttft_p95_ms": 5659.4577159994515, "tpot_mean_ms": 28.089706276152633, "tpot_median_ms": 28.07327519167302, "gpu_utilization": 56.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:35:02.896982", "concurrency": 6, "context_length": 577, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 46320, "total_output_tokens": 9384, "total_time_seconds": 54.13432526999895, "requests_per_second": 1.1083540748082765, "tokens_per_second": 1028.995923052004, "input_tps": 855.6493457519896, "output_tps": 173.34657730001447, "latency_mean_ms": 4926.561354816476, "latency_median_ms": 4671.901569003239, "latency_p95_ms": 7038.177543003258, "latency_p99_ms": 7744.2590549981105, "ttft_mean_ms": 4926.561354816476, "ttft_median_ms": 4671.901569003239, "ttft_p95_ms": 7038.177543003258, "tpot_mean_ms": 31.44575247722381, "tpot_median_ms": 31.055931891879062, "gpu_utilization": 44.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:36:02.941604", "concurrency": 10, "context_length": 577, "total_requests": 100, "successful_requests": 100, "failed_requests": 0, "total_input_tokens": 77200, "total_output_tokens": 16081, "total_time_seconds": 61.34050758599915, "requests_per_second": 1.630244090494367, "tokens_per_second": 1520.7079900540505, "input_tps": 1258.5484378616513, "output_tps": 262.15955219239913, "latency_mean_ms": 5626.375295819998, "latency_median_ms": 5553.224191000481, "latency_p95_ms": 7137.737450000714, "latency_p99_ms": 8526.034378999611, "ttft_mean_ms": 5626.375295819998, "ttft_median_ms": 5553.224191000481, "ttft_p95_ms": 7137.737450000714, "tpot_mean_ms": 34.99706206918863, "tpot_median_ms": 35.03308723295297, "gpu_utilization": 47.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:36:58.015213", "concurrency": 20, "context_length": 577, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 154400, "total_output_tokens": 31115, "total_time_seconds": 56.3251700059991, "requests_per_second": 3.5508104099587863, "tokens_per_second": 3293.6429660175213, "input_tps": 2741.225636488183, "output_tps": 552.4173295293382, "latency_mean_ms": 5205.125950844977, "latency_median_ms": 5107.112504003453, "latency_p95_ms": 6796.9256969990965, "latency_p99_ms": 7917.676532997575, "ttft_mean_ms": 5205.125950844977, "ttft_median_ms": 5107.112504003453, "ttft_p95_ms": 6796.9256969990965, "tpot_mean_ms": 33.469233402188834, "tpot_median_ms": 33.13803569461037, "gpu_utilization": 48.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:38:04.099879", "concurrency": 30, "context_length": 577, "total_requests": 300, "successful_requests": 300, "failed_requests": 0, "total_input_tokens": 231600, "total_output_tokens": 46884, "total_time_seconds": 67.37474977199963, "requests_per_second": 4.452706704146862, "tokens_per_second": 4133.358579325449, "input_tps": 3437.489575601377, "output_tps": 695.8690037240715, "latency_mean_ms": 6117.0144989399705, "latency_median_ms": 6032.627551001497, "latency_p95_ms": 7941.388963998179, "latency_p99_ms": 8742.416779998166, "ttft_mean_ms": 6117.0144989399705, "ttft_median_ms": 6032.627551001497, "ttft_p95_ms": 7941.388963998179, "tpot_mean_ms": 39.104837856285776, "tpot_median_ms": 38.832048278126365, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:39:01.618501", "concurrency": 2, "context_length": 1150, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 30220, "total_output_tokens": 3432, "total_time_seconds": 58.799359176002326, "requests_per_second": 0.34013976138982416, "tokens_per_second": 572.3191625145182, "input_tps": 513.9511794600244, "output_tps": 58.36798305449383, "latency_mean_ms": 5825.723901049969, "latency_median_ms": 5959.439144000498, "latency_p95_ms": 7816.072052999516, "latency_p99_ms": 7816.072052999516, "ttft_mean_ms": 5825.723901049969, "ttft_median_ms": 5959.439144000498, "ttft_p95_ms": 7816.072052999516, "tpot_mean_ms": 33.80736700766538, "tpot_median_ms": 34.24965025287643, "gpu_utilization": 50.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:39:51.822596", "concurrency": 4, "context_length": 1150, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 60440, "total_output_tokens": 6725, "total_time_seconds": 51.53254560700225, "requests_per_second": 0.7762085014206012, "tokens_per_second": 1303.351099947867, "input_tps": 1172.8510456465283, "output_tps": 130.50005430133857, "latency_mean_ms": 4893.674249849755, "latency_median_ms": 4935.396682998544, "latency_p95_ms": 6255.238149999059, "latency_p99_ms": 7395.581254000717, "ttft_mean_ms": 4893.674249849755, "ttft_median_ms": 4935.396682998544, "ttft_p95_ms": 6255.238149999059, "tpot_mean_ms": 29.150220760606373, "tpot_median_ms": 29.077890694797926, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:40:48.050631", "concurrency": 6, "context_length": 1150, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 90660, "total_output_tokens": 10146, "total_time_seconds": 56.86916138300148, "requests_per_second": 1.0550533635604893, "tokens_per_second": 1772.595156117978, "input_tps": 1594.1856323398993, "output_tps": 178.40952377807872, "latency_mean_ms": 5273.118918616517, "latency_median_ms": 5127.480528000888, "latency_p95_ms": 6994.5122779972735, "latency_p99_ms": 7281.385736001539, "ttft_mean_ms": 5273.118918616517, "ttft_median_ms": 5127.480528000888, "ttft_p95_ms": 6994.5122779972735, "tpot_mean_ms": 31.209552962275804, "tpot_median_ms": 30.57071618976587, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:41:53.783651", "concurrency": 10, "context_length": 1150, "total_requests": 100, "successful_requests": 100, "failed_requests": 0, "total_input_tokens": 151100, "total_output_tokens": 16947, "total_time_seconds": 67.64630726500036, "requests_per_second": 1.4782772932195098, "tokens_per_second": 2484.2006429365897, "input_tps": 2233.6769900546797, "output_tps": 250.52365288191035, "latency_mean_ms": 6379.908266470083, "latency_median_ms": 6324.77402099903, "latency_p95_ms": 8252.21701099872, "latency_p99_ms": 9611.39748700225, "ttft_mean_ms": 6379.908266470083, "ttft_median_ms": 6324.77402099903, "ttft_p95_ms": 8252.21701099872, "tpot_mean_ms": 37.670584116638736, "tpot_median_ms": 37.494549691875235, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:43:05.394580", "concurrency": 20, "context_length": 1150, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 302200, "total_output_tokens": 35054, "total_time_seconds": 72.89260943000045, "requests_per_second": 2.743762386392027, "tokens_per_second": 4626.724199301283, "input_tps": 4145.824965838353, "output_tps": 480.89923346293057, "latency_mean_ms": 6835.916442179714, "latency_median_ms": 6653.884536000987, "latency_p95_ms": 9650.646165999206, "latency_p99_ms": 11362.10119200041, "ttft_mean_ms": 6835.916442179714, "ttft_median_ms": 6653.884536000987, "ttft_p95_ms": 9650.646165999206, "tpot_mean_ms": 39.0534206726262, "tpot_median_ms": 38.47441074357736, "gpu_utilization": 57.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:44:34.890475", "concurrency": 30, "context_length": 1150, "total_requests": 300, "successful_requests": 300, "failed_requests": 0, "total_input_tokens": 453300, "total_output_tokens": 50192, "total_time_seconds": 91.11540500100091, "requests_per_second": 3.2925277563843838, "tokens_per_second": 5525.871283724954, "input_tps": 4975.009439896804, "output_tps": 550.86184382815, "latency_mean_ms": 8439.740455013294, "latency_median_ms": 8285.02573500009, "latency_p95_ms": 11281.971727999917, "latency_p99_ms": 12179.90585699954, "ttft_mean_ms": 8439.740455013294, "ttft_median_ms": 8285.02573500009, "ttft_p95_ms": 11281.971727999917, "tpot_mean_ms": 50.53400347558817, "tpot_median_ms": 50.69891216931557, "gpu_utilization": 42.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:45:34.328528", "concurrency": 2, "context_length": 2297, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 59700, "total_output_tokens": 3696, "total_time_seconds": 60.70245273000182, "requests_per_second": 0.32947597832591563, "tokens_per_second": 1044.3729560974875, "input_tps": 983.4857953028583, "output_tps": 60.88716079462921, "latency_mean_ms": 6012.429875049565, "latency_median_ms": 5909.891073999461, "latency_p95_ms": 8282.244337999146, "latency_p99_ms": 8282.244337999146, "ttft_mean_ms": 6012.429875049565, "ttft_median_ms": 5909.891073999461, "ttft_p95_ms": 8282.244337999146, "tpot_mean_ms": 32.66549654767501, "tpot_median_ms": 31.87087522221393, "gpu_utilization": 56.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:46:31.495740", "concurrency": 4, "context_length": 2297, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 119400, "total_output_tokens": 7125, "total_time_seconds": 58.46407594500124, "requests_per_second": 0.6841808299104752, "tokens_per_second": 2164.149487610572, "input_tps": 2042.2797772827685, "output_tps": 121.8697103278034, "latency_mean_ms": 5546.422155750315, "latency_median_ms": 5354.091878998588, "latency_p95_ms": 7292.615043999831, "latency_p99_ms": 7594.057741000142, "ttft_mean_ms": 5546.422155750315, "ttft_median_ms": 5354.091878998588, "ttft_p95_ms": 7292.615043999831, "tpot_mean_ms": 31.148159859405446, "tpot_median_ms": 31.64190725416726, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:47:41.844377", "concurrency": 6, "context_length": 2297, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 179100, "total_output_tokens": 10326, "total_time_seconds": 71.61823657200148, "requests_per_second": 0.837775444801394, "tokens_per_second": 2644.9408567824808, "input_tps": 2500.759702732161, "output_tps": 144.1811540503199, "latency_mean_ms": 6769.000006533072, "latency_median_ms": 6573.2292880020395, "latency_p95_ms": 9329.606458999478, "latency_p99_ms": 9441.80869900083, "ttft_mean_ms": 6769.000006533072, "ttft_median_ms": 6573.2292880020395, "ttft_p95_ms": 9329.606458999478, "tpot_mean_ms": 39.43829168967384, "tpot_median_ms": 39.225960170060596, "gpu_utilization": 43.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:48:54.103038", "concurrency": 10, "context_length": 2297, "total_requests": 100, "successful_requests": 100, "failed_requests": 0, "total_input_tokens": 298500, "total_output_tokens": 17229, "total_time_seconds": 73.55510893999963, "requests_per_second": 1.3595248710945693, "tokens_per_second": 4292.414280258173, "input_tps": 4058.1817402172896, "output_tps": 234.23254004088335, "latency_mean_ms": 6978.860623299771, "latency_median_ms": 6726.675496000098, "latency_p95_ms": 9840.57544100142, "latency_p99_ms": 10754.797326000698, "ttft_mean_ms": 6978.860623299771, "ttft_median_ms": 6726.675496000098, "ttft_p95_ms": 9840.57544100142, "tpot_mean_ms": 40.50826636416736, "tpot_median_ms": 39.87421305405528, "gpu_utilization": 45.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:50:36.400554", "concurrency": 20, "context_length": 2297, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 597000, "total_output_tokens": 34803, "total_time_seconds": 104.92345331899924, "requests_per_second": 1.9061515197363845, "tokens_per_second": 6021.561243120035, "input_tps": 5689.862286413108, "output_tps": 331.698956706927, "latency_mean_ms": 9658.994373804999, "latency_median_ms": 9465.918598001736, "latency_p95_ms": 13573.296454000229, "latency_p99_ms": 15099.430188998667, "ttft_mean_ms": 9658.994373804999, "ttft_median_ms": 9465.918598001736, "ttft_p95_ms": 13573.296454000229, "tpot_mean_ms": 55.68047415529989, "tpot_median_ms": 55.63279697190829, "gpu_utilization": 37.0, "gpu_memory_used_gb": 31.3037109375, "error_messages": []}, {"test_name": "Concurrency vs Context Length", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:52:40.067930", "concurrency": 30, "context_length": 2297, "total_requests": 300, "successful_requests": 300, "failed_requests": 0, "total_input_tokens": 895500, "total_output_tokens": 52080, "total_time_seconds": 125.68057398000019, "requests_per_second": 2.3870037389210177, "tokens_per_second": 7539.590009755926, "input_tps": 7125.206160679238, "output_tps": 414.38384907668865, "latency_mean_ms": 11883.41554169674, "latency_median_ms": 11722.251687002426, "latency_p95_ms": 17007.253657000547, "latency_p99_ms": 20134.745458999532, "ttft_mean_ms": 11883.41554169674, "ttft_median_ms": 11722.251687002426, "ttft_p95_ms": 17007.253657000547, "tpot_mean_ms": 68.59528975035275, "tpot_median_ms": 67.33676276000551, "gpu_utilization": 46.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:10:34.540823", "concurrency": 2, "context_length": 0, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 736, "total_output_tokens": 8975, "total_time_seconds": 137.44765567499962, "requests_per_second": 0.291019878102407, "tokens_per_second": 70.65235090631185, "input_tps": 5.354765757084289, "output_tps": 65.29758514922757, "latency_mean_ms": 6678.468603375132, "latency_median_ms": 6921.668441998918, "latency_p95_ms": 11695.520703999136, "latency_p99_ms": 11696.845878001113, "ttft_mean_ms": 6678.468603375132, "ttft_median_ms": 6921.668441998918, "ttft_p95_ms": 11695.520703999136, "tpot_mean_ms": 29.678641179583867, "tpot_median_ms": 27.89968383203245, "gpu_utilization": 48.0, "gpu_memory_used_gb": 31.2978515625, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:13:03.039433", "concurrency": 4, "context_length": 0, "total_requests": 80, "successful_requests": 80, "failed_requests": 0, "total_input_tokens": 1485, "total_output_tokens": 19007, "total_time_seconds": 151.78156718799983, "requests_per_second": 0.5270732242533135, "tokens_per_second": 135.00980639248624, "input_tps": 9.783796725202132, "output_tps": 125.22600966728412, "latency_mean_ms": 7306.318739224936, "latency_median_ms": 8229.019975000483, "latency_p95_ms": 8879.952901999786, "latency_p99_ms": 9165.106540000124, "ttft_mean_ms": 7306.318739224936, "ttft_median_ms": 8229.019975000483, "ttft_p95_ms": 8879.952901999786, "tpot_mean_ms": 30.86183015468175, "tpot_median_ms": 32.324087304687055, "gpu_utilization": 35.0, "gpu_memory_used_gb": 31.2998046875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:15:33.099350", "concurrency": 6, "context_length": 0, "total_requests": 120, "successful_requests": 120, "failed_requests": 0, "total_input_tokens": 2193, "total_output_tokens": 27679, "total_time_seconds": 152.68020524199892, "requests_per_second": 0.7859565017599981, "tokens_per_second": 195.6507718381222, "input_tps": 14.363355069663966, "output_tps": 181.28741676845823, "latency_mean_ms": 7187.88027459168, "latency_median_ms": 8145.289069001592, "latency_p95_ms": 8989.784580999185, "latency_p99_ms": 9050.69327900128, "ttft_mean_ms": 7187.88027459168, "ttft_median_ms": 8145.289069001592, "ttft_p95_ms": 8989.784580999185, "tpot_mean_ms": 31.308636120807936, "tpot_median_ms": 32.91996307422096, "gpu_utilization": 50.0, "gpu_memory_used_gb": 31.2998046875, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:18:01.901359", "concurrency": 10, "context_length": 0, "total_requests": 200, "successful_requests": 200, "failed_requests": 0, "total_input_tokens": 3658, "total_output_tokens": 46223, "total_time_seconds": 152.08255063400065, "requests_per_second": 1.3150752612067684, "tokens_per_second": 327.9863455212741, "input_tps": 24.052726527471794, "output_tps": 303.93361899380227, "latency_mean_ms": 6972.159757424987, "latency_median_ms": 6877.31060599981, "latency_p95_ms": 9075.635413000782, "latency_p99_ms": 9161.507495000478, "ttft_mean_ms": 6972.159757424987, "ttft_median_ms": 6877.31060599981, "ttft_p95_ms": 9075.635413000782, "tpot_mean_ms": 30.316280032126244, "tpot_median_ms": 31.822956929687507, "gpu_utilization": 40.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:20:30.239978", "concurrency": 20, "context_length": 0, "total_requests": 400, "successful_requests": 400, "failed_requests": 0, "total_input_tokens": 7343, "total_output_tokens": 93181, "total_time_seconds": 151.65111924300072, "requests_per_second": 2.6376330224048874, "tokens_per_second": 662.8635548605723, "input_tps": 48.420348208797726, "output_tps": 614.4432066517746, "latency_mean_ms": 7006.2252181550275, "latency_median_ms": 7268.47347399962, "latency_p95_ms": 8800.143639000453, "latency_p99_ms": 8954.958977001297, "ttft_mean_ms": 7006.2252181550275, "ttft_median_ms": 7268.47347399962, "ttft_p95_ms": 8800.143639000453, "tpot_mean_ms": 30.144004916175085, "tpot_median_ms": 28.624139519529024, "gpu_utilization": 41.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:23:06.463399", "concurrency": 30, "context_length": 0, "total_requests": 600, "successful_requests": 600, "failed_requests": 0, "total_input_tokens": 11067, "total_output_tokens": 139974, "total_time_seconds": 159.5318330350001, "requests_per_second": 3.761004863953168, "tokens_per_second": 946.7765594272507, "input_tps": 69.37173471561618, "output_tps": 877.4048247116345, "latency_mean_ms": 7173.686982131743, "latency_median_ms": 7399.623848999909, "latency_p95_ms": 9127.309551999133, "latency_p99_ms": 9171.663835999425, "ttft_mean_ms": 7173.686982131743, "ttft_median_ms": 7399.623848999909, "ttft_p95_ms": 9127.309551999133, "tpot_mean_ms": 30.794853308566775, "tpot_median_ms": 29.024294878908563, "gpu_utilization": 33.0, "gpu_memory_used_gb": 31.3056640625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:56:06.987660", "concurrency": 2, "context_length": 1, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 905, "total_output_tokens": 13312, "total_time_seconds": 211.476026534001, "requests_per_second": 0.2458907558093327, "tokens_per_second": 67.22747837194775, "input_tps": 4.279444884758578, "output_tps": 62.94803348718917, "latency_mean_ms": 8032.823971942539, "latency_median_ms": 8107.940321999195, "latency_p95_ms": 8840.44533999986, "latency_p99_ms": 15078.447264997521, "ttft_mean_ms": 8032.823971942539, "ttft_median_ms": 8107.940321999195, "ttft_p95_ms": 8840.44533999986, "tpot_mean_ms": 31.378218640400544, "tpot_median_ms": 31.671641882809354, "gpu_utilization": 32.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:57:48.832959", "concurrency": 4, "context_length": 1, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 904, "total_output_tokens": 13312, "total_time_seconds": 103.82845463000194, "requests_per_second": 0.5008260999867973, "tokens_per_second": 136.91815071946752, "input_tps": 8.7066691228474, "output_tps": 128.2114815966201, "latency_mean_ms": 7885.476635442221, "latency_median_ms": 7864.233381998929, "latency_p95_ms": 8736.015994996706, "latency_p99_ms": 8736.322470002051, "ttft_mean_ms": 7885.476635442221, "ttft_median_ms": 7864.233381998929, "ttft_p95_ms": 8736.015994996706, "tpot_mean_ms": 30.802643107196175, "tpot_median_ms": 30.719661648433316, "gpu_utilization": 56.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:58:54.767394", "concurrency": 6, "context_length": 1, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 939, "total_output_tokens": 13824, "total_time_seconds": 67.2521606679984, "requests_per_second": 0.8029481798596789, "tokens_per_second": 219.51711072719334, "input_tps": 13.962376683115528, "output_tps": 205.5547340440778, "latency_mean_ms": 7370.684422796465, "latency_median_ms": 7018.983957001183, "latency_p95_ms": 8442.799791002471, "latency_p99_ms": 8444.002387001092, "ttft_mean_ms": 7370.684422796465, "ttft_median_ms": 7018.983957001183, "ttft_p95_ms": 8442.799791002471, "tpot_mean_ms": 28.79173602654869, "tpot_median_ms": 27.41790608203587, "gpu_utilization": 37.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:59:46.234670", "concurrency": 10, "context_length": 1, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 1044, "total_output_tokens": 15360, "total_time_seconds": 52.769000529999175, "requests_per_second": 1.1370312000866873, "tokens_per_second": 310.8643301037003, "input_tps": 19.78434288150836, "output_tps": 291.07998722219196, "latency_mean_ms": 8692.152992449943, "latency_median_ms": 8782.176111002627, "latency_p95_ms": 9009.231921998435, "latency_p99_ms": 9010.240655003145, "ttft_mean_ms": 8692.152992449943, "ttft_median_ms": 8782.176111002627, "ttft_p95_ms": 9009.231921998435, "tpot_mean_ms": 33.95372262675759, "tpot_median_ms": 34.30537543360401, "gpu_utilization": 52.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:00:10.683149", "concurrency": 20, "context_length": 1, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 1044, "total_output_tokens": 15360, "total_time_seconds": 25.062445633000607, "requests_per_second": 2.394020155838099, "tokens_per_second": 654.5251106061363, "input_tps": 41.655950711582925, "output_tps": 612.8691598945534, "latency_mean_ms": 8248.58330223348, "latency_median_ms": 8482.898090998788, "latency_p95_ms": 8878.506529003062, "latency_p99_ms": 8880.580305001786, "ttft_mean_ms": 8248.58330223348, "ttft_median_ms": 8482.898090998788, "ttft_p95_ms": 8878.506529003062, "tpot_mean_ms": 32.22102852434953, "tpot_median_ms": 33.136320667964014, "gpu_utilization": 61.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:00:25.920326", "concurrency": 30, "context_length": 1, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 1044, "total_output_tokens": 15360, "total_time_seconds": 15.176965882001241, "requests_per_second": 3.9533593516972694, "tokens_per_second": 1080.8484467540334, "input_tps": 68.78845271953249, "output_tps": 1012.059994034501, "latency_mean_ms": 7478.8902378665925, "latency_median_ms": 7558.039896000992, "latency_p95_ms": 7575.882430999627, "latency_p99_ms": 7577.235488002771, "ttft_mean_ms": 7478.8902378665925, "ttft_median_ms": 7558.039896000992, "ttft_p95_ms": 7575.882430999627, "tpot_mean_ms": 29.214414991666377, "tpot_median_ms": 29.523593343753873, "gpu_utilization": 56.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:03:46.601617", "concurrency": 2, "context_length": 3, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 12874, "total_output_tokens": 13312, "total_time_seconds": 205.3862027389987, "requests_per_second": 0.25318156383698626, "tokens_per_second": 127.49639289683311, "input_tps": 62.68191255456464, "output_tps": 64.81448034226848, "latency_mean_ms": 7798.228422115454, "latency_median_ms": 7477.891346999968, "latency_p95_ms": 8895.36128400141, "latency_p99_ms": 9072.200976999738, "ttft_mean_ms": 7798.228422115454, "ttft_median_ms": 7477.891346999968, "ttft_p95_ms": 8895.36128400141, "tpot_mean_ms": 30.461829773888493, "tpot_median_ms": 29.210513074218625, "gpu_utilization": 25.0, "gpu_memory_used_gb": 31.30078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:05:24.232443", "concurrency": 4, "context_length": 3, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 12874, "total_output_tokens": 13312, "total_time_seconds": 99.577235965, "requests_per_second": 0.522207706370533, "tokens_per_second": 262.97174998113036, "input_tps": 129.2865771502739, "output_tps": 133.68517283085646, "latency_mean_ms": 7558.4862821537035, "latency_median_ms": 7221.668704998592, "latency_p95_ms": 8279.038205997495, "latency_p99_ms": 8279.502667999623, "ttft_mean_ms": 7558.4862821537035, "ttft_median_ms": 7221.668704998592, "ttft_p95_ms": 8279.038205997495, "tpot_mean_ms": 29.525337039662904, "tpot_median_ms": 28.20964337890075, "gpu_utilization": 40.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:06:36.816651", "concurrency": 6, "context_length": 3, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 13368, "total_output_tokens": 13824, "total_time_seconds": 73.87486642699878, "requests_per_second": 0.7309657886604966, "tokens_per_second": 368.08188380104116, "input_tps": 180.95464190395404, "output_tps": 187.12724189708712, "latency_mean_ms": 8106.111959462902, "latency_median_ms": 8012.371658998745, "latency_p95_ms": 9187.60462100181, "latency_p99_ms": 9189.735060997918, "ttft_mean_ms": 8106.111959462902, "ttft_median_ms": 8012.371658998745, "ttft_p95_ms": 9187.60462100181, "tpot_mean_ms": 31.66449984165196, "tpot_median_ms": 31.29832679296385, "gpu_utilization": 49.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:07:17.586525", "concurrency": 10, "context_length": 3, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 14856, "total_output_tokens": 15360, "total_time_seconds": 41.40543647699815, "requests_per_second": 1.4490850744522796, "tokens_per_second": 729.7592434941681, "input_tps": 358.7934644343845, "output_tps": 370.9657790597836, "latency_mean_ms": 6798.0938985835255, "latency_median_ms": 6790.916862002632, "latency_p95_ms": 6845.797174002655, "latency_p99_ms": 6846.250197999325, "ttft_mean_ms": 6798.0938985835255, "ttft_median_ms": 6790.916862002632, "ttft_p95_ms": 6845.797174002655, "tpot_mean_ms": 26.555054291341897, "tpot_median_ms": 26.52701899219778, "gpu_utilization": 55.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:07:39.701688", "concurrency": 20, "context_length": 3, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 14856, "total_output_tokens": 15360, "total_time_seconds": 22.734123058002297, "requests_per_second": 2.639204505356115, "tokens_per_second": 1329.1033888973395, "input_tps": 653.4670355261741, "output_tps": 675.6363533711655, "latency_mean_ms": 7467.779305749839, "latency_median_ms": 7124.557395000011, "latency_p95_ms": 8322.422953999194, "latency_p99_ms": 8322.584233999805, "ttft_mean_ms": 7467.779305749839, "ttft_median_ms": 7124.557395000011, "ttft_p95_ms": 8322.422953999194, "tpot_mean_ms": 29.17101291308531, "tpot_median_ms": 27.830302324218792, "gpu_utilization": 33.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:07:56.679721", "concurrency": 30, "context_length": 3, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 14856, "total_output_tokens": 15360, "total_time_seconds": 17.634292653998273, "requests_per_second": 3.402461395943547, "tokens_per_second": 1713.4795589971702, "input_tps": 842.4494416356223, "output_tps": 871.030117361548, "latency_mean_ms": 8695.067820833356, "latency_median_ms": 8787.173253997025, "latency_p95_ms": 8870.036534000974, "latency_p99_ms": 8870.241147997149, "ttft_mean_ms": 8695.067820833356, "ttft_median_ms": 8787.173253997025, "ttft_p95_ms": 8870.036534000974, "tpot_mean_ms": 33.965108675130296, "tpot_median_ms": 34.32489552342588, "gpu_utilization": 52.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:11:16.089352", "concurrency": 2, "context_length": 5, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 24866, "total_output_tokens": 13312, "total_time_seconds": 203.3947535490006, "requests_per_second": 0.2556604784177606, "tokens_per_second": 187.70395663525508, "input_tps": 122.25487416030836, "output_tps": 65.4490824749467, "latency_mean_ms": 7721.819690884401, "latency_median_ms": 7706.18241199918, "latency_p95_ms": 8443.264939000073, "latency_p99_ms": 8790.130989000318, "ttft_mean_ms": 7721.819690884401, "ttft_median_ms": 7706.18241199918, "ttft_p95_ms": 8443.264939000073, "tpot_mean_ms": 30.163358167517192, "tpot_median_ms": 30.102275046871796, "gpu_utilization": 34.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:12:55.743471", "concurrency": 4, "context_length": 5, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 24866, "total_output_tokens": 13295, "total_time_seconds": 101.6362859999972, "requests_per_second": 0.5116282977912183, "tokens_per_second": 375.466297538667, "input_tps": 244.6567164014699, "output_tps": 130.80958113719706, "latency_mean_ms": 7707.922797923507, "latency_median_ms": 7383.97760999942, "latency_p95_ms": 9191.902092999953, "latency_p99_ms": 9193.87578199894, "ttft_mean_ms": 7707.922797923507, "ttft_median_ms": 7383.97760999942, "ttft_p95_ms": 9191.902092999953, "tpot_mean_ms": 30.14240539133545, "tpot_median_ms": 28.843662539060233, "gpu_utilization": 39.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:14:00.669328", "concurrency": 6, "context_length": 5, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 25822, "total_output_tokens": 13788, "total_time_seconds": 66.23534051800016, "requests_per_second": 0.8152747397037224, "tokens_per_second": 598.0191192530453, "input_tps": 389.8523023820282, "output_tps": 208.16681687101715, "latency_mean_ms": 7240.2130949256525, "latency_median_ms": 6975.905442999647, "latency_p95_ms": 8148.892089997389, "latency_p99_ms": 8179.116735998832, "ttft_mean_ms": 7240.2130949256525, "ttft_median_ms": 6975.905442999647, "ttft_p95_ms": 8148.892089997389, "tpot_mean_ms": 28.356349225549003, "tpot_median_ms": 27.24963063671737, "gpu_utilization": 41.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:14:51.680083", "concurrency": 10, "context_length": 5, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 28692, "total_output_tokens": 15356, "total_time_seconds": 52.31380258400168, "requests_per_second": 1.1469248465289135, "tokens_per_second": 841.995760665093, "input_tps": 548.4594616101264, "output_tps": 293.5362990549666, "latency_mean_ms": 8614.655037033177, "latency_median_ms": 8415.356713001529, "latency_p95_ms": 9261.816924001323, "latency_p99_ms": 9263.854148000974, "ttft_mean_ms": 8614.655037033177, "ttft_median_ms": 8415.356713001529, "ttft_p95_ms": 9261.816924001323, "tpot_mean_ms": 33.65942806146393, "tpot_median_ms": 32.87248716016222, "gpu_utilization": 24.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:15:17.772832", "concurrency": 20, "context_length": 5, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 28692, "total_output_tokens": 15360, "total_time_seconds": 26.705545155000436, "requests_per_second": 2.2467244031813145, "tokens_per_second": 1649.5450568157212, "input_tps": 1074.3836096013047, "output_tps": 575.1614472144165, "latency_mean_ms": 8779.3060004334, "latency_median_ms": 8346.227629997884, "latency_p95_ms": 9753.970210000261, "latency_p99_ms": 9755.370744001993, "ttft_mean_ms": 8779.3060004334, "ttft_median_ms": 8346.227629997884, "ttft_p95_ms": 9753.970210000261, "tpot_mean_ms": 34.29416406419297, "tpot_median_ms": 32.602451679679234, "gpu_utilization": 25.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:15:35.284935", "concurrency": 30, "context_length": 5, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 28692, "total_output_tokens": 15360, "total_time_seconds": 17.45377901000029, "requests_per_second": 3.437650950296924, "tokens_per_second": 2523.9233277080016, "input_tps": 1643.884684431989, "output_tps": 880.0386432760125, "latency_mean_ms": 8589.60439243292, "latency_median_ms": 8756.878467000206, "latency_p95_ms": 9131.169018000946, "latency_p99_ms": 9137.575660002767, "ttft_mean_ms": 8589.60439243292, "ttft_median_ms": 8756.878467000206, "ttft_p95_ms": 9131.169018000946, "tpot_mean_ms": 33.553142157941096, "tpot_median_ms": 34.206556511719555, "gpu_utilization": 66.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:18:02.172307", "concurrency": 2, "context_length": 10, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 57948, "total_output_tokens": 9209, "total_time_seconds": 150.23400574900006, "requests_per_second": 0.3461266957554056, "tokens_per_second": 447.01597128549565, "input_tps": 385.71826472373544, "output_tps": 61.297706561760194, "latency_mean_ms": 5294.126909211696, "latency_median_ms": 3906.591873997968, "latency_p95_ms": 8559.016598999733, "latency_p99_ms": 9225.879330999305, "ttft_mean_ms": 5294.126909211696, "ttft_median_ms": 3906.591873997968, "ttft_p95_ms": 8559.016598999733, "tpot_mean_ms": 30.044144723850877, "tpot_median_ms": 31.646318396376152, "gpu_utilization": 33.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:19:14.812242", "concurrency": 4, "context_length": 10, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 57948, "total_output_tokens": 9318, "total_time_seconds": 73.95267673499984, "requests_per_second": 0.703152371162108, "tokens_per_second": 909.5816807421223, "input_tps": 783.5821846942661, "output_tps": 125.99949604785621, "latency_mean_ms": 5106.485422422688, "latency_median_ms": 3935.154820999742, "latency_p95_ms": 7867.7834049995, "latency_p99_ms": 8172.090608997678, "ttft_mean_ms": 5106.485422422688, "ttft_median_ms": 3935.154820999742, "ttft_p95_ms": 7867.7834049995, "tpot_mean_ms": 28.50247103825417, "tpot_median_ms": 27.943234738723643, "gpu_utilization": 54.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:20:09.288909", "concurrency": 6, "context_length": 10, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 60176, "total_output_tokens": 9203, "total_time_seconds": 55.7539573460017, "requests_per_second": 0.9685411147568078, "tokens_per_second": 1244.3780370502327, "input_tps": 1079.3135207704754, "output_tps": 165.06451627975744, "latency_mean_ms": 5409.972068573956, "latency_median_ms": 3791.4348159974907, "latency_p95_ms": 8771.703645001253, "latency_p99_ms": 8801.592790998257, "ttft_mean_ms": 5409.972068573956, "ttft_median_ms": 3791.4348159974907, "ttft_p95_ms": 8771.703645001253, "tpot_mean_ms": 31.5103109181103, "tpot_median_ms": 32.7530117070296, "gpu_utilization": 14.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:20:54.469257", "concurrency": 10, "context_length": 10, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 66864, "total_output_tokens": 11242, "total_time_seconds": 45.81290469800297, "requests_per_second": 1.3096746516187494, "tokens_per_second": 1704.8908056555672, "input_tps": 1459.5014317639343, "output_tps": 245.389373891633, "latency_mean_ms": 6745.522927233348, "latency_median_ms": 8673.852762000024, "latency_p95_ms": 9635.16097899992, "latency_p99_ms": 9643.75773500069, "ttft_mean_ms": 6745.522927233348, "ttft_median_ms": 8673.852762000024, "ttft_p95_ms": 9635.16097899992, "tpot_mean_ms": 36.206159128500346, "tpot_median_ms": 36.49781125410509, "gpu_utilization": 34.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:21:21.380418", "concurrency": 20, "context_length": 10, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 66864, "total_output_tokens": 10108, "total_time_seconds": 27.541914754998288, "requests_per_second": 2.1784977745278673, "tokens_per_second": 2794.7221783493164, "input_tps": 2427.7179199338552, "output_tps": 367.0042584154614, "latency_mean_ms": 6524.030700233501, "latency_median_ms": 5611.466591999488, "latency_p95_ms": 11569.219000000885, "latency_p99_ms": 11870.28505300259, "ttft_mean_ms": 6524.030700233501, "ttft_median_ms": 5611.466591999488, "ttft_p95_ms": 11569.219000000885, "tpot_mean_ms": 39.660730045357255, "tpot_median_ms": 37.768103828827265, "gpu_utilization": 43.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:21:39.907909", "concurrency": 30, "context_length": 10, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 66864, "total_output_tokens": 10893, "total_time_seconds": 19.178184042000794, "requests_per_second": 3.128554813563068, "tokens_per_second": 4054.450610637058, "input_tps": 3486.461484234683, "output_tps": 567.989126402375, "latency_mean_ms": 7367.966624166365, "latency_median_ms": 7120.048471999326, "latency_p95_ms": 11832.5967569981, "latency_p99_ms": 11968.354387001455, "ttft_mean_ms": 7367.966624166365, "ttft_median_ms": 7120.048471999326, "ttft_p95_ms": 11832.5967569981, "tpot_mean_ms": 42.178059097219595, "tpot_median_ms": 42.53039191796404, "gpu_utilization": 55.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:23:17.625749", "concurrency": 2, "context_length": 15, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 93630, "total_output_tokens": 6145, "total_time_seconds": 99.69179003200043, "requests_per_second": 0.5216076467611659, "tokens_per_second": 1000.8346722229871, "input_tps": 939.1946916586147, "output_tps": 61.639980564372394, "latency_mean_ms": 3616.373930480782, "latency_median_ms": 3467.1137959994667, "latency_p95_ms": 4955.2354919978825, "latency_p99_ms": 7045.328634998441, "ttft_mean_ms": 3616.373930480782, "ttft_median_ms": 3467.1137959994667, "ttft_p95_ms": 4955.2354919978825, "tpot_mean_ms": 30.772212548033735, "tpot_median_ms": 28.440027054039255, "gpu_utilization": 38.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:24:15.935180", "concurrency": 4, "context_length": 15, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 93630, "total_output_tokens": 6084, "total_time_seconds": 59.6043750630015, "requests_per_second": 0.8724191797168628, "tokens_per_second": 1672.930886274755, "input_tps": 1570.857842247882, "output_tps": 102.07304402687295, "latency_mean_ms": 4302.9869179423395, "latency_median_ms": 4222.829840997292, "latency_p95_ms": 5023.565150997456, "latency_p99_ms": 9868.378753999423, "ttft_mean_ms": 4302.9869179423395, "ttft_median_ms": 4222.829840997292, "ttft_p95_ms": 5023.565150997456, "tpot_mean_ms": 36.74418470945908, "tpot_median_ms": 37.831596963958155, "gpu_utilization": 48.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:24:57.766719", "concurrency": 6, "context_length": 15, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 97230, "total_output_tokens": 6451, "total_time_seconds": 42.474499848998676, "requests_per_second": 1.2713510504414576, "tokens_per_second": 2441.0175603855696, "input_tps": 2289.138196933758, "output_tps": 151.8793634518119, "latency_mean_ms": 4001.442907759392, "latency_median_ms": 3669.4158619975497, "latency_p95_ms": 6238.393425999675, "latency_p99_ms": 9501.692077999905, "ttft_mean_ms": 4001.442907759392, "ttft_median_ms": 3669.4158619975497, "ttft_p95_ms": 6238.393425999675, "tpot_mean_ms": 33.696608464468085, "tpot_median_ms": 32.886244801809404, "gpu_utilization": 20.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:25:26.609742", "concurrency": 10, "context_length": 15, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 108036, "total_output_tokens": 7117, "total_time_seconds": 29.454133038998407, "requests_per_second": 2.0370655595449945, "tokens_per_second": 3909.5701729714124, "input_tps": 3667.9402465167173, "output_tps": 241.62992645469544, "latency_mean_ms": 4294.756910099629, "latency_median_ms": 4049.6767309996358, "latency_p95_ms": 9817.90288800039, "latency_p99_ms": 10010.681465999369, "ttft_mean_ms": 4294.756910099629, "ttft_median_ms": 4049.6767309996358, "ttft_p95_ms": 9817.90288800039, "tpot_mean_ms": 36.04414548179404, "tpot_median_ms": 36.455819792782016, "gpu_utilization": 39.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:25:51.477498", "concurrency": 20, "context_length": 15, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 108036, "total_output_tokens": 7112, "total_time_seconds": 25.507319315998757, "requests_per_second": 2.3522660008559453, "tokens_per_second": 4514.31209110934, "input_tps": 4235.490161141215, "output_tps": 278.8219299681247, "latency_mean_ms": 6100.835773883288, "latency_median_ms": 5937.220818999776, "latency_p95_ms": 8475.36607299844, "latency_p99_ms": 14758.792161999736, "ttft_mean_ms": 6100.835773883288, "ttft_median_ms": 5937.220818999776, "ttft_p95_ms": 8475.36607299844, "tpot_mean_ms": 51.66703237993669, "tpot_median_ms": 53.43985110809077, "gpu_utilization": 38.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:26:10.789891", "concurrency": 30, "context_length": 15, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 108036, "total_output_tokens": 6860, "total_time_seconds": 19.260747966000054, "requests_per_second": 3.115143820266727, "tokens_per_second": 5965.292739556098, "input_tps": 5609.127962772269, "output_tps": 356.16477678382915, "latency_mean_ms": 7557.021344733524, "latency_median_ms": 7294.320060002065, "latency_p95_ms": 11643.69206700212, "latency_p99_ms": 15822.209775000374, "ttft_mean_ms": 7557.021344733524, "ttft_median_ms": 7294.320060002065, "ttft_p95_ms": 11643.69206700212, "tpot_mean_ms": 66.05711576279853, "tpot_median_ms": 65.70699420721671, "gpu_utilization": 42.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:27:51.728606", "concurrency": 2, "context_length": 20, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 129312, "total_output_tokens": 5794, "total_time_seconds": 102.95612300799985, "requests_per_second": 0.5050695236062795, "tokens_per_second": 1312.2677510836538, "input_tps": 1255.9913507033696, "output_tps": 56.2764003802843, "latency_mean_ms": 3858.4914573459455, "latency_median_ms": 3877.3398299999826, "latency_p95_ms": 4489.88326700055, "latency_p99_ms": 4509.785968999495, "ttft_mean_ms": 3858.4914573459455, "ttft_median_ms": 3877.3398299999826, "ttft_p95_ms": 4489.88326700055, "tpot_mean_ms": 34.62453481283968, "tpot_median_ms": 34.90356672072111, "gpu_utilization": 17.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:28:40.359473", "concurrency": 4, "context_length": 20, "total_requests": 52, "successful_requests": 52, "failed_requests": 0, "total_input_tokens": 129312, "total_output_tokens": 5827, "total_time_seconds": 49.95058038899879, "requests_per_second": 1.041028944909969, "tokens_per_second": 2705.4540497343905, "input_tps": 2588.7987485422677, "output_tps": 116.65530119212288, "latency_mean_ms": 3690.140871038868, "latency_median_ms": 3588.3490269989124, "latency_p95_ms": 4310.770852000132, "latency_p99_ms": 4399.64938599951, "ttft_mean_ms": 3690.140871038868, "ttft_median_ms": 3588.3490269989124, "ttft_p95_ms": 4310.770852000132, "tpot_mean_ms": 32.92041965570013, "tpot_median_ms": 32.2737417927865, "gpu_utilization": 43.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:29:22.317624", "concurrency": 6, "context_length": 20, "total_requests": 54, "successful_requests": 54, "failed_requests": 0, "total_input_tokens": 134284, "total_output_tokens": 6038, "total_time_seconds": 42.572343564999755, "requests_per_second": 1.2684291133174854, "tokens_per_second": 3296.0835192395593, "input_tps": 3154.254352828245, "output_tps": 141.8291664113144, "latency_mean_ms": 4543.260290795876, "latency_median_ms": 4517.767523997463, "latency_p95_ms": 4965.840082997602, "latency_p99_ms": 5650.850673002424, "ttft_mean_ms": 4543.260290795876, "ttft_median_ms": 4517.767523997463, "ttft_p95_ms": 4965.840082997602, "tpot_mean_ms": 40.61320653496016, "tpot_median_ms": 40.67303999099668, "gpu_utilization": 34.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:29:59.672929", "concurrency": 10, "context_length": 20, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 149208, "total_output_tokens": 6882, "total_time_seconds": 37.998296833000495, "requests_per_second": 1.5790181403049524, "tokens_per_second": 4107.815692003333, "input_tps": 3926.7023113103555, "output_tps": 181.11338069297804, "latency_mean_ms": 5525.097410716747, "latency_median_ms": 5410.847846000252, "latency_p95_ms": 6716.559234002489, "latency_p99_ms": 10735.159642001236, "ttft_mean_ms": 5525.097410716747, "ttft_median_ms": 5410.847846000252, "ttft_p95_ms": 6716.559234002489, "tpot_mean_ms": 48.27136809922378, "tpot_median_ms": 48.36434327028057, "gpu_utilization": 35.0, "gpu_memory_used_gb": 31.265625, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:30:20.621143", "concurrency": 20, "context_length": 20, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 149208, "total_output_tokens": 6671, "total_time_seconds": 21.563803402001213, "requests_per_second": 2.7824405037207742, "tokens_per_second": 7228.734054658176, "input_tps": 6919.373044652822, "output_tps": 309.36101000535473, "latency_mean_ms": 6962.365494899799, "latency_median_ms": 6961.125630001334, "latency_p95_ms": 9291.118480003206, "latency_p99_ms": 9808.6039109985, "ttft_mean_ms": 6962.365494899799, "ttft_median_ms": 6961.125630001334, "ttft_p95_ms": 9291.118480003206, "tpot_mean_ms": 62.602329376940254, "tpot_median_ms": 62.71284351352553, "gpu_utilization": 32.0, "gpu_memory_used_gb": 31.2734375, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:30:38.564919", "concurrency": 30, "context_length": 20, "total_requests": 60, "successful_requests": 60, "failed_requests": 0, "total_input_tokens": 149208, "total_output_tokens": 6726, "total_time_seconds": 18.590605347002565, "requests_per_second": 3.2274365939178, "tokens_per_second": 8387.78496393297, "input_tps": 8025.989321754785, "output_tps": 361.7956421781854, "latency_mean_ms": 8840.455176099931, "latency_median_ms": 8639.573155000107, "latency_p95_ms": 13676.75458800295, "latency_p99_ms": 15116.848965000827, "ttft_mean_ms": 8840.455176099931, "ttft_median_ms": 8639.573155000107, "ttft_p95_ms": 13676.75458800295, "tpot_mean_ms": 78.93515931474981, "tpot_median_ms": 77.48546540542603, "gpu_utilization": 52.0, "gpu_memory_used_gb": 31.2734375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:34:16.361541", "concurrency": 1, "context_length": 0, "total_requests": 105, "successful_requests": 105, "failed_requests": 0, "total_input_tokens": 8395, "total_output_tokens": 8340, "total_time_seconds": 222.39917524400153, "requests_per_second": 0.4721240529997515, "tokens_per_second": 75.24758120905564, "input_tps": 37.747442142218226, "output_tps": 37.500139066837406, "latency_mean_ms": 2067.578704428576, "latency_median_ms": 1781.8008249996637, "latency_p95_ms": 5874.176725003053, "latency_p99_ms": 7753.097102999163, "ttft_mean_ms": 2067.578704428576, "ttft_median_ms": 1781.8008249996637, "ttft_p95_ms": 5874.176725003053, "tpot_mean_ms": 29.081924475351727, "tpot_median_ms": 28.648545959760835, "gpu_utilization": 52.0, "gpu_memory_used_gb": 31.2646484375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:36:35.818169", "concurrency": 2, "context_length": 0, "total_requests": 105, "successful_requests": 105, "failed_requests": 0, "total_input_tokens": 8395, "total_output_tokens": 8078, "total_time_seconds": 142.14669378399776, "requests_per_second": 0.7386735294705844, "tokens_per_second": 115.88732429494225, "input_tps": 59.058707427671955, "output_tps": 56.82861686727029, "latency_mean_ms": 2484.8968557521794, "latency_median_ms": 2159.854533001635, "latency_p95_ms": 8530.612169997767, "latency_p99_ms": 9087.117290997412, "ttft_mean_ms": 2484.8968557521794, "ttft_median_ms": 2159.854533001635, "ttft_p95_ms": 8530.612169997767, "tpot_mean_ms": 36.17883331667315, "tpot_median_ms": 34.235381208961385, "gpu_utilization": 52.0, "gpu_memory_used_gb": 31.2646484375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:37:35.624566", "concurrency": 4, "context_length": 0, "total_requests": 105, "successful_requests": 105, "failed_requests": 0, "total_input_tokens": 8395, "total_output_tokens": 8293, "total_time_seconds": 61.12310097500085, "requests_per_second": 1.717844780861898, "tokens_per_second": 273.022797171651, "input_tps": 137.34578033652983, "output_tps": 135.67701683512115, "latency_mean_ms": 2156.093958895196, "latency_median_ms": 1816.7556920016068, "latency_p95_ms": 6775.073492000956, "latency_p99_ms": 6856.609845999628, "ttft_mean_ms": 2156.093958895196, "ttft_median_ms": 1816.7556920016068, "ttft_p95_ms": 6775.073492000956, "tpot_mean_ms": 31.290303873212306, "tpot_median_ms": 27.47383191138086, "gpu_utilization": 32.0, "gpu_memory_used_gb": 31.2646484375, "error_messages": []}, {"test_name": "Reasoning Benchmark", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T20:38:24.067049", "concurrency": 8, "context_length": 0, "total_requests": 105, "successful_requests": 105, "failed_requests": 0, "total_input_tokens": 8395, "total_output_tokens": 8317, "total_time_seconds": 49.08553633599877, "requests_per_second": 2.1391230052220944, "tokens_per_second": 340.4668920311585, "input_tps": 171.02797741751888, "output_tps": 169.4389146136396, "latency_mean_ms": 2621.3261338855473, "latency_median_ms": 2266.539145999559, "latency_p95_ms": 8296.084993999102, "latency_p99_ms": 8514.157171000988, "ttft_mean_ms": 2621.3261338855473, "ttft_median_ms": 2266.539145999559, "ttft_p95_ms": 8296.084993999102, "tpot_mean_ms": 37.283378793172105, "tpot_median_ms": 33.35421567140396, "gpu_utilization": 44.0, "gpu_memory_used_gb": 31.2646484375, "error_messages": []}, {"test_name": "Single Q&A Performance", "model": "Qwen3.5-9B Base", "timestamp": "2026-03-20T19:08:19.666289", "concurrency": 1, "context_length": 0, "total_requests": 50, "successful_requests": 50, "failed_requests": 0, "total_input_tokens": 940, "total_output_tokens": 11047, "total_time_seconds": 288.291971, "requests_per_second": 0.17343528446721815, "tokens_per_second": 41.57937509817088, "input_tps": 3.260583347983701, "output_tps": 38.318791750187174, "latency_mean_ms": 5885.576535020191, "latency_median_ms": 6120.0993319998815, "latency_p95_ms": 7499.424435000037, "latency_p99_ms": 11908.308830999886, "ttft_mean_ms": 5885.576535020191, "ttft_median_ms": 6120.0993319998815, "ttft_p95_ms": 7499.424435000037, "tpot_mean_ms": 28.711705539093806, "tpot_median_ms": 25.51810609677505, "gpu_utilization": 49.0, "gpu_memory_used_gb": 31.2939453125, "error_messages": []}];
+            
+            // TPS Chart
+            new Chart(document.getElementById('tpsChart'), {
+                type: 'line',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Output TPS',
+                        data: data.map(r => r.output_tps || 0),
+                        borderColor: '#007bff',
+                        tension: 0.1
+                    }, {
+                        label: 'Input TPS',
+                        data: data.map(r => r.input_tps || 0),
+                        borderColor: '#28a745',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Throughput by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Latency Chart
+            new Chart(document.getElementById('latencyChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Median Latency (ms)',
+                        data: data.map(r => r.latency_median_ms || 0),
+                        backgroundColor: '#dc3545'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Latency by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

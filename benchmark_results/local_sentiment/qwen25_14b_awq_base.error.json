@@ -1,0 +1,6 @@
+{
+  "model_id": "qwen25_14b_awq_base",
+  "label": "Qwen2.5-14B-Instruct-AWQ Base",
+  "timestamp": "2026-03-20T12:17:10.281156",
+  "error": "ImportError('Loading an AWQ quantized model requires gptqmodel. Please install it with `pip install gptqmodel`')"
+}

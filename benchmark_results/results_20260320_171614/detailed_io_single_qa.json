@@ -1,0 +1,228 @@
+{
+  "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+  "test_name": "Single Q&A Performance",
+  "timestamp": "2026-03-20T17:17:11.283227",
+  "total_requests": 20,
+  "detailed_io": [
+    {
+      "request_id": 1,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the capital of France?",
+      "output": "Alright, so I need to figure out the capital of France. Hmm, I'm pretty sure France is a country in Europe, right? I remember learning about different countries and their capitals in school, but I'm a bit fuzzy on the details. Let me try to recall.\n\nI think the capital is the main city where the government is located. So, I'm pretty sure Paris is a major city in France. I've heard people talk about Paris as the big city, the place where a lot of famous landmarks are. Like the Eiffel Tower and the Louvre Museum. Those are definitely in Paris.\n\nWait, but I'm not 100% certain. Maybe I should think about other capitals I know. For example, the capital of the United States is Washington D.C., which is in a different country entirely. Germany's capital is Berlin, which I also know. Italy's capital is Rome. So, those are capitals of other countries.\n\nSo, if I follow that pattern, France's capital should be a significant city in France. Paris comes to mind because I remember it's a very important city for both politics and culture. I think I've heard that the French government meetings are held there. Yeah, that makes sense.\n\nI also remember",
+      "input_tokens": 12,
+      "output_tokens": 256,
+      "latency_ms": 3248.91,
+      "ttft_ms": 3248.91,
+      "tpot_ms": 12.69
+    },
+    {
+      "request_id": 2,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain quantum entanglement in simple terms.",
+      "output": "Okay, so I need to explain quantum entanglement in simple terms. Hmm, I'm a bit fuzzy on the details, but I remember hearing something about particles being connected in a weird way. Let me try to break it down.\n\nFirst, I know that quantum mechanics deals with the tiniest particles, like electrons or photons. These particles can behave in ways that seem really strange to our everyday experience. Entanglement must be one of those strange phenomena.\n\nI think it involves pairs of particles. Maybe when two particles are entangled, their states are related somehow. So, if one particle is in a certain state, the other has to be in a specific state too, even if they're far apart. But how does that work exactly?\n\nI've heard something about the measurement of one particle affecting the other. Like, if you measure a property of one, the other instantly knows and changes its state. But does that mean they communicate faster than light? I remember someone mentioning that, but Einstein didn't like it because it seemed to violate the speed of light rule.\n\nWait, no, maybe it doesn't actually allow for faster-than-light communication because you can't control the outcome of the measurement. So it's just a correlation, not actual information transfer.",
+      "input_tokens": 15,
+      "output_tokens": 256,
+      "latency_ms": 2912.92,
+      "ttft_ms": 2912.92,
+      "tpot_ms": 11.38
+    },
+    {
+      "request_id": 3,
+      "test_name": "Single Q&A Performance",
+      "input": "Write a short poem about the ocean.",
+      "output": "Okay, so I need to write a short poem about the ocean. Hmm, where do I start? I guess I should think about what the ocean represents. It's vast, mysterious, and full of life. Maybe I can use some imagery related to the sea, like waves, tides, or fish. \n\nI remember the user provided an example poem, so maybe I can look at that for inspiration. Let me read it again:\n\n\"Shaped by crashing waves, a silent song,\nA ribbon of blue, a sea of gold.\nDeep within the depths where time forgot,\nA treasure chest of secrets, old and new.\"\n\nOkay, so the example uses imagery like crashing waves, blue, gold, depths, treasure chest, and secrets. It's quite evocative. I should aim for something similar but maybe with a different twist or focus.\n\nLet me brainstorm some ideas. The ocean can symbolize peace, infinity, or the unknown. Maybe I can focus on the rhythm of the waves or the creatures that inhabit it. I want the poem to have a nice flow, maybe four lines with a rhyme scheme. \n\nI think I'll start by setting the scene. Maybe something about the waves or the water. Then, move into what the ocean holds or",
+      "input_tokens": 13,
+      "output_tokens": 256,
+      "latency_ms": 2913.89,
+      "ttft_ms": 2913.89,
+      "tpot_ms": 11.38
+    },
+    {
+      "request_id": 4,
+      "test_name": "Single Q&A Performance",
+      "input": "What are the benefits of exercise?",
+      "output": "Okay, so I need to figure out the benefits of exercise. I've heard a lot about it, but I'm not exactly sure what all the points are. Let me start by thinking about what exercise does in general. I know it's supposed to make you feel better, but beyond that, there must be more specific benefits.\n\nFirst off, I think exercise helps with physical health. I remember reading somewhere that it can improve heart health. Maybe it strengthens the heart muscles or something like that. Also, I think it can help with blood pressure and cholesterol levels. Oh, right, the body gets cleaner too. Maybe that's why it's good for reducing risks of diseases like diabetes or high blood pressure.\n\nThen there's weight management. I've heard people say that regular exercise can help you lose weight. It makes sense because when you burn more calories than you consume, you lose weight. But I also think it helps maintain a healthy weight, which is important for overall health.\n\nMental health is another area. I've heard about exercise being good for your mood. Maybe it reduces stress and anxiety. I think it's because when your body is moving, it releases endorphins, which are like natural mood boosters. Also, maybe it can help with depression",
+      "input_tokens": 12,
+      "output_tokens": 256,
+      "latency_ms": 2907.72,
+      "ttft_ms": 2907.72,
+      "tpot_ms": 11.36
+    },
+    {
+      "request_id": 5,
+      "test_name": "Single Q&A Performance",
+      "input": "How does photosynthesis work?",
+      "output": "Okay, so I need to understand how photosynthesis works. I remember from school that it's a process plants use to make food, but I'm a bit fuzzy on the details. Let me try to break it down.\n\nFirst, I think it's related to plants converting light energy into something. Maybe ATP? I'm not entirely sure. I recall something about chlorophyll being involved because that's the green stuff on leaves. Chlorophyll must be absorbing light, probably blue and red wavelengths, which is why plants prefer those colors of light.\n\nSo, plants must be absorbing that light energy. Then, what happens next? I think they take in carbon dioxide. Plants take CO2 from the air, right? Like, during the day when it's light, they take in CO2 through their leaves. Maybe through tiny pores called stomata.\n\nNow, how does the light energy get used? I think there's something called chloroplasts where photosynthesis happens. Chloroplasts have chlorophyll and other structures. I remember there being two main stages: the light-dependent reactions and the Calvin cycle, which is the light-independent reactions.\n\nIn the light-dependent reactions, the light energy is used to split water molecules. I think water is split into oxygen, hydrogen",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2904.87,
+      "ttft_ms": 2904.87,
+      "tpot_ms": 11.35
+    },
+    {
+      "request_id": 6,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the theory of relativity?",
+      "output": "Okay, so I'm trying to understand the theory of relativity. I've heard about it a lot in the news and in sci-fi movies, but I'm not exactly sure what it entails. I think it's something Einstein came up with, right? Maybe around the early 20th century? I remember hearing that it has something to do with time and space, maybe even moving at the speed of light.\n\nAlright, let's break it down. I think there are two parts to it: special relativity and general relativity. I've heard of special relativity more often. From what I remember, it deals with objects moving at constant speeds, especially when they approach the speed of light. That must have something to do with time dilation, like how time moves slower for a fast-moving object from another object's perspective. Or is it the other way around? Maybe I got that mixed up. Also, I think it says that the laws of physics are the same for all observers in uniform motion, which I guess means they don't notice any difference if they're moving at a constant speed in a straight line.\n\nThen there's general relativity, which I believe is more about gravity. I think Einstein redefined gravity as not a force between masses,",
+      "input_tokens": 13,
+      "output_tokens": 256,
+      "latency_ms": 2912.89,
+      "ttft_ms": 2912.89,
+      "tpot_ms": 11.38
+    },
+    {
+      "request_id": 7,
+      "test_name": "Single Q&A Performance",
+      "input": "Describe the water cycle.",
+      "output": "Okay, so I need to describe the water cycle. Hmm, I remember from school that the water cycle involves processes like evaporation, condensation, precipitation, and collection. But wait, I'm a bit fuzzy on the details. Let me try to think through each step carefully.\n\nFirst, I think the cycle starts with evaporation. That's when water from oceans, lakes, and rivers turns into vapor. I remember that the sun heats the water, giving it energy, which makes it turn into steam. But wait, plants also release water from their leaves, so plants play a role too. So evaporation is both from the atmosphere and from bodies of water.\n\nNext comes condensation. After evaporation, the water vapor rises up into the air. As it goes higher, the temperature drops, and the vapor condenses into clouds. I think this is because the air is getting cooler at higher altitudes. So clouds form when the water vapor cools and turns back into liquid droplets or maybe even ice crystals.\n\nThen, precipitation happens. When the clouds get heavy enough, they release water back to the Earth. This can be rain, snow, sleet, or hail, depending on the temperature. I think it's called precipitation because it's spreading back",
+      "input_tokens": 10,
+      "output_tokens": 256,
+      "latency_ms": 2923.63,
+      "ttft_ms": 2923.63,
+      "tpot_ms": 11.42
+    },
+    {
+      "request_id": 8,
+      "test_name": "Single Q&A Performance",
+      "input": "What causes seasons on Earth?",
+      "output": "Okay, so I'm trying to figure out what causes seasons on Earth. I remember learning something about this in school, but I'm a bit fuzzy on the details. Let me think through this step by step.\n\nFirst, I know that Earth has seasons like spring, summer, autumn, and winter. These are different times of the year when different parts of the Earth experience varying amounts of sunlight. But why does this happen? I think it's because of the Earth's tilt. I've heard that Earth is tilted on its axis by about 23.5 degrees. But how does that cause seasons?\n\nHmm, maybe when one hemisphere is tilted towards the Sun, it gets more sunlight, making it summer there. And when the opposite hemisphere is tilted away, it gets less sunlight, making it winter. That makes sense because the Sun's rays would be more concentrated on one side. But why does the tilt cause different seasons in different hemispheres? Shouldn't both hemispheres be getting the same amount of sunlight?\n\nOh, wait, because the Earth's axis is tilted, the amount of sunlight each hemisphere receives changes throughout the year. When the Northern Hemisphere is tilted towards the Sun, it gets more direct sunlight, leading to summer. Simultaneously,",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2915.69,
+      "ttft_ms": 2915.69,
+      "tpot_ms": 11.39
+    },
+    {
+      "request_id": 9,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain how vaccines work.",
+      "output": "Okay, so I need to explain how vaccines work. I've heard about vaccines before, but I'm not exactly sure about the details. Let me try to break it down.\n\nFirst, I know that vaccines are used to prevent diseases, like the flu or measles. But how do they actually do that? I think it has something to do with immunity. Maybe the immune system is key here.\n\nSo, when you get a vaccine, it must be teaching your body to recognize something. I remember hearing about something called an antigen. Maybe that's what the vaccine contains. Antigens are proteins that trigger an immune response. So, the vaccine must have an antigen that's similar to the one found in the disease.\n\nWait, but the body can't just remember every possible antigen because there are so many. That must be why vaccines have something special. Oh, right! It's probably a part of the antigen, like a piece that the immune system can recognize. Maybe it's a part that won't bother the immune system too much, so it doesn't cause an allergic reaction.\n\nI think this part is called an adjuvant. Adjuvants help the immune system attach to the antigen. So, when the body encounters the adjuvant, it helps",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2922.89,
+      "ttft_ms": 2922.89,
+      "tpot_ms": 11.42
+    },
+    {
+      "request_id": 10,
+      "test_name": "Single Q&A Performance",
+      "input": "What is machine learning?",
+      "output": "Okay, so I'm trying to understand what machine learning is. I've heard the term before, maybe in a tech article or a movie, but I'm not entirely sure what it entails. Let me start by breaking it down.\n\nFrom what I gather, machine learning involves teaching computers to learn from data without being explicitly programmed. That makes sense because, as far as I know, computers usually follow set instructions. So, if you want them to do something more complex, like recognize images or make decisions, you need a different approach.\n\nI remember hearing about algorithms in machine learning. I think they are the set of rules that the computer uses to learn. But what exactly do these algorithms do? They must analyze data, find patterns, and make predictions or decisions based on that analysis. For example, maybe an algorithm looks at customer data and predicts which customers are more likely to buy a product.\n\nThen there's the part about supervised learning. I think that's when the data includes the correct answers, so the algorithm can learn from those. Like maybe if you're teaching it to recognize cats, you show it lots of pictures labeled as cats or dogs. That way, it can learn the differences and then recognize new images on its own.\n\nUnsupervised learning is another term",
+      "input_tokens": 10,
+      "output_tokens": 256,
+      "latency_ms": 2947.04,
+      "ttft_ms": 2947.04,
+      "tpot_ms": 11.51
+    },
+    {
+      "request_id": 11,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the capital of France?",
+      "output": "Okay, so I need to figure out the capital of France. I remember that France is a country in Europe, and I think I've heard it's called something like Paris before. But I'm not 100% sure. Let me try to recall. I think Paris is the main city there, and I've heard people talk about it a lot. Maybe I should think about other capitals of countries I know. For example, Germany's capital is Berlin, Italy's is Rome, Spain's is Madrid. So following that pattern, France's capital should be Paris. I don't think there are any other major cities that make more sense as the capital. Maybe I can think of the flags or the Eiffel Tower, which is in Paris, and that's a famous landmark associated with France. So yeah, I'm pretty confident that Paris is the capital.\n</think>\n\nThe capital of France is Paris.",
+      "input_tokens": 12,
+      "output_tokens": 187,
+      "latency_ms": 2140.88,
+      "ttft_ms": 2140.88,
+      "tpot_ms": 11.45
+    },
+    {
+      "request_id": 12,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain quantum entanglement in simple terms.",
+      "output": "Okay, so I need to explain quantum entanglement in simple terms. Hmm, I'm not entirely sure I understand it, but I know it's something to do with particles being connected. Maybe I can start by thinking about what I've heard before. I think it's when two particles are linked, and whatever happens to one instantly affects the other, even if they're far apart. But how does that work? Like, how do they know what to do? Maybe it's faster than light? I remember hearing something about that, but I'm not sure if that's correct.\n\nWait, I think it's not like they're communicating with each other. Maybe it's more like they're just sharing some kind of connection or state. So, if you measure one particle, it somehow influences the other without any information traveling between them. That's weird because Einstein didn't like the idea of \"spooky action at a distance.\" I should probably mention that in the explanation.\n\nI should break it down into simpler terms. Maybe start by comparing it to something people understand, like magic or something. But that's not helpful. Maybe something like a pair of gloves. If you have two gloves and you lose one, the other is still there. But in quantum ent",
+      "input_tokens": 15,
+      "output_tokens": 256,
+      "latency_ms": 2940.59,
+      "ttft_ms": 2940.59,
+      "tpot_ms": 11.49
+    },
+    {
+      "request_id": 13,
+      "test_name": "Single Q&A Performance",
+      "input": "Write a short poem about the ocean.",
+      "output": "Okay, so the user asked for a short poem about the ocean. I need to make sure the response is concise but still captures the essence of the ocean. Let me think about the key elements that make the ocean unique and beautiful. There's the vastness, the colors, the sounds, the life it supports, and the connection it has with the sky.\n\nI should start with something that evokes the open sea, maybe using imagery like waves and currents. The colors of the ocean are vibrant, so I can mention the deep blue and the hues that change with time. Maybe include something about the light reflecting off the water, like sunlight filtering through, creating a mosaic effect.\n\nNext, I want to highlight the life in the ocean. Fish, starfish, and other creatures add a sense of life and diversity. It's important to show that the ocean isn't just cold and dark but full of life and beauty.\n\nThen, I can transition to the sky, how the ocean mirrors it, creating a sense of connection. The rhythm of the waves and the birds overhead can convey a sense of harmony. Finally, I'll wrap it up by emphasizing the ocean's ability to inspire awe and wonder, tying it all together in a heartfelt conclusion.\n\nI should keep each line",
+      "input_tokens": 13,
+      "output_tokens": 256,
+      "latency_ms": 2921.09,
+      "ttft_ms": 2921.09,
+      "tpot_ms": 11.41
+    },
+    {
+      "request_id": 14,
+      "test_name": "Single Q&A Performance",
+      "input": "What are the benefits of exercise?",
+      "output": "Okay, so I need to figure out the benefits of exercise. I remember hearing a lot about it, but I'm not exactly sure what all the points are. Let me start by thinking about what I know. Exercise is supposed to be good for the body, but how exactly?\n\nWell, I think it's related to heart health. I've heard people say that regular exercise can lower blood pressure and reduce the risk of heart disease. That makes sense because when you exercise, your heart has to work harder, which might strengthen it. Also, I think it's good for cholesterol levels. Maybe it helps lower both LDL and HDL? I'm not entirely sure, but I remember reading something about that.\n\nThen there's weight management. I guess if you exercise regularly, you burn more calories, which can help you lose weight. But I also think it's not just about burning calories; it's about how you maintain a calorie deficit without starvating yourself. So, exercise could help you stay in a healthy weight range longer.\n\nMental health is another aspect. I've heard that exercise releases endorphins, which are like the body's natural mood boosters. So, doing physical activity might help reduce stress and improve your mood. It could also help with",
+      "input_tokens": 12,
+      "output_tokens": 256,
+      "latency_ms": 2921.99,
+      "ttft_ms": 2921.99,
+      "tpot_ms": 11.41
+    },
+    {
+      "request_id": 15,
+      "test_name": "Single Q&A Performance",
+      "input": "How does photosynthesis work?",
+      "output": "Okay, so I'm trying to understand how photosynthesis works. I remember learning a bit about it in school, but I need to piece it all together. Let me start from the basics. Photosynthesis is the process plants use to make their own food, right? It's something to do with converting light energy into chemical energy. I think it's in the leaves, maybe the chloroplasts because I remember learning about chlorophyll.\n\nSo, there are two main stages involved in photosynthesis. The first one is the light-dependent reactions. I think this happens in the thylakoid membranes of the chloroplast. Chlorophyll absorbs light, mostly blue and green, which gives plants their color. The energy from this light is used to split water molecules. When water is split, it releases oxygen, which is a byproduct, and gives us hydrogen ions.\n\nWait, hydrogen ions? I'm a bit fuzzy on that. I think these ions get used in the next part. The light energy also creates ATP, which is a molecule that stores energy, and NADPH, which is like a carrier for the hydrogen. So, these are important for the next stage.\n\nMoving on to the Calvin Cycle, which is the light-independent reactions. This part happens",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2924.46,
+      "ttft_ms": 2924.46,
+      "tpot_ms": 11.42
+    },
+    {
+      "request_id": 16,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the theory of relativity?",
+      "output": "Okay, so I'm trying to understand the theory of relativity. I've heard about it before, maybe from documentaries or something, but I'm not exactly sure what it entails. From what I remember, there are two parts: special and general relativity. I think Einstein was the one who developed them, right?\n\nStarting with the special theory, I think it has something to do with how the laws of physics work the same for all observers moving at a constant speed. Like, if you're in a spaceship moving at a steady velocity, the physics inside are the same as if you were stationary. That makes sense because if you're in a smooth airplane ride, it feels like you're not moving at all. But if the plane is accelerating, that's when you feel like you're moving because of the force pushing you back.\n\nThe part about the speed of light being constant is something I've heard a lot. So no matter how fast you're moving, you always measure the speed of light as 186,000 miles per second. That must mean that time and space aren't absolute, right? So if someone is moving really fast, time for them moves slower compared to someone who's not moving. I'm not entirely sure how that",
+      "input_tokens": 13,
+      "output_tokens": 256,
+      "latency_ms": 2914.03,
+      "ttft_ms": 2914.03,
+      "tpot_ms": 11.38
+    },
+    {
+      "request_id": 17,
+      "test_name": "Single Q&A Performance",
+      "input": "Describe the water cycle.",
+      "output": "Okay, so I need to describe the water cycle. Hmm, I remember it's about water moving through the Earth and atmosphere, but I'm a bit fuzzy on the details. Let me try to break it down step by step.\n\nFirst, I think it starts with evaporation. That's when water from oceans, lakes, and even the ground turns into vapor. The sun heats up the water, right? So water molecules absorb energy and turn into steam. But wait, isn't there more to it? I think plants also do evaporation through transpiration. Yeah, trees and flowers release water vapor too. So that's both from the ground and from living things.\n\nNext, after evaporation, the water vapor rises into the air. But then it can't just stay up there forever. I remember something about condensation. So when the vapor cools, it turns back into liquid droplets, forming clouds. That makes sense because as the vapor rises, it cools down, and that's when clouds form. The higher the clouds, the colder the temperature, so maybe that affects precipitation.\n\nThen comes precipitation, which is when water falls from the clouds. The main types I know are rain, snow, sleet, and hail. It depends on the",
+      "input_tokens": 10,
+      "output_tokens": 256,
+      "latency_ms": 2959.23,
+      "ttft_ms": 2959.23,
+      "tpot_ms": 11.56
+    },
+    {
+      "request_id": 18,
+      "test_name": "Single Q&A Performance",
+      "input": "What causes seasons on Earth?",
+      "output": "Okay, so I'm trying to figure out what causes seasons on Earth. I remember learning in school that it has something to do with the Earth's tilt and how sunlight changes throughout the year. But I need to break this down more clearly.\n\nFirst, I think the Earth is tilted on its axis. I've heard it's about 23.5 degrees. But how does that cause seasons? Maybe because when one hemisphere is tilted towards the sun, it gets more direct sunlight, and the other hemisphere is tilted away, getting less direct sunlight. That makes sense because the angle of the sun's rays changes, so some areas are warmer and others are colder.\n\nI also recall that the Earth's orbit around the sun is elliptical, not perfectly circular. So, the Earth is closer to the sun during certain times of the year, which might affect the seasons. But I'm not sure if the elliptical orbit is the main cause or just a factor that contributes to the seasons.\n\nAnother thing I'm a bit fuzzy on is the role of the atmosphere. I think it has something to do with how heat is distributed. Maybe the atmosphere helps to insulate the Earth, so when one side is getting more sunlight, the temperature increases, and the other side, with",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2916.65,
+      "ttft_ms": 2916.65,
+      "tpot_ms": 11.39
+    },
+    {
+      "request_id": 19,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain how vaccines work.",
+      "output": "Okay, so I need to explain how vaccines work. Hmm, I remember hearing a bit about it before, but I'm not entirely sure about the details. Let me try to think through this step by step.\n\nFirst, I know that vaccines are used to prevent diseases. But how exactly do they do that? I think it has something to do with the immune system. Oh right, the immune system is what protects our bodies from infections. So maybe vaccines teach the immune system to recognize certain germs or viruses so it can fight them off if it encounters them later.\n\nWait, so if a vaccine contains a part of a virus, like the flu shot has a bit of the flu virus, does that mean it's just training the immune system to react to that specific virus? But I've heard that some people get sick even after getting vaccinated. Does that mean the immune system isn't always reliable?\n\nI think I remember something about a process called immunization. Maybe the immune system is primed or something. So when you're young, you get sick, and that's when your immune system develops. Vaccines might be a shortcut, giving the immune system the information it needs without getting the actual disease.\n\nOh, and there's something about antibodies. I think antibodies",
+      "input_tokens": 11,
+      "output_tokens": 256,
+      "latency_ms": 2912.38,
+      "ttft_ms": 2912.38,
+      "tpot_ms": 11.38
+    },
+    {
+      "request_id": 20,
+      "test_name": "Single Q&A Performance",
+      "input": "What is machine learning?",
+      "output": "Okay, so I need to figure out what machine learning is. I've heard the term before, especially with all the tech companies talking about AI and data science. But I'm not exactly sure what it entails. Let me start by breaking down the word itself: machine learning. It combines \"machine\" and \"learning,\" so maybe it's about machines learning something.\n\nI remember hearing about algorithms that can learn from data. So perhaps machine learning involves algorithms that improve their performance as they process more data. That makes sense. But how does that actually work? Is it like teaching a computer to recognize patterns or make decisions without being explicitly programmed for every possible scenario?\n\nI think it's more about pattern recognition. Like, for example, in spam filtering, the machine learning model identifies spam emails by learning from the content and user behavior. That's probably a form of supervised learning, where the model is trained on labeled data (spam and non-spam emails) to make predictions.\n\nWait, what about unsupervised learning? I think that's when the model finds patterns in unlabeled data. Maybe like customer segmentation in marketing, where the algorithm groups customers based on purchasing behavior without being told what to group them into.\n\nThere's also reinforcement learning, which I'm less familiar with",
+      "input_tokens": 10,
+      "output_tokens": 256,
+      "latency_ms": 2927.19,
+      "ttft_ms": 2927.19,
+      "tpot_ms": 11.43
+    }
+  ]
+}

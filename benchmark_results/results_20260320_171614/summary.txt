@@ -1,0 +1,39 @@
+Benchmark Summary
+=================
+
+Run: results_20260320_171614
+Captured at: 2026-03-20T17:16:14.394315
+Backend: vLLM OpenAI-compatible API server
+Runner: run_all_benchmarks.py
+Server: python3 -m vllm.entrypoints.openai.api_server
+Model: /home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60
+Endpoint: http://localhost:8000
+
+Software
+--------
+vllm: 0.17.1
+torch: 2.10.0
+transformers: 4.57.6
+openai: 2.24.0
+
+GPU
+---
+NVIDIA GeForce RTX 5090, 32607 MiB, 591.74
+
+Completed Benchmarks
+--------------------
+- Single Q&A Performance
+- Concurrency Scaling
+- Concurrency vs Context Length
+- Multi-turn Conversation
+
+Detailed IO Captured
+--------------------
+- detailed_io_single_qa.json
+- detailed_io_concurrency.json
+- detailed_io_context_concurrency.json
+- detailed_io_multi_turn.json
+
+Notes
+-----
+The reasoning benchmark was not completed in this run. The HTML report and unified report include the completed benchmark data and available IO samples.

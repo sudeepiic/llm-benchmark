@@ -1,0 +1,24 @@
+vLLM Benchmark Summary
+======================
+
+Backend: vLLM OpenAI-compatible API server
+Runner: run_all_benchmarks.py
+Server entrypoint: python3 -m vllm.entrypoints.openai.api_server
+Model: /home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf
+Date: 20260322_013912
+Results directory: ./benchmark_results/results_20260322_013912
+
+Software versions:
+  - vllm: 0.17.1
+  - torch: 2.10.0
+  - transformers: 4.57.6
+  - openai: 2.24.0
+GPU:
+  - NVIDIA GeForce RTX 5090, 32607 MiB, 591.74
+
+Completed benchmarks:
+  - single_qa.json
+  - concurrency.json
+  - context_concurrency.json
+  - multi_turn.json
+  - reasoning.json

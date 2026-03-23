@@ -1,0 +1,461 @@
+{
+  "model_id": "qwen35_9b_base",
+  "label": "Qwen3.5-9B Base",
+  "family": "qwen35_9b",
+  "kind": "base",
+  "notes": "Current main baseline.",
+  "timestamp": "2026-03-20T11:46:38.073304",
+  "labeled_rows": 50,
+  "correct": 46,
+  "accuracy": 0.92,
+  "max_new_tokens": 128,
+  "max_seq_length": 2048,
+  "runtime_seconds": 25.96628228300324,
+  "avg_latency_ms": 517.6666563802428,
+  "expected_counts": {
+    "Positive": 23,
+    "Neutral": 14,
+    "Negative": 13
+  },
+  "predicted_counts": {
+    "Positive": 21,
+    "Neutral": 16,
+    "Negative": 13
+  },
+  "wrong": [
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 668.8855740030704,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 659.6168670002953,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 32,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 543.1594510009745,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 510.1893940009177,
+      "generated": "Sentiment: Neutral"
+    }
+  ],
+  "all_results": [
+    {
+      "line": 1,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 547.3770569988119,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 2,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 506.28228099958505,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 3,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 505.51994900160935,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 5,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 547.94681400017,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 6,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 460.2213580001262,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 7,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 516.0507539985701,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 9,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 621.3074650004273,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 10,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 465.1329279986385,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 668.8855740030704,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 12,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 629.1052480009967,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 13,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 638.8706310026464,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 14,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 482.7078850030375,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 15,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 425.44869300036225,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 16,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 463.62211399900843,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 17,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 543.4532660001423,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 19,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 599.659227002121,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 20,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 442.6452170009725,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 21,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 507.5779609978781,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 22,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 467.0277219993295,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 23,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 579.518773000018,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 24,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 420.9253270018962,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 659.6168670002953,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 26,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 568.8763250000193,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 27,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 499.01788200077135,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 28,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 480.58249300083844,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 29,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 472.78724900024827,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 30,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 547.9193479986861,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 31,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 466.95475700107636,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 32,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 543.1594510009745,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 33,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 498.6576069968578,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 34,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 472.6291200022388,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 510.1893940009177,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 37,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 549.7532039989892,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 40,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 466.3946479995502,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 41,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 557.0447850004712,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 43,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 459.44310300183133,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 44,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 565.6654630001867,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 45,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 483.15292299957946,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 46,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 462.2778990014922,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 47,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 594.6175669996592,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 48,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 500.94859399905545,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 49,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 506.4446289979969,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 50,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 418.5090479986684,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 51,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 639.6526700009417,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 52,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 512.7568790012447,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 54,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 450.1340099996014,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 55,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 490.3135719978309,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 56,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 527.5137799981167,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 57,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 483.53010800201446,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 58,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 455.5032000025676,
+      "generated": "Sentiment: Negative"
+    }
+  ]
+}

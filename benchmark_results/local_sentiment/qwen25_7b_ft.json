@@ -1,0 +1,493 @@
+{
+  "model_id": "qwen25_7b_ft",
+  "label": "Qwen2.5-7B Fine-Tuned",
+  "family": "qwen25_7b",
+  "kind": "adapter",
+  "notes": "Legacy LoRA trained on the real-estate dataset.",
+  "timestamp": "2026-03-20T11:29:48.196994",
+  "labeled_rows": 50,
+  "correct": 42,
+  "accuracy": 0.84,
+  "max_new_tokens": 128,
+  "max_seq_length": 2048,
+  "runtime_seconds": 123.01029993600241,
+  "avg_latency_ms": 2459.2098694200104,
+  "expected_counts": {
+    "Positive": 23,
+    "Neutral": 14,
+    "Negative": 13
+  },
+  "predicted_counts": {
+    "Positive": 16,
+    "Neutral": 22,
+    "Negative": 12
+  },
+  "wrong": [
+    {
+      "line": 3,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4726.389563998964,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic property information exchange and tentative scheduling of a follow-up discussion. There were no strong positive or negative emotions expressed by the customer."
+    },
+    {
+      "line": 5,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4939.449369001522,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information and pricing without any clear positive or negative sentiment expressed by the customer."
+    },
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 5746.21174099957,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic property details and pricing discussed. The customer showed interest but no clear commitment indicating neutral sentiment."
+    },
+    {
+      "line": 23,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 7305.963688999327,
+      "generated": "Sentiment: Neutral\nReason: The conversation is a standard real estate sales interaction with basic product information, pricing, and scheduling. There is no strong positive or negative emotional response from the customer."
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4956.546641002205,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic product information exchange and no clear positive or negative sentiment expressed by the customer."
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4857.768459001818,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction without clear positive or negative sentiment."
+    },
+    {
+      "line": 41,
+      "expected": "Negative",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 5154.063729998597,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction without clear positive or negative sentiment. The customer expressed interest but indicated lack of current intent."
+    },
+    {
+      "line": 44,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 7030.609019999247,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information, pricing, and scheduling a visit. The customer expressed interest and willingness to visit, indicating a neutral rather than positive or negative sentiment."
+    }
+  ],
+  "all_results": [
+    {
+      "line": 1,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 357.63465399941197,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 2,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 276.8174019984144,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 3,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4726.389563998964,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic property information exchange and tentative scheduling of a follow-up discussion. There were no strong positive or negative emotions expressed by the customer."
+    },
+    {
+      "line": 5,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4939.449369001522,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information and pricing without any clear positive or negative sentiment expressed by the customer."
+    },
+    {
+      "line": 6,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 282.6113949995488,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 7,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 4079.028547999769,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction without clear positive or negative sentiment."
+    },
+    {
+      "line": 9,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 3268.7926059988968,
+      "generated": "Sentiment: Negative\nReason: The customer expressed disinterest in the project and decided against proceeding with L&T Realty in favor of another developer."
+    },
+    {
+      "line": 10,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1685.2639659991837,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 5746.21174099957,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic property details and pricing discussed. The customer showed interest but no clear commitment indicating neutral sentiment."
+    },
+    {
+      "line": 12,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 5257.6102999992145,
+      "generated": "Sentiment: Positive\nReason: The customer expressed interest in the project, agreed to visit, and provided contact information for further communication."
+    },
+    {
+      "line": 13,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 303.5284700017655,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 14,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 6762.268640999537,
+      "generated": "Sentiment: Negative\nReason: The customer was looking for a property in Kolkata but the agent informed that no projects are available there. The conversation ended without any meaningful engagement or interest."
+    },
+    {
+      "line": 15,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 504.1503680004098,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 16,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 380.5037029997038,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 17,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1772.9756580010871,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 19,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 4820.246225997835,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involves product information, pricing, and location details without strong positive or negative emotional indicators."
+    },
+    {
+      "line": 20,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 318.10137600041344,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 21,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 272.3271360009676,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 22,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 312.03422299950034,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 23,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 7305.963688999327,
+      "generated": "Sentiment: Neutral\nReason: The conversation is a standard real estate sales interaction with basic product information, pricing, and scheduling. There is no strong positive or negative emotional response from the customer."
+    },
+    {
+      "line": 24,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1818.5127139986434,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4956.546641002205,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction with basic product information exchange and no clear positive or negative sentiment expressed by the customer."
+    },
+    {
+      "line": 26,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 364.17861199879553,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 27,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 334.9966170026164,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 28,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 1965.9478219982702,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 29,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 273.53235100235906,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 30,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 4575.164218997088,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information and pricing without clear positive or negative sentiment indicators."
+    },
+    {
+      "line": 31,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 450.4768439983309,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 32,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 4817.908199001977,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information exchange without clear positive or negative sentiment indicators."
+    },
+    {
+      "line": 33,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 409.0318440030387,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 34,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 339.6487249992788,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 4857.768459001818,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction without clear positive or negative sentiment."
+    },
+    {
+      "line": 37,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 358.6264619989379,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 40,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1764.8059070015734,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 41,
+      "expected": "Negative",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 5154.063729998597,
+      "generated": "Sentiment: Neutral\nReason: The conversation was a routine sales interaction without clear positive or negative sentiment. The customer expressed interest but indicated lack of current intent."
+    },
+    {
+      "line": 43,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 364.51149999993504,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 44,
+      "expected": "Positive",
+      "predicted": "Neutral",
+      "correct": false,
+      "latency_ms": 7030.609019999247,
+      "generated": "Sentiment: Neutral\nReason: The conversation primarily involved basic property information, pricing, and scheduling a visit. The customer expressed interest and willingness to visit, indicating a neutral rather than positive or negative sentiment."
+    },
+    {
+      "line": 45,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 394.39840900013223,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 46,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 310.646968002402,
+      "generated": "Sentiment: Negative"
+    },
+    {
+      "line": 47,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1662.9831079990254,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 48,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 5409.049358997436,
+      "generated": "Sentiment: Negative\nReason: The customer was looking for a property in Bangalore but the agent could only offer a project in Thane, leading to dissatisfaction."
+    },
+    {
+      "line": 49,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 258.4516759998223,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 50,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 1748.985645997891,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 51,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 10142.010221003147,
+      "generated": "Sentiment: Negative\nReason: The customer was looking for a smaller 3 BHK around 900 sq ft with near possession, which was not available in the project. The agent offered larger configurations and longer possession timelines, which did not align with the customer's requirements."
+    },
+    {
+      "line": 52,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 5162.2432570002275,
+      "generated": "Sentiment: Negative\nReason: The customer expressed disinterest in under-construction projects and was not interested in the available options."
+    },
+    {
+      "line": 54,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 312.2930780009483,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 55,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 1801.0812339998665,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 56,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 282.0674720023817,
+      "generated": "Sentiment: Positive"
+    },
+    {
+      "line": 57,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 400.3579249983886,
+      "generated": "Sentiment: Neutral"
+    },
+    {
+      "line": 58,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 1867.6864170010958,
+      "generated": "Sentiment: Negative"
+    }
+  ]
+}

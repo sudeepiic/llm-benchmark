@@ -1,0 +1,31 @@
+[
+  {
+    "test_name": "Single Q&A Performance",
+    "model": "Qwen3.5-9B Base",
+    "timestamp": "2026-03-20T19:08:19.666289",
+    "concurrency": 1,
+    "context_length": 0,
+    "total_requests": 50,
+    "successful_requests": 50,
+    "failed_requests": 0,
+    "total_input_tokens": 940,
+    "total_output_tokens": 11047,
+    "total_time_seconds": 288.291971,
+    "requests_per_second": 0.17343528446721815,
+    "tokens_per_second": 41.57937509817088,
+    "input_tps": 3.260583347983701,
+    "output_tps": 38.318791750187174,
+    "latency_mean_ms": 5885.576535020191,
+    "latency_median_ms": 6120.0993319998815,
+    "latency_p95_ms": 7499.424435000037,
+    "latency_p99_ms": 11908.308830999886,
+    "ttft_mean_ms": 5885.576535020191,
+    "ttft_median_ms": 6120.0993319998815,
+    "ttft_p95_ms": 7499.424435000037,
+    "tpot_mean_ms": 28.711705539093806,
+    "tpot_median_ms": 25.51810609677505,
+    "gpu_utilization": 49.0,
+    "gpu_memory_used_gb": 31.2939453125,
+    "error_messages": []
+  }
+]

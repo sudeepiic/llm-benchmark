@@ -1,0 +1,42 @@
+[
+  {
+    "test_name": "Single Q&A Performance",
+    "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf",
+    "timestamp": "2026-03-22T01:37:24.467740",
+    "concurrency": 1,
+    "context_length": 0,
+    "total_requests": 50,
+    "successful_requests": 0,
+    "failed_requests": 50,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_time_seconds": 0.069087,
+    "requests_per_second": 0.0,
+    "tokens_per_second": 0.0,
+    "input_tps": 0.0,
+    "output_tps": 0.0,
+    "latency_mean_ms": 0,
+    "latency_median_ms": 0.0,
+    "latency_p95_ms": 0.0,
+    "latency_p99_ms": 0.0,
+    "ttft_mean_ms": 0,
+    "ttft_median_ms": 0.0,
+    "ttft_p95_ms": 0.0,
+    "tpot_mean_ms": 0,
+    "tpot_median_ms": 0.0,
+    "gpu_utilization": 7.0,
+    "gpu_memory_used_gb": 17.3310546875,
+    "error_messages": [
+      "Request 1 failed",
+      "Request 2 failed",
+      "Request 3 failed",
+      "Request 4 failed",
+      "Request 5 failed",
+      "Request 6 failed",
+      "Request 7 failed",
+      "Request 8 failed",
+      "Request 9 failed",
+      "Request 10 failed"
+    ]
+  }
+]

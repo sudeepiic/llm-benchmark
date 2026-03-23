@@ -1,0 +1,17 @@
+{
+  "backend": "vLLM OpenAI-compatible API server",
+  "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf",
+  "url": "http://localhost:8001",
+  "runner": "run_all_benchmarks.py",
+  "server_entrypoint": "python3 -m vllm.entrypoints.openai.api_server",
+  "software": {
+    "vllm": "0.17.1",
+    "torch": "2.10.0",
+    "transformers": "4.57.6",
+    "openai": "2.24.0"
+  },
+  "captured_at": "2026-03-22T01:48:27.426188",
+  "gpu": [
+    "NVIDIA GeForce RTX 5090, 32607 MiB, 591.74"
+  ]
+}

@@ -1,0 +1,32 @@
+vLLM Benchmark Summary
+======================
+
+Backend: vLLM OpenAI-compatible API server
+Runner: run_all_benchmarks.py
+Server entrypoint: python3 -m vllm.entrypoints.openai.api_server
+Model: Qwen3.5-9B Base
+Date: 20260320_190331
+Results directory: /home/syd/vllm-benchmarks/benchmark_results/results_20260320_190331
+
+Server max model len: 4096
+Benchmark overrides:
+  - context_lengths: 256,512,1024,2048,4096
+  - suite_concurrency: 2,4,6,10,20,30
+  - multi_turn_turns: 1,3,5,10,15,20
+  - reasoning_concurrency: 1,2,4,8
+Note: Strict-complete suite on RTX 5090 with vLLM 0.17.1. Verified 8192 and 16384 server startup fail for Qwen3.5-9B on this backend, so context sweep is complete through the highest working limit of 4096.
+
+Software versions:
+  - vllm: 0.17.1
+  - torch: 2.10.0
+  - transformers: 4.57.6
+  - openai: 2.24.0
+GPU:
+  - NVIDIA GeForce RTX 5090, 32607 MiB, 591.74
+
+Completed benchmarks:
+  - single_qa.json
+  - concurrency.json
+  - context_concurrency.json
+  - multi_turn.json
+  - reasoning.json

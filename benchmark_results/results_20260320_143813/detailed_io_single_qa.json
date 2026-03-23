@@ -1,0 +1,228 @@
+{
+  "model": "/home/syd/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "test_name": "Single Q&A Performance",
+  "timestamp": "2026-03-20T14:39:04.723680",
+  "total_requests": 20,
+  "detailed_io": [
+    {
+      "request_id": 1,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the capital of France?",
+      "output": "The capital of France is Paris.",
+      "input_tokens": 36,
+      "output_tokens": 8,
+      "latency_ms": 606.44,
+      "ttft_ms": 606.44,
+      "tpot_ms": 75.81
+    },
+    {
+      "request_id": 2,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain quantum entanglement in simple terms.",
+      "output": "Quantum entanglement is a phenomenon in physics where pairs or groups of particles interact in such a way that the quantum state of each particle cannot be described independently of the state of the others, even when the particles are separated by large distances. This means that the state of one particle instantly influences the state of another, no matter how far apart they are.\n\nTo put it simply:\n\nImagine you have two connected marbles. If you separate these marbles and spin one marble, the other marble will start spinning in a specific way as soon as you stop the first one, no matter how far apart they are. In the quantum world, it's like the marbles are magically linked together, so the action on one instantly affects the other, even if they are light-years apart.\n\nThis might seem a bit strange because it doesn't happen with objects we can see in our everyday world. It challenges our intuition about how the universe works and has profound implications for fields like quantum computing and cryptography.",
+      "input_tokens": 39,
+      "output_tokens": 200,
+      "latency_ms": 2320.31,
+      "ttft_ms": 2320.31,
+      "tpot_ms": 11.6
+    },
+    {
+      "request_id": 3,
+      "test_name": "Single Q&A Performance",
+      "input": "Write a short poem about the ocean.",
+      "output": "Whispering waves caress the shore,\nMurmurs of the ancient and the more.\nDeep in blue embrace, mysteries lie,\nWhere sunken ships and secrets vie.\n\nCradle of life, vast and wide,\nWaves dance under moon's soft guide.\nBeneath the surface, wonders bloom,\nIn coral gardens, fish come home.\n\nOh, ocean vast, heart of the earth,\nIn your depths, stories are birthed.\nFrom stormy tempests to calm seas,\nYou hold the world, keep it free.",
+      "input_tokens": 37,
+      "output_tokens": 110,
+      "latency_ms": 1275.21,
+      "ttft_ms": 1275.21,
+      "tpot_ms": 11.59
+    },
+    {
+      "request_id": 4,
+      "test_name": "Single Q&A Performance",
+      "input": "What are the benefits of exercise?",
+      "output": "Exercise offers numerous benefits for both physical and mental health. Here are some of the key advantages:\n\n### Physical Benefits:\n1. **Improved Cardiovascular Health**: Regular exercise strengthens the heart, lowers blood pressure, improves circulation, and reduces the risk of cardiovascular diseases.\n2. **Weight Management**: Exercise helps burn calories and maintain a healthy weight or lose excess weight when combined with a balanced diet.\n3. **Increased Muscle Strength and Endurance**: Regular strength training can help build and maintain muscle mass, which in turn supports overall health and mobility.\n4. **Better Bone Density**: Weight-bearing exercises like running, jumping, and resistance training can increase bone density and reduce the risk of osteoporosis.\n5. **Enhanced Flexibility and Balance**: Activities that involve stretching and balance exercises can improve flexibility and reduce the risk of falls, especially in older adults.\n6. **Improved Sleep Quality**: Regular physical activity can help you fall asleep faster and deepen your sleep.\n7. **Boosted Immune System**: Moderate exercise can help boost your immune system and reduce the likelihood of getting sick.\n\n### Mental Benefits:\n1. **Reduced Stress and Anxiety**: Exercise can help lower levels of stress hormones like cortisol and increase endorphins, which are chemicals in the brain that act as natural",
+      "input_tokens": 36,
+      "output_tokens": 256,
+      "latency_ms": 2970.42,
+      "ttft_ms": 2970.42,
+      "tpot_ms": 11.6
+    },
+    {
+      "request_id": 5,
+      "test_name": "Single Q&A Performance",
+      "input": "How does photosynthesis work?",
+      "output": "Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy from the sun into chemical energy stored in glucose or other sugars. This process primarily occurs in the chloroplasts of plant cells, where chlorophyll, a green pigment, captures sunlight.\n\nHere\u2019s a step-by-step overview of how photosynthesis works:\n\n1. **Light Absorption**: Chlorophyll and other pigments in the thylakoid membranes of the chloroplast absorb light energy, particularly in the blue and red parts of the visible spectrum. This absorbed light energy is used to excite electrons within the chlorophyll molecules, causing them to move to a higher energy state.\n\n2. **Water Splitting (Photolysis)**: The excited electrons need to be replaced, which happens through the splitting of water molecules (H\u2082O) into oxygen (O\u2082), protons, and electrons. This process is catalyzed by light-dependent reactions such as the Photosystems I and II. Oxygen is released as a byproduct during this process.\n\n3. **Production of ATP and NADPH**: The energy captured from the light excitation is used to generate adenosine triphosphate (ATP) and nicotinamide adenine dinucleotide phosphate",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3021.1,
+      "ttft_ms": 3021.1,
+      "tpot_ms": 11.8
+    },
+    {
+      "request_id": 6,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the theory of relativity?",
+      "output": "The theory of relativity is a fundamental theory in physics that was developed by Albert Einstein. It consists of two parts: the special theory of relativity and the general theory of relativity.\n\n1. **Special Theory of Relativity (1905)**:\n   - This part of the theory deals with objects moving at constant speeds, particularly those approaching the speed of light.\n   - Key concepts include:\n     - The principle of relativity: The laws of physics are the same for all non-accelerating observers.\n     - The constancy of the speed of light: The speed of light in a vacuum is constant and will be the same for all observers, regardless of their relative motion or the motion of the light source.\n   - Consequences include time dilation (time appears to move slower for an object in motion as observed from a stationary frame) and length contraction (objects appear shorter in the direction of motion when observed from a stationary frame).\n\n2. **General Theory of Relativity (1915)**:\n   - This theory extends the principles of the special theory of relativity to include gravity.\n   - It describes gravity not as a force between masses but as a curvature of spacetime caused by mass and energy.\n   - Key concepts include:\n    ",
+      "input_tokens": 37,
+      "output_tokens": 256,
+      "latency_ms": 3072.24,
+      "ttft_ms": 3072.24,
+      "tpot_ms": 12.0
+    },
+    {
+      "request_id": 7,
+      "test_name": "Single Q&A Performance",
+      "input": "Describe the water cycle.",
+      "output": "The water cycle, also known as the hydrological cycle, is a continuous process that describes the movement of water on, above, and below the surface of the Earth. This cycle consists of several key processes: evaporation, condensation, precipitation, infiltration, and runoff. Here\u2019s a detailed description of each step:\n\n1. **Evaporation**: Water from oceans, rivers, lakes, and other bodies of water heats up by the sun and turns into vapor (water vapor). Plants also release water vapor into the air through a process called transpiration.\n\n2. **Condensation**: As water vapor rises higher into the atmosphere, it cools and changes back into liquid droplets, forming clouds. This process is called condensation.\n\n3. **Precipitation**: When these droplets combine and grow heavy, they fall from clouds as precipitation in the form of rain, snow, sleet, or hail, depending on the temperature.\n\n4. **Infiltration**: Some of the water that falls to the ground soaks into the soil and replenishes groundwater supplies. This process is called infiltration.\n\n5. **Runoff**: The rest of the water flows over the land's surface, eventually reaching rivers, lakes, and oceans. This flow is known as surface runoff.\n\n",
+      "input_tokens": 34,
+      "output_tokens": 256,
+      "latency_ms": 2957.77,
+      "ttft_ms": 2957.77,
+      "tpot_ms": 11.55
+    },
+    {
+      "request_id": 8,
+      "test_name": "Single Q&A Performance",
+      "input": "What causes seasons on Earth?",
+      "output": "The seasons on Earth are caused primarily by the tilt of the Earth's rotational axis relative to its orbit around the Sun. Here\u2019s a detailed explanation:\n\n1. **Tilt of the Axis**: The Earth's axis is tilted at an angle of approximately 23.5 degrees relative to its orbital plane (the ecliptic). This tilt remains relatively constant throughout the year.\n\n2. **Orbit Around the Sun**: As the Earth orbits the Sun, different parts of the planet receive varying amounts of direct sunlight due to this tilt. The direction in which the sun's rays hit the Earth changes throughout the year.\n\n3. **Seasonal Changes**:\n   - **Summer**: When a hemisphere is tilted towards the Sun, it receives more direct sunlight and experiences summer. The days are longer, and the temperature rises.\n   - **Winter**: Conversely, when a hemisphere is tilted away from the Sun, it receives less direct sunlight, resulting in winter. The days are shorter, and temperatures drop.\n   - **Spring and Autumn**: As the Earth transitions between these positions, we experience spring and autumn, with day lengths gradually changing and temperatures moderating.\n\n4. **Equinoxes and Solstices**: \n   - **Equinoxes** occur twice a year (",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3019.48,
+      "ttft_ms": 3019.48,
+      "tpot_ms": 11.79
+    },
+    {
+      "request_id": 9,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain how vaccines work.",
+      "output": "Vaccines work by stimulating the body's immune system to recognize and fight off specific diseases, such as influenza or measles, without causing the actual disease. Here\u2019s a step-by-step explanation of how they function:\n\n1. **Introduction of Antigen**: Vaccines contain antigens, which are usually weakened or inactivated forms of a virus or bacteria, or parts of these microorganisms (like proteins or sugars on their surface). These antigens mimic the real pathogens but do not cause the full-blown disease.\n\n2. **Immune System Activation**: When you receive a vaccine, your immune system recognizes these antigens as foreign invaders and mounts a defense. This involves producing antibodies that can recognize and bind to the specific antigen.\n\n3. **Production of Memory Cells**: In addition to producing antibodies, the immune system also creates memory cells. These are special types of white blood cells (B cells and T cells) that \"remember\" the specific antigen. If you encounter the actual pathogen later, these memory cells will quickly recognize it and mount a faster and more effective response.\n\n4. **Boosting Immunity**: If you are exposed to the actual disease after vaccination, your immune system will be primed to react much more quickly and effectively. The memory cells will rapidly produce",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3091.89,
+      "ttft_ms": 3091.89,
+      "tpot_ms": 12.08
+    },
+    {
+      "request_id": 10,
+      "test_name": "Single Q&A Performance",
+      "input": "What is machine learning?",
+      "output": "Machine learning is a subset of artificial intelligence (AI) that involves the development of algorithms and statistical models that enable computer systems to perform tasks without explicit programming. The primary goal of machine learning is to allow computers to learn from data, identify patterns, and make decisions or predictions based on that data.\n\nKey aspects of machine learning include:\n\n1. **Data**: Machine learning relies heavily on data. The quality, quantity, and type of data can significantly impact the performance of machine learning models.\n\n2. **Algorithms**: These are the mathematical formulas and procedures used to analyze and learn from the data. Common types include regression, decision trees, neural networks, and clustering algorithms.\n\n3. **Training**: This involves feeding data into the algorithm so it can learn and improve its performance. During training, the model adjusts its parameters to minimize errors in its predictions.\n\n4. **Prediction/Inference**: Once trained, a machine learning model can be used to predict outcomes for new, unseen data based on what it has learned during training.\n\n5. **Evaluation**: This step assesses how well the model performs on new data. Various metrics such as accuracy, precision, recall, and F1 score are used to evaluate the performance.\n\nMachine learning has numerous applications across various fields, including but not",
+      "input_tokens": 34,
+      "output_tokens": 256,
+      "latency_ms": 3062.73,
+      "ttft_ms": 3062.73,
+      "tpot_ms": 11.96
+    },
+    {
+      "request_id": 11,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the capital of France?",
+      "output": "The capital of France is Paris.",
+      "input_tokens": 36,
+      "output_tokens": 8,
+      "latency_ms": 107.82,
+      "ttft_ms": 107.82,
+      "tpot_ms": 13.48
+    },
+    {
+      "request_id": 12,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain quantum entanglement in simple terms.",
+      "output": "Quantum entanglement is a fascinating and somewhat mind-bending phenomenon in quantum physics where pairs or groups of particles interact in such a way that the quantum state of each particle cannot be described independently of the state of the others, even when the particles are separated by large distances.\n\nTo explain it simply:\n\nImagine you have two marbles that are magically connected. No matter how far apart you move these marbles, if you change the color of one marble, the other marble instantly changes to match it. This happens instantaneously, no matter how far apart the marbles are.\n\nIn the quantum world, these \"marbles\" are subatomic particles like electrons or photons, and their properties (like spin, polarization, or position) can become \"entangled.\" When two particles are entangled, measuring a property of one particle instantly determines the corresponding property of the other, even if they are light-years apart.\n\nThis connection between entangled particles seems to defy the classical idea that nothing can travel faster than the speed of light, which is a fundamental principle in Einstein's theory of relativity. However, quantum mechanics suggests that entanglement does not allow for faster-than-light communication because the entangled state itself doesn't convey any specific information about what will be measured until a measurement",
+      "input_tokens": 39,
+      "output_tokens": 256,
+      "latency_ms": 3022.89,
+      "ttft_ms": 3022.89,
+      "tpot_ms": 11.81
+    },
+    {
+      "request_id": 13,
+      "test_name": "Single Q&A Performance",
+      "input": "Write a short poem about the ocean.",
+      "output": "Whispering waves caress the shore,\nA symphony of the sea's lore.\nBlue as the vast, endless sky,\nThe ocean breathes, night and day.\n\nMystic depths where secrets lie,\nGlimmering pearls in the dark abyss.\nTales of old, beneath the waves,\nWhispered by the gentle lullabies.\n\nSeagulls cry as they dance on winds,\nCircling 'round the ocean's rings.\nSunset paints the water's face,\nIn hues of gold, crimson, and grace.\n\nOh, ocean, vast and wild and free,\nYour beauty never does decrease.\nForever changing, yet forever true,\nA heart of blue, beneath the sun's hue.",
+      "input_tokens": 37,
+      "output_tokens": 145,
+      "latency_ms": 1733.9,
+      "ttft_ms": 1733.9,
+      "tpot_ms": 11.96
+    },
+    {
+      "request_id": 14,
+      "test_name": "Single Q&A Performance",
+      "input": "What are the benefits of exercise?",
+      "output": "Exercise offers a wide range of benefits for both physical and mental health. Here are some of the key advantages:\n\n### Physical Health Benefits:\n1. **Improved Cardiovascular Health**: Regular exercise strengthens your heart, lowers blood pressure, and improves circulation.\n2. **Weight Management**: Exercise helps in burning calories and maintaining a healthy weight, which can reduce the risk of obesity-related conditions like type 2 diabetes and high blood pressure.\n3. **Increased Strength and Flexibility**: Regular workouts help build muscle strength and improve flexibility, which is important for daily activities and reducing the risk of injuries.\n4. **Bone Density**: Weight-bearing exercises such as running or weightlifting can increase bone density and reduce the risk of osteoporosis.\n5. **Enhanced Immune Function**: Regular physical activity can boost the immune system, helping to fight off infections more effectively.\n\n### Mental Health Benefits:\n1. **Reduced Stress and Anxiety**: Exercise has been shown to reduce stress levels and decrease symptoms of anxiety and depression.\n2. **Improved Mood**: Physical activity releases endorphins, chemicals in the brain that act as natural painkillers and mood elevators.\n3. **Better Sleep Quality**: Regular exercise can help you fall asleep faster and deepen your sleep.\n4. **Boosts Self",
+      "input_tokens": 36,
+      "output_tokens": 256,
+      "latency_ms": 3074.39,
+      "ttft_ms": 3074.39,
+      "tpot_ms": 12.01
+    },
+    {
+      "request_id": 15,
+      "test_name": "Single Q&A Performance",
+      "input": "How does photosynthesis work?",
+      "output": "Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy into chemical energy that can be used to fuel the organisms' activities. This process primarily takes place in the chloroplasts of plant cells, where chlorophyll and other pigments capture light energy.\n\nHere\u2019s a step-by-step overview of how photosynthesis works:\n\n1. **Light Absorption**: Photosynthesis begins when chlorophyll and other pigments (like carotenoids) in the thylakoid membranes of chloroplasts absorb light energy, usually from sunlight. This absorbed energy is used to split water molecules (H2O) into oxygen (O2), protons, and electrons. Oxygen is released as a byproduct.\n\n2. **Water Splitting (Photolysis)**: The energy from the absorbed light excites electrons within the chlorophyll molecules. These excited electrons are then passed through an electron transport chain embedded in the thylakoid membrane. As the electrons move through this chain, they release energy used to pump protons across the thylakoid membrane, creating a proton gradient.\n\n3. **ATP Synthesis**: The proton gradient generated by the electron transport chain drives the synthesis of adenosine triphosphate (ATP)",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3007.07,
+      "ttft_ms": 3007.07,
+      "tpot_ms": 11.75
+    },
+    {
+      "request_id": 16,
+      "test_name": "Single Q&A Performance",
+      "input": "What is the theory of relativity?",
+      "output": "The theory of relativity is a fundamental concept in physics that was developed by Albert Einstein and encompasses two parts: special relativity and general relativity.\n\n1. **Special Relativity**: Introduced in 1905, this theory primarily deals with objects moving at constant speeds, particularly those approaching the speed of light. It includes several key concepts:\n   - The laws of physics are the same for all observers in uniform motion relative to one another (principle of relativity).\n   - The speed of light in a vacuum is constant and will be the same for all observers, regardless of their relative motion or the motion of the light source.\n   - Time dilation: time appears to move slower for an object in motion compared to an object at rest, as observed from the stationary frame.\n   - Length contraction: lengths of objects appear shorter when measured in the direction of motion from a frame of reference that is moving relative to the object.\n   - Mass-energy equivalence: expressed by the famous equation E=mc\u00b2, where energy (E) equals mass (m) times the speed of light squared (c\u00b2).\n\n2. **General Relativity**: Proposed in 1915, this theory extends the principles of special relativity to non-uniform motion and explains gravity",
+      "input_tokens": 37,
+      "output_tokens": 256,
+      "latency_ms": 3008.68,
+      "ttft_ms": 3008.68,
+      "tpot_ms": 11.75
+    },
+    {
+      "request_id": 17,
+      "test_name": "Single Q&A Performance",
+      "input": "Describe the water cycle.",
+      "output": "The water cycle, also known as the hydrological cycle, is a continuous process by which water circulates between the Earth's oceans, atmosphere, and land. This cycle is essential for sustaining life on our planet. Here\u2019s a detailed description of the key components of the water cycle:\n\n1. **Evaporation**: Water from the surface of oceans, rivers, lakes, and other bodies of water evaporates into the air due to the heat from the sun. Plants also contribute to this process through transpiration, where they release water vapor into the atmosphere.\n\n2. **Condensation**: As water vapor rises higher in the atmosphere, it cools and changes back into liquid form, creating clouds. This transformation from gas to liquid is called condensation.\n\n3. **Precipitation**: When the clouds become heavy with water, precipitation occurs. This can take the form of rain, snow, sleet, or hail, depending on the temperature of the surrounding air.\n\n4. **Collection**: The precipitated water collects in bodies of water such as rivers, lakes, and oceans. It may also infiltrate the soil, replenishing groundwater supplies.\n\n5. **Runoff**: Some of the water flows over the surface of the ground and returns to bodies of water like rivers, lakes",
+      "input_tokens": 34,
+      "output_tokens": 256,
+      "latency_ms": 2953.55,
+      "ttft_ms": 2953.55,
+      "tpot_ms": 11.54
+    },
+    {
+      "request_id": 18,
+      "test_name": "Single Q&A Performance",
+      "input": "What causes seasons on Earth?",
+      "output": "Seasons on Earth are primarily caused by the tilt of the Earth's rotational axis and its revolution around the Sun. Here\u2019s a more detailed explanation:\n\n1. **Axial Tilt**: The Earth's axis is tilted at an angle of approximately 23.5 degrees relative to its orbital plane (the ecliptic). This tilt remains relatively constant as the Earth orbits the Sun.\n\n2. **Earth's Orbit**: As the Earth moves in its elliptical orbit around the Sun, different parts of the planet receive varying amounts of direct sunlight throughout the year.\n\n3. **Sunlight Intensity and Duration**: \n   - When one hemisphere is tilted towards the Sun, that hemisphere receives more direct sunlight, leading to longer days and more intense sunlight, which results in warmer temperatures\u2014this is summer.\n   - Conversely, when a hemisphere is tilted away from the Sun, it receives less direct sunlight, shorter days, and less intense sunlight, leading to colder temperatures\u2014this is winter.\n   \n4. **Equinoxes and Solstices**: \n   - **Spring and Fall Equinoxes**: Around March 20-21 and September 22-23, the Earth is positioned such that both hemispheres receive approximately equal amounts of daylight. This",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3135.67,
+      "ttft_ms": 3135.67,
+      "tpot_ms": 12.25
+    },
+    {
+      "request_id": 19,
+      "test_name": "Single Q&A Performance",
+      "input": "Explain how vaccines work.",
+      "output": "Vaccines work by stimulating the immune system to recognize and fight off specific pathogens, such as viruses or bacteria, without causing the disease itself. This process helps the body develop immunity against future infections from these pathogens. Here's a detailed explanation of how vaccines operate:\n\n1. **Introduction of Antigen**: Vaccines contain antigens, which are molecules that trigger an immune response. These antigens can be weakened or inactive forms of the pathogen (like a virus or bacteria), parts of the pathogen (such as proteins or sugars on its surface), or even synthetic versions designed to mimic the pathogen.\n\n2. **Immune System Recognition**: When you receive a vaccine, your immune system recognizes the antigens as foreign substances. The immune system then mobilizes its defenses to combat what it perceives as an invader.\n\n3. **Production of Antibodies**: Specialized cells in the immune system, called B cells, produce antibodies that specifically target the antigens. These antibodies can neutralize or mark the antigen for destruction by other components of the immune system.\n\n4. **Memory Cells Formation**: In addition to producing antibodies, some of the immune cells become memory cells. These memory cells \"remember\" the specific antigen and remain in the body long after the initial vaccination.",
+      "input_tokens": 35,
+      "output_tokens": 256,
+      "latency_ms": 3068.22,
+      "ttft_ms": 3068.22,
+      "tpot_ms": 11.99
+    },
+    {
+      "request_id": 20,
+      "test_name": "Single Q&A Performance",
+      "input": "What is machine learning?",
+      "output": "Machine learning is a subset of artificial intelligence (AI) that involves developing algorithms and statistical models that enable computer systems to improve their performance on a specific task over time without being explicitly programmed. The core idea behind machine learning is to allow computers to learn from data, identify patterns, and make decisions or predictions based on that data.\n\nKey aspects of machine learning include:\n\n1. **Data**: Machine learning algorithms operate on large datasets to learn patterns and relationships.\n2. **Models**: These are the mathematical representations of the learned patterns or rules.\n3. **Training**: This is the process where the model learns from the data.\n4. **Prediction/Inference**: Once trained, the model can be used to make predictions or decisions on new, unseen data.\n5. **Feedback**: In some cases, the system can be improved through feedback, allowing it to refine its predictions or decisions.\n\nTypes of machine learning include supervised learning, unsupervised learning, semi-supervised learning, and reinforcement learning:\n\n- **Supervised Learning**: The algorithm learns from labeled data, meaning each piece of training data is tagged with an outcome or label.\n- **Unsupervised Learning**: The algorithm identifies patterns in unlabeled data, often used for clustering or dimensionality reduction.\n- **Semi-S",
+      "input_tokens": 34,
+      "output_tokens": 256,
+      "latency_ms": 2943.58,
+      "ttft_ms": 2943.58,
+      "tpot_ms": 11.5
+    }
+  ]
+}

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vLLM Benchmark Report - /home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 40px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .metric { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #007bff; }
+        .metric-label { color: #666; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .chart-container { margin: 30px 0; }
+        .test-section { margin: 40px 0; padding: 20px; background: #fafafa; border-radius: 8px; }
+        .timestamp { color: #888; font-size: 0.9em; }
+        .io-samples { margin: 20px 0; }
+        .io-sample { background: white; border: 1px solid #e0e0e0; border-radius: 6px; margin: 15px 0; padding: 15px; }
+        .io-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        .io-badge { background: #007bff; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+        .io-metric { color: #666; font-size: 0.9em; }
+        .io-content { }
+        .io-input { margin-bottom: 12px; }
+        .io-output { }
+        .io-input strong, .io-output strong { display: block; margin-bottom: 6px; color: #333; }
+        .io-input p { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; }
+        .io-output p { background: #e8f5e9; padding: 10px; border-radius: 4px; margin: 0; font-size: 0.95em; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 vLLM Benchmark Report</h1>
+        <p class="timestamp">Generated: 2026-03-20 17:23:18</p>
+        <p><strong>Model:</strong> /home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60</p>
+        
+        <h2>📊 Summary</h2>
+        <div class="summary">
+            <div class="metric">
+                <div class="metric-value">8</div>
+                <div class="metric-label">Test Runs</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">664.5</div>
+                <div class="metric-label">Max TPS</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">2921.1</div>
+                <div class="metric-label">Min Median Latency (ms)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">96.0%</div>
+                <div class="metric-label">Max GPU Util</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency vs Context Length</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>145</td>
+                        <td>163.90</td>
+                        <td>132.56</td>
+                        <td>3037.9</td>
+                        <td>3047.9</td>
+                        <td>3037.9</td>
+                        <td>96.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Concurrency vs Context Length</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3038.46ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so the user has provided a text with three repeated sentences about context tokens and performance metrics for language models. They want a summary of the key points. Let me break this down.
+
+First, the main topic is the use of context tokens for benchmarking. The sample sentences are the same, so the repetition probably emphasizes the importance of context length. The performance metrics mentioned are tokens per second for input and output processing, which are crucial for measuring model efficiency.
+
+I should note that context length affects both latency and throughput. That&#x27;s a key point because it ties performance directly to the structure of the input data. Also, the sentences repeat a few times, so the summary should capture that repetition without redundancy.
+
+I need to make sure the summary is concise but covers all the main elements: the use of context tokens, the performance metrics (tokens per second), and the impact of context length on system performance. I should avoid any technical jargon that might confuse the reader unless it&#x27;s necessary.
+
+Let me structure the summary to first introduce the context tokens, then mention the performance metrics, and finally discuss the impact of context length. That should cover all the key points effectively.
+&lt;/think&gt;
+
+The text discusses the use of context tokens for benchmarking purposes, emphasizing the importance of context length</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 3030.67ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Alright, the user has provided a text with multiple sentences about context tokens and language model performance. They want a summary of the key points. 
+
+First, I&#x27;ll read through the text carefully. I notice the same sentence is repeated three times. It&#x27;s about context tokens used for benchmarking. The main points are the definition of context tokens, the measurement of language models&#x27; performance in tokens per second for input and output, and the impact of context length on latency and throughput.
+
+I should extract these main ideas. Context tokens are used for benchmarking, performance is measured in tokens per second, and context length affects both latency and throughput. Even though the same sentence repeats, it reinforces these points.
+
+I need to make sure the summary is concise, highlighting each key aspect without repeating information. The user probably wants a clear and succinct summary without any unnecessary details. They might be looking to understand the core concepts quickly, maybe for study or work purposes.
+
+I&#x27;ll structure the summary to first mention the context tokens, then performance metrics, and finally the impact of context length. This logical flow should help the user grasp the information easily.
+&lt;/think&gt;
+
+The text discusses the use of &quot;context tokens&quot; in benchmarking language models, which are used to measure their performance in tokens per second for</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 2575.94ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, I need to summarize the key points from the given text. Let me read through it carefully. The text is about benchmarking language models, specifically measuring their performance in tokens per second for input and output processing. It mentions context length affecting both latency and throughput.
+
+I notice the sentence is repeated three times, which probably emphasizes the importance of context length. The key points are:
+
+1. Performance is measured in tokens per second for input and output.
+2. Context length impacts latency and throughput.
+3. The sample sentence used is &quot;The quick brown fox jumps over the lazy dog.&quot;
+
+I should make sure the summary includes these points clearly and concisely. Also, I need to avoid any markdown and keep it natural. Let me structure the summary to cover each main point without going into too much detail.
+&lt;/think&gt;
+
+The text discusses the performance measurement of language models in tokens per second for both input and output processing. It highlights that context length significantly impacts both latency and throughput. A sample sentence used for benchmarking is &quot;The quick brown fox jumps over the lazy dog.&quot;</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 3037.92ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to summarize the key points from this text. Let me read through it carefully.
+
+First, the text starts with a sample sentence: &quot;The quick brown fox jumps over the lazy dog.&quot; I&#x27;ve heard this phrase before; it&#x27;s a common pangram used for testing purposes. It mentions it&#x27;s used for generating context tokens for benchmarking language models.
+
+Next, it talks about how the performance of language models is measured in tokens per second for both input processing and output generation. That makes sense because speed is important in processing text, especially for applications like chatbots or search engines.
+
+Then it mentions that context length significantly impacts both latency and throughput. Hmm, context length refers to how much of the input the model has to process. Latency would be the delay before a response, and throughput is how much data can be processed in a given time. So longer context might slow things down but could potentially make the model more accurate.
+
+The text repeats the sample sentence twice, which is a bit unusual but probably to emphasize the point. After that, it again discusses measuring performance in tokens per second and the impact of context length on latency and throughput, but this time the sentence is cut off.
+
+So, putting this together, the key points are:
+
+1.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 3029.89ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so the user provided a text with some repeated sentences about language models and tokens. They want a summary of the key points. Let me read through it again.
+
+The text starts with a sample sentence: &quot;The quick brown fox jumps over the lazy dog.&quot; That&#x27;s a common pangram. It mentions that this sentence is used for generating context tokens in benchmarking. Then it talks about how performance is measured in tokens per second for both input and output processing. Context length affects latency and throughput. 
+
+Wait, I see the text is repeated a few times. The first occurrence talks about context length impacting both latency and throughput. The second occurrence also mentions the same points but cuts off before finishing. The third occurrence again starts talking about context length but stops after discussing latency.
+
+So the key points are:
+1. The sample sentence is used for generating context tokens.
+2. Performance is measured in tokens per second.
+3. Context length affects both latency and throughput.
+
+I need to make sure the summary captures these points clearly. Since the text is a bit repetitive, I&#x27;ll focus on the unique information presented each time. I should also mention the sample sentence as it&#x27;s central to the context.
+
+I should structure the summary to first state the sample sentence, then explain its use</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 3047.86ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performance of language 
+    models is typically measured in tokens per second for both input processing and 
+    output generation. Context length significantly impacts both latency and throughput.
+    
+    The quick brown fox jumps over the lazy dog. This is a sample sentence used for 
+    generating context tokens for benchmarking purposes. The performa\n\nPlease summarize the key points from the text above.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so the user provided a text that seems to be a repetition of a sample sentence about context tokens and language model performance. They asked for a summary of the key points. 
+
+First, I notice the text is duplicated, so I should focus on the unique parts. The main points are about context tokens used for benchmarking and the measurement of language models in tokens per second for input and output. 
+
+I also see that context length affects latency and throughput. So, I need to include that as a key point. 
+
+I should make sure to highlight the repetition and mention that it&#x27;s a sample sentence. Then, outline the performance metrics and the impact of context length. 
+
+I need to keep it concise but cover all important aspects without getting too detailed. That should give the user a clear understanding of the text&#x27;s main ideas.
+&lt;/think&gt;
+
+The text discusses the use of a sample sentence—&quot;The quick brown fox jumps over the lazy dog&quot;—for generating context tokens in benchmarking language models. Key points include:
+
+1. **Context Tokens**: The sample sentence is used to evaluate how language models process and generate tokens.
+2. **Performance Metrics**: Language models are typically measured in tokens per second (TPS) for both input processing and output generation.
+3. **Context</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Concurrency Scaling</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>158.09</td>
+                        <td>7.30</td>
+                        <td>3105.6</td>
+                        <td>3149.4</td>
+                        <td>3105.6</td>
+                        <td>80.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>325.93</td>
+                        <td>14.15</td>
+                        <td>3099.5</td>
+                        <td>3155.7</td>
+                        <td>3099.5</td>
+                        <td>84.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>0</td>
+                        <td>636.21</td>
+                        <td>28.28</td>
+                        <td>3030.7</td>
+                        <td>4267.6</td>
+                        <td>3030.7</td>
+                        <td>95.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Concurrency Scaling</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 3111.03ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How do airplanes fly?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 3072.03ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What are the benefits of exercise?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 3114.85ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain the stock market.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 1190.29ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is artificial intelligence?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 98</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 3111.37ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How do airplanes fly?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3110.55ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is climate change?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 3066.14ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What causes seasons on Earth?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 3116.0ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain how vaccines work.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 3098.61ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How do airplanes fly?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 3100.28ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Describe the water cycle.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Output tokens: 256</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Multi-turn Conversation</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>163.16</td>
+                        <td>6.63</td>
+                        <td>3031.0</td>
+                        <td>3059.8</td>
+                        <td>3031.0</td>
+                        <td>80.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>161.07</td>
+                        <td>143.80</td>
+                        <td>3084.2</td>
+                        <td>3154.8</td>
+                        <td>3084.2</td>
+                        <td>95.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>322.47</td>
+                        <td>13.07</td>
+                        <td>3078.0</td>
+                        <td>3089.0</td>
+                        <td>3078.0</td>
+                        <td>53.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Multi-turn Conversation</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3025.11ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about machine learning.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand what machine learning is. From what I gather, it&#x27;s a type of artificial intelligence that involves algorithms learning from data. But I&#x27;m not entirely sure how that works. Let me break it down.
+
+First, I remember hearing about supervised learning. I think that&#x27;s when the model is trained on labeled data, meaning the data includes the correct answers. So, like, if I want the model to recognize images of cats, I would show it lots of pictures of cats, and each picture would have a label saying &quot;cat.&quot; Then it learns from that to recognize other cat images. That makes sense. But what about unsupervised learning? I think that&#x27;s when the model works with unlabeled data. So it figures out patterns on its own without being told what to look for. Maybe it groups similar things together, like clustering customers based on purchasing behavior. I&#x27;m not entirely sure how that&#x27;s different from just finding patterns, but I guess it&#x27;s about not needing the labels.
+
+Reinforcement learning is another type. I think that&#x27;s when the model interacts with an environment and learns by receiving rewards or penalties based on its actions. So, for example, teaching a robot to navigate a maze by rewarding it when it reaches the</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 3019.49ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is climate change?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand what climate change is. I know it&#x27;s something related to the Earth&#x27;s climate, but I&#x27;m not exactly sure what it entails. Let me think through this.
+
+First, I remember hearing that the Earth&#x27;s climate is changing, but I&#x27;m not clear on the specifics. I think it has to do with temperature, right? Like, maybe it&#x27;s getting warmer or colder over time. But wait, the Earth&#x27;s climate has changed before, like during the ice ages when it was much colder. So is climate change just a recent trend, or is it something that&#x27;s been happening for a long time?
+
+I also recall something about greenhouse gases. I think they play a role in the climate. Carbon dioxide is one of them, and I believe it&#x27;s a greenhouse gas. But how exactly does that work? I think when the sun emits radiation, some of it gets reflected back into space, that&#x27;s the albedo effect, and some is absorbed by the Earth. Greenhouse gases then trap some of the heat, making the Earth warmer. So when there&#x27;s more greenhouse gas, the Earth&#x27;s temperature would increase, right? That makes sense.
+
+But then, why is this happening now? I know that human activities are involved,</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 3023.66ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to understand more about space exploration. Hmm, where do I even start? Well, I know that space exploration is all about sending things into space and studying it. But I&#x27;m not exactly sure what all that entails. Maybe it&#x27;s about sending probes, rovers, or even humans to other planets? I&#x27;ve heard of the Mars rovers like Perseverance and Curiosity. They collect samples and send them back to Earth, right? That sounds interesting because it helps us learn about other planets.
+
+I also remember hearing about the Hubble Space Telescope. It&#x27;s been taking amazing pictures of galaxies and stars for decades. I think it&#x27;s been a big part of astronomy because it can see things that telescopes on Earth can&#x27;t. But I&#x27;m not entirely sure how it works technically. Does it orbit the Earth? Or does it stay in a fixed position? I think it orbits because otherwise, it would block the view from Earth. Yeah, I think Hubble orbits to keep getting good views.
+
+Then there&#x27;s the James Webb Space Telescope. I know it&#x27;s a follow-up to Hubble but is supposed to be way better. I think it&#x27;s in a different orbit, maybe deeper in space, to get even better infrared images.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 3035.03ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is climate change?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand what climate change is. I&#x27;ve heard the term before, maybe from the news or something, but I&#x27;m not entirely sure what it means. Let me try to break it down.
+
+First, the word &quot;climate&quot; I think refers to the average weather conditions in a particular area over time. Like, how it usually rains in a place or how warm it is. So, when they talk about climate change, are they saying that these average weather patterns are changing?
+
+I remember reading somewhere that the Earth&#x27;s climate is getting warmer. I think that&#x27;s called global warming. So, climate change might be related to that. But wait, isn&#x27;t global warming a part of climate change? Or are they different things?
+
+Also, I&#x27;ve heard about things like ice melting, more hurricanes, and maybe more extreme weather events. So, is climate change causing these changes? Or is it the other way around? I guess climate change is the long-term trend, and these are the effects we&#x27;re seeing now.
+
+I&#x27;m a bit confused about the causes. I think it&#x27;s related to human activities, like burning fossil fuels. But how exactly does that cause climate change? I think it has something to do with greenhouse gases. CO2 is</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 3032.37ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand space exploration. I know it&#x27;s a big topic, but I&#x27;ll start by breaking it down into parts. First, I remember hearing about the Apollo missions and the moon landing. That&#x27;s the past, right? So, space exploration began in the 1960s with the US, then others followed. The main goal then was to land humans on the moon, and it succeeded. But now, I think it&#x27;s more about studying other planets and maybe finding a way to colonize them.
+
+Then there&#x27;s the idea of different agencies involved. I know NASA is the US one, but there&#x27;s also Roscosmos in Russia, JAXA in Japan, and maybe others like the European Space Agency. Each probably has their own projects and missions. I&#x27;ve heard of the Hubble Space Telescope too; it&#x27;s been studying the universe since the 90s.
+
+More recently, I think there&#x27;s a push towards Mars exploration. I remember hearing about the Curiosity rover and Perseverance rover. Those were both sent to Mars by NASA. There&#x27;s also the idea of the Mars Sample Return mission, which I think is by JAXA. But I&#x27;m not sure how far we are from actually landing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 3034.91ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is blockchain?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand what blockchain is. I&#x27;ve heard the term before, especially with all the talk about cryptocurrencies like Bitcoin. But I&#x27;m not entirely sure what it really means. Let me try to break it down.
+
+First, I know that &quot;blockchain&quot; combines &quot;block&quot; and &quot;chain.&quot; I&#x27;ve heard of blockhouses before, which are like large warehouses that store Bitcoin. But how does that relate to a blockchain? Maybe blockchain is a way of organizing data in blocks? But I&#x27;m not sure how that works.
+
+I remember reading that blockchain is a distributed ledger. A ledger is like a record of transactions, right? So maybe blockchain is a way to keep track of transactions in a secure and transparent way. But how is it distributed? I think it&#x27;s decentralized, meaning it&#x27;s not controlled by a single entity like a bank or government. So, there&#x27;s no central server that holds all the data.
+
+I also recall that each block in a blockchain contains some data and a reference to the previous block. So, it&#x27;s like a chain of blocks, each linked to the one before it. But how does that prevent tampering? I think it&#x27;s because each block is timestamped and encrypted. If someone tries to change a block</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3049.85ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is climate change?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to figure out what climate change is. I&#x27;ve heard the term before, but I&#x27;m not entirely sure about the details. Let me start by breaking down the question. Climate change refers to long-term changes in the Earth&#x27;s climate system, right? But what exactly does that mean? It&#x27;s not just about getting warmer or colder, is it?
+
+I think it&#x27;s more about patterns of weather and ecosystems changing over time. But how does that happen? I remember reading somewhere that human activities are a big part of it. Things like burning fossil fuels and deforestation must contribute. But how does that actually cause changes in the climate?
+
+Maybe it&#x27;s because when we burn fossil fuels, we release greenhouse gases into the atmosphere. Greenhouse gases trap heat, which then warms the planet. So, if we burn more fossil fuels, there are more greenhouse gases, leading to more warming. That makes sense. But are there other factors too? Like changes in the Earth&#x27;s orbit or the Sun&#x27;s activity?
+
+I think the Earth&#x27;s orbit can change slightly, like the eccentricity of its orbit or axial tilt. If those changes are significant enough over long periods, they could affect climate. Also, the Sun&#x27;s output isn&#x27;t constant; it emits more</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 3079.93ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about space exploration.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to tell someone about space exploration. I remember it&#x27;s a big topic, so I&#x27;ll start by breaking it down into smaller parts. First, I should probably explain what space exploration is. It&#x27;s the process of studying and understanding space, right? So, maybe I should mention the history of space exploration, like how it started and who were the key figures.
+
+Then, I should talk about the different areas within space exploration. I think there are a few main ones: crewed missions, which include things like the Apollo moon landing; robotic missions, like the Mars rovers; and observation missions, such as the Hubble Space Telescope. I should explain each of these briefly.
+
+Next, I should cover the technology involved. That includes things like rockets, spacecraft design, and the equipment used in space. Maybe I should explain how rockets work, the different types like the Saturn V, and how spacecraft are designed for space.
+
+Then, I should talk about the destinations we&#x27;ve explored, like the Moon, Mars, and maybe some others like the Moon again for Lunar bases. I should mention the challenges of space travel, like the cold, radiation, and isolation. Also, the dangers or risks involved in space exploration, like radiation exposure or equipment failure</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 3083.72ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;What is blockchain?&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to figure out what blockchain is. I&#x27;ve heard the term before, especially related to cryptocurrencies like Bitcoin, but I&#x27;m not exactly sure how it works. Let me start by breaking down the word itself. &quot;Blockchain&quot; comes from &quot;blockchain,&quot; which suggests something made of blocks. Maybe it&#x27;s like a stack of blocks?
+
+I remember hearing that blockchain is a distributed ledger, but I&#x27;m not entirely clear on what that means. A ledger, as I understand it, is a record of transactions. So maybe blockchain is a way to keep track of transactions in a secure and distributed way? But how does that differ from a traditional ledger, which I think is stored on a single server?
+
+Blockchain must be more secure because it&#x27;s distributed. But how does that distribution work? I think it&#x27;s spread across multiple computers or nodes in a network. Each node stores a part of the ledger, so if one node is compromised, it&#x27;s not a total failure because other nodes still have the data. That makes sense for security and fault tolerance.
+
+I&#x27;ve also heard terms like consensus and cryptography thrown around in the context of blockchain. Consensus must be about agreement on the ledger. How does that happen? Is it like a voting mechanism where nodes agree on</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 3050.3ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>[
+  {
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: &quot;Tell me about machine learning.&quot;
+  }
+]</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to learn about machine learning. I&#x27;ve heard the term before, but I&#x27;m not exactly sure what it entails. Let me try to break it down.
+
+First, I think machine learning is a type of artificial intelligence. But how does it differ from regular AI? Maybe it&#x27;s more about how it learns from data instead of relying on human rules. That makes sense because I remember hearing about systems that can learn without being explicitly programmed.
+
+I guess machine learning involves algorithms that can learn patterns from data. But what kind of data? Is it just numbers, or can it handle text, images too? I think it can handle various types, which is why it&#x27;s so versatile.
+
+There are different types of machine learning. I think supervised learning is when the model is trained on labeled data. So, like, if I want it to recognize cats, I would give it images of cats labeled as such. Then it can learn to identify other cat images on its own. That seems logical.
+
+Unsupervised learning is another type. Here, the model doesn&#x27;t have labeled data. Instead, it finds patterns or intrinsic structures in the data. Clustering maybe? Like grouping customers based on purchasing behavior without any predefined categories.
+
+Then there&#x27;s reinforcement learning. This</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📈 Single Q&A Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concurrency</th>
+                        <th>Context</th>
+                        <th>Output TPS</th>
+                        <th>Input TPS</th>
+                        <th>Latency P50 (ms)</th>
+                        <th>Latency P95 (ms)</th>
+                        <th>TTFT P50 (ms)</th>
+                        <th>GPU Util %</th>
+                        <th>Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>88.99</td>
+                        <td>4.16</td>
+                        <td>2921.1</td>
+                        <td>3248.9</td>
+                        <td>2921.1</td>
+                        <td>96.0</td>
+                        <td>100.0%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Sample Input/Output - Single Q&A Performance</h3>
+            <p><em>Showing sample requests and responses for verification:</em></p>
+            <div class="io-samples">
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #1</span>
+                        <span class="io-metric">Latency: 3248.91ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the capital of France?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Alright, so I need to figure out the capital of France. Hmm, I&#x27;m pretty sure France is a country in Europe, right? I remember learning about different countries and their capitals in school, but I&#x27;m a bit fuzzy on the details. Let me try to recall.
+
+I think the capital is the main city where the government is located. So, I&#x27;m pretty sure Paris is a major city in France. I&#x27;ve heard people talk about Paris as the big city, the place where a lot of famous landmarks are. Like the Eiffel Tower and the Louvre Museum. Those are definitely in Paris.
+
+Wait, but I&#x27;m not 100% certain. Maybe I should think about other capitals I know. For example, the capital of the United States is Washington D.C., which is in a different country entirely. Germany&#x27;s capital is Berlin, which I also know. Italy&#x27;s capital is Rome. So, those are capitals of other countries.
+
+So, if I follow that pattern, France&#x27;s capital should be a significant city in France. Paris comes to mind because I remember it&#x27;s a very important city for both politics and culture. I think I&#x27;ve heard that the French government meetings are held there. Yeah, that makes sense.
+
+I also remember</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #2</span>
+                        <span class="io-metric">Latency: 2912.92ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain quantum entanglement in simple terms.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to explain quantum entanglement in simple terms. Hmm, I&#x27;m a bit fuzzy on the details, but I remember hearing something about particles being connected in a weird way. Let me try to break it down.
+
+First, I know that quantum mechanics deals with the tiniest particles, like electrons or photons. These particles can behave in ways that seem really strange to our everyday experience. Entanglement must be one of those strange phenomena.
+
+I think it involves pairs of particles. Maybe when two particles are entangled, their states are related somehow. So, if one particle is in a certain state, the other has to be in a specific state too, even if they&#x27;re far apart. But how does that work exactly?
+
+I&#x27;ve heard something about the measurement of one particle affecting the other. Like, if you measure a property of one, the other instantly knows and changes its state. But does that mean they communicate faster than light? I remember someone mentioning that, but Einstein didn&#x27;t like it because it seemed to violate the speed of light rule.
+
+Wait, no, maybe it doesn&#x27;t actually allow for faster-than-light communication because you can&#x27;t control the outcome of the measurement. So it&#x27;s just a correlation, not actual information transfer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #3</span>
+                        <span class="io-metric">Latency: 2913.89ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Write a short poem about the ocean.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to write a short poem about the ocean. Hmm, where do I start? I guess I should think about what the ocean represents. It&#x27;s vast, mysterious, and full of life. Maybe I can use some imagery related to the sea, like waves, tides, or fish. 
+
+I remember the user provided an example poem, so maybe I can look at that for inspiration. Let me read it again:
+
+&quot;Shaped by crashing waves, a silent song,
+A ribbon of blue, a sea of gold.
+Deep within the depths where time forgot,
+A treasure chest of secrets, old and new.&quot;
+
+Okay, so the example uses imagery like crashing waves, blue, gold, depths, treasure chest, and secrets. It&#x27;s quite evocative. I should aim for something similar but maybe with a different twist or focus.
+
+Let me brainstorm some ideas. The ocean can symbolize peace, infinity, or the unknown. Maybe I can focus on the rhythm of the waves or the creatures that inhabit it. I want the poem to have a nice flow, maybe four lines with a rhyme scheme. 
+
+I think I&#x27;ll start by setting the scene. Maybe something about the waves or the water. Then, move into what the ocean holds or</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #4</span>
+                        <span class="io-metric">Latency: 2907.72ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What are the benefits of exercise?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to figure out the benefits of exercise. I&#x27;ve heard a lot about it, but I&#x27;m not exactly sure what all the points are. Let me start by thinking about what exercise does in general. I know it&#x27;s supposed to make you feel better, but beyond that, there must be more specific benefits.
+
+First off, I think exercise helps with physical health. I remember reading somewhere that it can improve heart health. Maybe it strengthens the heart muscles or something like that. Also, I think it can help with blood pressure and cholesterol levels. Oh, right, the body gets cleaner too. Maybe that&#x27;s why it&#x27;s good for reducing risks of diseases like diabetes or high blood pressure.
+
+Then there&#x27;s weight management. I&#x27;ve heard people say that regular exercise can help you lose weight. It makes sense because when you burn more calories than you consume, you lose weight. But I also think it helps maintain a healthy weight, which is important for overall health.
+
+Mental health is another area. I&#x27;ve heard about exercise being good for your mood. Maybe it reduces stress and anxiety. I think it&#x27;s because when your body is moving, it releases endorphins, which are like natural mood boosters. Also, maybe it can help with depression</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #5</span>
+                        <span class="io-metric">Latency: 2904.87ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>How does photosynthesis work?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to understand how photosynthesis works. I remember from school that it&#x27;s a process plants use to make food, but I&#x27;m a bit fuzzy on the details. Let me try to break it down.
+
+First, I think it&#x27;s related to plants converting light energy into something. Maybe ATP? I&#x27;m not entirely sure. I recall something about chlorophyll being involved because that&#x27;s the green stuff on leaves. Chlorophyll must be absorbing light, probably blue and red wavelengths, which is why plants prefer those colors of light.
+
+So, plants must be absorbing that light energy. Then, what happens next? I think they take in carbon dioxide. Plants take CO2 from the air, right? Like, during the day when it&#x27;s light, they take in CO2 through their leaves. Maybe through tiny pores called stomata.
+
+Now, how does the light energy get used? I think there&#x27;s something called chloroplasts where photosynthesis happens. Chloroplasts have chlorophyll and other structures. I remember there being two main stages: the light-dependent reactions and the Calvin cycle, which is the light-independent reactions.
+
+In the light-dependent reactions, the light energy is used to split water molecules. I think water is split into oxygen, hydrogen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #6</span>
+                        <span class="io-metric">Latency: 2912.89ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is the theory of relativity?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand the theory of relativity. I&#x27;ve heard about it a lot in the news and in sci-fi movies, but I&#x27;m not exactly sure what it entails. I think it&#x27;s something Einstein came up with, right? Maybe around the early 20th century? I remember hearing that it has something to do with time and space, maybe even moving at the speed of light.
+
+Alright, let&#x27;s break it down. I think there are two parts to it: special relativity and general relativity. I&#x27;ve heard of special relativity more often. From what I remember, it deals with objects moving at constant speeds, especially when they approach the speed of light. That must have something to do with time dilation, like how time moves slower for a fast-moving object from another object&#x27;s perspective. Or is it the other way around? Maybe I got that mixed up. Also, I think it says that the laws of physics are the same for all observers in uniform motion, which I guess means they don&#x27;t notice any difference if they&#x27;re moving at a constant speed in a straight line.
+
+Then there&#x27;s general relativity, which I believe is more about gravity. I think Einstein redefined gravity as not a force between masses,</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #7</span>
+                        <span class="io-metric">Latency: 2923.63ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Describe the water cycle.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to describe the water cycle. Hmm, I remember from school that the water cycle involves processes like evaporation, condensation, precipitation, and collection. But wait, I&#x27;m a bit fuzzy on the details. Let me try to think through each step carefully.
+
+First, I think the cycle starts with evaporation. That&#x27;s when water from oceans, lakes, and rivers turns into vapor. I remember that the sun heats the water, giving it energy, which makes it turn into steam. But wait, plants also release water from their leaves, so plants play a role too. So evaporation is both from the atmosphere and from bodies of water.
+
+Next comes condensation. After evaporation, the water vapor rises up into the air. As it goes higher, the temperature drops, and the vapor condenses into clouds. I think this is because the air is getting cooler at higher altitudes. So clouds form when the water vapor cools and turns back into liquid droplets or maybe even ice crystals.
+
+Then, precipitation happens. When the clouds get heavy enough, they release water back to the Earth. This can be rain, snow, sleet, or hail, depending on the temperature. I think it&#x27;s called precipitation because it&#x27;s spreading back</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #8</span>
+                        <span class="io-metric">Latency: 2915.69ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What causes seasons on Earth?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to figure out what causes seasons on Earth. I remember learning something about this in school, but I&#x27;m a bit fuzzy on the details. Let me think through this step by step.
+
+First, I know that Earth has seasons like spring, summer, autumn, and winter. These are different times of the year when different parts of the Earth experience varying amounts of sunlight. But why does this happen? I think it&#x27;s because of the Earth&#x27;s tilt. I&#x27;ve heard that Earth is tilted on its axis by about 23.5 degrees. But how does that cause seasons?
+
+Hmm, maybe when one hemisphere is tilted towards the Sun, it gets more sunlight, making it summer there. And when the opposite hemisphere is tilted away, it gets less sunlight, making it winter. That makes sense because the Sun&#x27;s rays would be more concentrated on one side. But why does the tilt cause different seasons in different hemispheres? Shouldn&#x27;t both hemispheres be getting the same amount of sunlight?
+
+Oh, wait, because the Earth&#x27;s axis is tilted, the amount of sunlight each hemisphere receives changes throughout the year. When the Northern Hemisphere is tilted towards the Sun, it gets more direct sunlight, leading to summer. Simultaneously,</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #9</span>
+                        <span class="io-metric">Latency: 2922.89ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>Explain how vaccines work.</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I need to explain how vaccines work. I&#x27;ve heard about vaccines before, but I&#x27;m not exactly sure about the details. Let me try to break it down.
+
+First, I know that vaccines are used to prevent diseases, like the flu or measles. But how do they actually do that? I think it has something to do with immunity. Maybe the immune system is key here.
+
+So, when you get a vaccine, it must be teaching your body to recognize something. I remember hearing about something called an antigen. Maybe that&#x27;s what the vaccine contains. Antigens are proteins that trigger an immune response. So, the vaccine must have an antigen that&#x27;s similar to the one found in the disease.
+
+Wait, but the body can&#x27;t just remember every possible antigen because there are so many. That must be why vaccines have something special. Oh, right! It&#x27;s probably a part of the antigen, like a piece that the immune system can recognize. Maybe it&#x27;s a part that won&#x27;t bother the immune system too much, so it doesn&#x27;t cause an allergic reaction.
+
+I think this part is called an adjuvant. Adjuvants help the immune system attach to the antigen. So, when the body encounters the adjuvant, it helps</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="io-sample">
+                    <div class="io-header">
+                        <span class="io-badge">Request #10</span>
+                        <span class="io-metric">Latency: 2947.04ms</span>
+                    </div>
+                    <div class="io-content">
+                        <div class="io-input">
+                            <strong>📤 Input:</strong>
+                            <p>What is machine learning?</p>
+                        </div>
+                        <div class="io-output">
+                            <strong>📤 Output:</strong>
+                            <p>Okay, so I&#x27;m trying to understand what machine learning is. I&#x27;ve heard the term before, maybe in a tech article or a movie, but I&#x27;m not entirely sure what it entails. Let me start by breaking it down.
+
+From what I gather, machine learning involves teaching computers to learn from data without being explicitly programmed. That makes sense because, as far as I know, computers usually follow set instructions. So, if you want them to do something more complex, like recognize images or make decisions, you need a different approach.
+
+I remember hearing about algorithms in machine learning. I think they are the set of rules that the computer uses to learn. But what exactly do these algorithms do? They must analyze data, find patterns, and make predictions or decisions based on that analysis. For example, maybe an algorithm looks at customer data and predicts which customers are more likely to buy a product.
+
+Then there&#x27;s the part about supervised learning. I think that&#x27;s when the data includes the correct answers, so the algorithm can learn from those. Like maybe if you&#x27;re teaching it to recognize cats, you show it lots of pictures labeled as cats or dogs. That way, it can learn the differences and then recognize new images on its own.
+
+Unsupervised learning is another term</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <h2>📉 Performance Charts</h2>
+        <div class="chart-container">
+            <canvas id="tpsChart" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="latencyChart" width="400" height="200"></canvas>
+        </div>
+        
+        <script>
+            const data = [{"test_name": "Concurrency vs Context Length", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:18:59.924500", "concurrency": 2, "context_length": 145, "total_requests": 10, "successful_requests": 10, "failed_requests": 0, "total_input_tokens": 2030, "total_output_tokens": 2510, "total_time_seconds": 15.31390219199966, "requests_per_second": 0.6530014280242846, "tokens_per_second": 296.46264832302523, "input_tps": 132.55928988892978, "output_tps": 163.90335843409545, "latency_mean_ms": 2979.013409899926, "latency_median_ms": 3037.916163999398, "latency_p95_ms": 3047.864529000435, "latency_p99_ms": 3047.864529000435, "ttft_mean_ms": 2979.013409899926, "ttft_median_ms": 3037.916163999398, "ttft_p95_ms": 3047.864529000435, "tpot_mean_ms": 11.868803342062652, "tpot_median_ms": 11.870676700458263, "gpu_utilization": 96.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:17:42.157446", "concurrency": 2, "context_length": 0, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 229, "total_output_tokens": 4962, "total_time_seconds": 31.38687082099932, "requests_per_second": 0.6372091093139187, "tokens_per_second": 165.3876243224276, "input_tps": 7.296044301644368, "output_tps": 158.09158002078323, "latency_mean_ms": 3000.9028733998093, "latency_median_ms": 3105.5644160005613, "latency_p95_ms": 3149.37999599897, "latency_p99_ms": 3149.37999599897, "ttft_mean_ms": 3000.9028733998093, "ttft_median_ms": 3105.5644160005613, "ttft_p95_ms": 3149.37999599897, "tpot_mean_ms": 12.09708851415357, "tpot_median_ms": 12.145795724494263, "gpu_utilization": 80.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:18:12.973279", "concurrency": 4, "context_length": 0, "total_requests": 40, "successful_requests": 40, "failed_requests": 0, "total_input_tokens": 444, "total_output_tokens": 10225, "total_time_seconds": 31.371779290999257, "requests_per_second": 1.2750312830192654, "tokens_per_second": 340.08271896331354, "input_tps": 14.152847241513845, "output_tps": 325.9298717217997, "latency_mean_ms": 3080.9567699501713, "latency_median_ms": 3099.496918001023, "latency_p95_ms": 3155.6985240003996, "latency_p99_ms": 3156.1368940001557, "ttft_mean_ms": 3080.9567699501713, "ttft_median_ms": 3099.496918001023, "ttft_p95_ms": 3155.6985240003996, "tpot_mean_ms": 12.052429747710407, "tpot_median_ms": 12.107409835941496, "gpu_utilization": 84.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Concurrency Scaling", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:18:44.461927", "concurrency": 8, "context_length": 0, "total_requests": 80, "successful_requests": 80, "failed_requests": 0, "total_input_tokens": 906, "total_output_tokens": 20381, "total_time_seconds": 32.034903083000245, "requests_per_second": 2.4972761675827604, "tokens_per_second": 664.4939722416777, "input_tps": 28.28165259787476, "output_tps": 636.212319643803, "latency_mean_ms": 3135.9867233873956, "latency_median_ms": 3030.681051999636, "latency_p95_ms": 4267.619349000597, "latency_p99_ms": 4270.908992999466, "ttft_mean_ms": 3135.9867233873956, "ttft_median_ms": 3030.681051999636, "ttft_p95_ms": 4267.619349000597, "tpot_mean_ms": 12.30786072850601, "tpot_median_ms": 11.839257261719638, "gpu_utilization": 95.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:19:33.975726", "concurrency": 2, "context_length": 1, "total_requests": 22, "successful_requests": 22, "failed_requests": 0, "total_input_tokens": 229, "total_output_tokens": 5632, "total_time_seconds": 34.51865432200066, "requests_per_second": 0.6373365483711275, "tokens_per_second": 169.7922504546899, "input_tps": 6.6340940716812815, "output_tps": 163.15815638300865, "latency_mean_ms": 3030.39085972738, "latency_median_ms": 3030.9846780000953, "latency_p95_ms": 3059.7755090002465, "latency_p99_ms": 3061.9666160000634, "ttft_mean_ms": 3030.39085972738, "ttft_median_ms": 3030.9846780000953, "ttft_p95_ms": 3059.7755090002465, "tpot_mean_ms": 11.837464295810078, "tpot_median_ms": 11.839783898437872, "gpu_utilization": 80.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:19:52.479376", "concurrency": 4, "context_length": 1, "total_requests": 24, "successful_requests": 24, "failed_requests": 0, "total_input_tokens": 249, "total_output_tokens": 6144, "total_time_seconds": 19.053047096998853, "requests_per_second": 1.2596410368281916, "tokens_per_second": 335.5368811851095, "input_tps": 13.068775757092487, "output_tps": 322.46810542801705, "latency_mean_ms": 3073.0150818330153, "latency_median_ms": 3078.022431000136, "latency_p95_ms": 3089.0048689998366, "latency_p99_ms": 3089.293238999744, "ttft_mean_ms": 3073.0150818330153, "ttft_median_ms": 3078.022431000136, "ttft_p95_ms": 3089.0048689998366, "tpot_mean_ms": 12.003965163410216, "tpot_median_ms": 12.02352512109428, "gpu_utilization": 53.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Multi-turn Conversation", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:20:26.867241", "concurrency": 2, "context_length": 3, "total_requests": 22, "successful_requests": 22, "failed_requests": 0, "total_input_tokens": 5028, "total_output_tokens": 5632, "total_time_seconds": 34.965771294999286, "requests_per_second": 0.6291867499329661, "tokens_per_second": 304.8695797402463, "input_tps": 143.797771757407, "output_tps": 161.07180798283932, "latency_mean_ms": 3071.762851318288, "latency_median_ms": 3084.1848860000027, "latency_p95_ms": 3154.827293999915, "latency_p99_ms": 3176.503478000086, "ttft_mean_ms": 3071.762851318288, "ttft_median_ms": 3084.1848860000027, "ttft_p95_ms": 3154.827293999915, "tpot_mean_ms": 11.999073637962063, "tpot_median_ms": 12.04759721093751, "gpu_utilization": 95.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}, {"test_name": "Single Q&A Performance", "model": "/home/syd/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/916b56a44061fd5cd7d6a8fb632557ed4f724f60", "timestamp": "2026-03-20T17:17:11.283227", "concurrency": 1, "context_length": 0, "total_requests": 20, "successful_requests": 20, "failed_requests": 0, "total_input_tokens": 236, "total_output_tokens": 5051, "total_time_seconds": 56.756806, "requests_per_second": 0.3523806466487914, "tokens_per_second": 93.151823941608, "input_tps": 4.158091630455738, "output_tps": 88.99373231115226, "latency_mean_ms": 2899.44682284995, "latency_median_ms": 2921.0921639987646, "latency_p95_ms": 3248.9080599989393, "latency_p99_ms": 3248.9080599989393, "ttft_mean_ms": 2899.44682284995, "ttft_median_ms": 2921.0921639987646, "ttft_p95_ms": 3248.9080599989393, "tpot_mean_ms": 11.480251663807474, "tpot_median_ms": 11.41402971874328, "gpu_utilization": 96.0, "gpu_memory_used_gb": 30.3955078125, "error_messages": []}];
+            
+            // TPS Chart
+            new Chart(document.getElementById('tpsChart'), {
+                type: 'line',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Output TPS',
+                        data: data.map(r => r.output_tps || 0),
+                        borderColor: '#007bff',
+                        tension: 0.1
+                    }, {
+                        label: 'Input TPS',
+                        data: data.map(r => r.input_tps || 0),
+                        borderColor: '#28a745',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Throughput by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Latency Chart
+            new Chart(document.getElementById('latencyChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.map(r => 'Conc:' + r.concurrency),
+                    datasets: [{
+                        label: 'Median Latency (ms)',
+                        data: data.map(r => r.latency_median_ms || 0),
+                        backgroundColor: '#dc3545'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Latency by Concurrency' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasoning Benchmark Report - Qwen2.5-7B-Instruct</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; }
+        .header h1 { margin: 0 0 10px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
+        .stat-card { background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 2em; font-weight: bold; }
+        .stat-label { font-size: 0.9em; opacity: 0.9; }
+        .content { padding: 30px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #1e3c72; border-bottom: 3px solid #667eea; padding-bottom: 10px; margin-bottom: 20px; }
+        .category-section { background: #fafafa; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .category-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .category-title { font-size: 1.3em; font-weight: bold; color: #1e3c72; }
+        .category-stats { display: flex; gap: 15px; }
+        .stat-badge { padding: 5px 12px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+        .stat-badge.correct { background: #d4edda; color: #155724; }
+        .stat-badge.incorrect { background: #f8d7da; color: #721c24; }
+        .stat-badge.manual { background: #fff3cd; color: #856404; }
+        .io-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 15px; }
+        .io-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; }
+        .io-card.correct { border-left: 4px solid #28a745; }
+        .io-card.incorrect { border-left: 4px solid #dc3545; }
+        .io-card.manual { border-left: 4px solid #ffc107; }
+        .io-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; }
+        .io-id { font-weight: 600; color: #667eea; }
+        .io-metrics { display: flex; gap: 10px; font-size: 0.85em; }
+        .metric { background: #f8f9fa; padding: 3px 8px; border-radius: 3px; }
+        .io-content { margin-bottom: 10px; }
+        .io-label { font-weight: 600; margin-bottom: 5px; color: #333; }
+        .io-text { background: #f8f9fa; padding: 10px; border-radius: 4px; font-size: 0.9em; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; max-height: 150px; overflow-y: auto; }
+        .io-text.expected { background: #e8f5e9; }
+        .io-text.output { background: #e3f2fd; }
+        .io-text.extracted { background: #fff3e0; }
+        .evaluation { padding: 8px; border-radius: 4px; font-size: 0.85em; }
+        .evaluation.correct { background: #d4edda; color: #155724; }
+        .evaluation.incorrect { background: #f8d7da; color: #721c24; }
+        .evaluation.manual { background: #fff3cd; color: #856404; }
+        .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 16px; border: 1px solid #667eea; background: white; color: #667eea; border-radius: 6px; cursor: pointer; }
+        .filter-btn.active { background: #667eea; color: white; }
+        .filter-btn:hover { background: #667eea; color: white; }
+        .legend { display: flex; gap: 15px; margin-bottom: 20px; font-size: 0.9em; }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-color { width: 16px; height: 16px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Reasoning Benchmark Report</h1>
+            <p>Model: <strong>Qwen2.5-7B-Instruct</strong> | Generated: 2026-03-19 09:01:44</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Total Items</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Auto-Evaluated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">30</div>
+                    <div class="stat-label">Manual Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">0.0%</div>
+                    <div class="stat-label">Auto Accuracy</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>📊 Overview</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #28a745;"></div>
+                        <span>Correct</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #dc3545;"></div>
+                        <span>Incorrect</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffc107;"></div>
+                        <span>Manual Review</span>
+                    </div>
+                </div>
+                
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterCategory('all')">All Categories</button>
+                    <button class="filter-btn" onclick="filterCategory('advanced_perception')">Advanced Perception</button>
+                    <button class="filter-btn" onclick="filterCategory('advanced_reasoning')">Advanced Reasoning</button>
+                    <button class="filter-btn" onclick="filterCategory('advanced_sentiment')">Advanced Sentiment</button>
+                    <button class="filter-btn" onclick="filterCategory('logic')">Logic</button>
+                    <button class="filter-btn" onclick="filterCategory('math')">Math</button>
+                    <button class="filter-btn" onclick="filterCategory('reasoning_chain')">Reasoning Chain</button>
+
+                    <button class="filter-btn" onclick="filterStatus('correct')">✅ Correct</button>
+                    <button class="filter-btn" onclick="filterStatus('incorrect')">❌ Incorrect</button>
+                    <button class="filter-btn" onclick="filterStatus('manual')">⚠️ Manual Review</button>
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="advanced_perception">
+                <div class="category-header">
+                    <div class="category-title">Advanced Perception</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 0 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 2 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 2 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_perception">
+                        <div class="io-header">
+                            <div class="io-id">adv_01_strawberry_r_count</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.1ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">How many r's are in the word "strawberry"?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">3</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_perception">
+                        <div class="io-header">
+                            <div class="io-id">adv_01_strawberry_r_count</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">How many r's are in the word "strawberry"?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">3</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="advanced_reasoning">
+                <div class="category-header">
+                    <div class="category-title">Advanced Reasoning</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 0 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 4 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 4 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_reasoning">
+                        <div class="io-header">
+                            <div class="io-id">adv_14_keyword_semantic_grouping</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">You are given a list of words that customers might use when describing different problems or concerns about a product or service.
+
+Group the words into categories where the words have similar meaning or represent the same underlying issue.
+
+Word List:
+expensive, costly, overpriced, pricey, unaffordable, budget, affordability, payment, fee, subscription, slow, lag, delay, sluggish, loading, crash, bug, glitch, error, failure, confusing, complicated, unclear, difficult, support, helpdesk, assistance, response, reply, shipment, delivery, dispatch, courier, late, integration, compatibility, connection, API, scaling, capacity, performance, speed, latency</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Words grouped into: pricing/cost, performance/latency, reliability/bugs, usability/UX, support/responsiveness, delivery/logistics, integration/compatibility, scalability/capacity.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_reasoning">
+                        <div class="io-header">
+                            <div class="io-id">adv_15_crossclimb_semantic_puzzle</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve the following clues. Each answer is a four-letter English word, and each step changes only one letter from the previous word.
+
+Clues:
+1. A four-letter word meaning a covering for your head.
+2. Change one letter to form a word meaning a small animal that chases mice.
+3. Change one letter to form a word meaning a flying mammal.
+4. Change one letter to form a word meaning a wooden stick or rod.
+
+Provide the sequence of words.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">A valid 5-word 4-letter chain (e.g., HAT->CAT->BAT->BIT->STICK varies), each step one-letter apart.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_reasoning">
+                        <div class="io-header">
+                            <div class="io-id">adv_14_keyword_semantic_grouping</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">You are given a list of words that customers might use when describing different problems or concerns about a product or service.
+
+Group the words into categories where the words have similar meaning or represent the same underlying issue.
+
+Word List:
+expensive, costly, overpriced, pricey, unaffordable, budget, affordability, payment, fee, subscription, slow, lag, delay, sluggish, loading, crash, bug, glitch, error, failure, confusing, complicated, unclear, difficult, support, helpdesk, assistance, response, reply, shipment, delivery, dispatch, courier, late, integration, compatibility, connection, API, scaling, capacity, performance, speed, latency</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Words grouped into: pricing/cost, performance/latency, reliability/bugs, usability/UX, support/responsiveness, delivery/logistics, integration/compatibility, scalability/capacity.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_reasoning">
+                        <div class="io-header">
+                            <div class="io-id">adv_15_crossclimb_semantic_puzzle</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve the following clues. Each answer is a four-letter English word, and each step changes only one letter from the previous word.
+
+Clues:
+1. A four-letter word meaning a covering for your head.
+2. Change one letter to form a word meaning a small animal that chases mice.
+3. Change one letter to form a word meaning a flying mammal.
+4. Change one letter to form a word meaning a wooden stick or rod.
+
+Provide the sequence of words.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">A valid 5-word 4-letter chain (e.g., HAT->CAT->BAT->BIT->STICK varies), each step one-letter apart.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="advanced_sentiment">
+                <div class="category-header">
+                    <div class="category-title">Advanced Sentiment</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 0 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 24 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 24 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_02_indirect_affordability</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I really liked the product, but I'd have to think twice before spending that much right now."
+Question: What issue does this sentence most likely indicate?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Price sensitivity / affordability concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_03_budget_constraint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"For companies our size, something in this price range is difficult to justify."
+Question: Identify the underlying concern expressed in this statement.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Budget limitation / pricing justification concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_04_multi_intent_commitment</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"The product itself seems good, but between the subscription fee and the onboarding time, it's a bit of a commitment."
+Question: What issues are being suggested here?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Cost concern and onboarding/implementation effort concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_05_soft_rejection_budget_timing</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"We'll probably revisit this later in the year once budgets open up."
+Question: What underlying issue or constraint is implied?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Current budget not available; deferred purchase.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_06_hidden_support_complaint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I sent a couple of messages last week but maybe your team is just really busy these days."
+Question: What problem is the user indirectly referring to?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Slow/no support response.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_07_ux_vs_bug_ambiguity</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I'm not sure if I'm doing something wrong, but the dashboard keeps resetting whenever I try to export the report."
+Question: What type of issue is most likely being described?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Likely product bug (dashboard reset/export issue), with some UX ambiguity.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_08_delivery_ambiguity</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"We placed the order quite a while ago and were hoping to have it by now."
+Question: What concern does this sentence imply?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Late delivery / shipment delay.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_09_hidden_usability_issue</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"It took me a while to figure out where the settings were."
+Question: What kind of product issue might this indicate?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Discoverability/navigation usability issue.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_10_mixed_sentiment_pricing</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"Everything works great so far - just wish the monthly cost was a little lighter."
+Question: What issue category should this feedback fall under?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Positive product sentiment with pricing/cost concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_11_feature_gap_vs_misunderstanding</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"Maybe I missed it somewhere, but I couldn't find a way to integrate it with our CRM."
+Question: What potential issue is being highlighted?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Potential missing CRM integration capability or discoverability/documentation gap.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_12_scalability_concern</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"This works well for small teams, but I'm not sure how practical it would be for an organization of our size."
+Question: What concern is the user hinting at?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Scalability/enterprise fit concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_13_indirect_performance_complaint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"The reports eventually load, but sometimes I have enough time to grab coffee while waiting."
+Question: What problem does this sentence suggest?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Slow performance / high latency.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_02_indirect_affordability</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I really liked the product, but I'd have to think twice before spending that much right now."
+Question: What issue does this sentence most likely indicate?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Price sensitivity / affordability concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_03_budget_constraint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"For companies our size, something in this price range is difficult to justify."
+Question: Identify the underlying concern expressed in this statement.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Budget limitation / pricing justification concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_04_multi_intent_commitment</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"The product itself seems good, but between the subscription fee and the onboarding time, it's a bit of a commitment."
+Question: What issues are being suggested here?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Cost concern and onboarding/implementation effort concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_05_soft_rejection_budget_timing</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.1ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"We'll probably revisit this later in the year once budgets open up."
+Question: What underlying issue or constraint is implied?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Current budget not available; deferred purchase.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_06_hidden_support_complaint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I sent a couple of messages last week but maybe your team is just really busy these days."
+Question: What problem is the user indirectly referring to?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Slow/no support response.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_07_ux_vs_bug_ambiguity</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.7ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"I'm not sure if I'm doing something wrong, but the dashboard keeps resetting whenever I try to export the report."
+Question: What type of issue is most likely being described?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Likely product bug (dashboard reset/export issue), with some UX ambiguity.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_08_delivery_ambiguity</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"We placed the order quite a while ago and were hoping to have it by now."
+Question: What concern does this sentence imply?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Late delivery / shipment delay.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_09_hidden_usability_issue</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"It took me a while to figure out where the settings were."
+Question: What kind of product issue might this indicate?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Discoverability/navigation usability issue.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_10_mixed_sentiment_pricing</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"Everything works great so far - just wish the monthly cost was a little lighter."
+Question: What issue category should this feedback fall under?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Positive product sentiment with pricing/cost concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_11_feature_gap_vs_misunderstanding</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.8ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"Maybe I missed it somewhere, but I couldn't find a way to integrate it with our CRM."
+Question: What potential issue is being highlighted?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Potential missing CRM integration capability or discoverability/documentation gap.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_12_scalability_concern</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.9ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"This works well for small teams, but I'm not sure how practical it would be for an organization of our size."
+Question: What concern is the user hinting at?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Scalability/enterprise fit concern.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                    <div class="io-card manual" data-status="manual" data-category="advanced_sentiment">
+                        <div class="io-header">
+                            <div class="io-id">adv_13_indirect_performance_complaint</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.4ms</span>
+                                <span class="metric">Manual Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">"The reports eventually load, but sometimes I have enough time to grab coffee while waiting."
+Question: What problem does this sentence suggest?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Slow performance / high latency.</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation manual">
+                            <strong>Status:</strong> ⚠️ Needs Review
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="logic">
+                <div class="category-header">
+                    <div class="category-title">Logic</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 4 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 0 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 4 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="logic">
+                        <div class="io-header">
+                            <div class="io-id">logic_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Exact Match</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Answer with only "FINAL: <letter>".
+Three boxes are labeled:
+A: "Gold is in box A"
+B: "Gold is not in box B"
+C: "Gold is in box A"
+Exactly one statement is true.
+Which box contains the gold? (A, B, or C)</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">B</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="logic">
+                        <div class="io-header">
+                            <div class="io-id">logic_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.7ms</span>
+                                <span class="metric">Exact Match</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Return only "FINAL: <day>".
+If yesterday was two days before Thursday, what day is today?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Wednesday</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="logic">
+                        <div class="io-header">
+                            <div class="io-id">logic_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Exact Match</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Answer with only "FINAL: <letter>".
+Three boxes are labeled:
+A: "Gold is in box A"
+B: "Gold is not in box B"
+C: "Gold is in box A"
+Exactly one statement is true.
+Which box contains the gold? (A, B, or C)</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">B</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="logic">
+                        <div class="io-header">
+                            <div class="io-id">logic_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.9ms</span>
+                                <span class="metric">Exact Match</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Return only "FINAL: <day>".
+If yesterday was two days before Thursday, what day is today?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">Wednesday</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="math">
+                <div class="category-header">
+                    <div class="category-title">Math</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 4 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 0 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 4 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="math">
+                        <div class="io-header">
+                            <div class="io-id">math_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 3.1ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve this carefully and return only the final answer in the form "FINAL: <value>".
+A bakery sells muffins in boxes of 6 and 8.
+A customer buys 3 boxes of 6 and 2 boxes of 8.
+She gives 10 muffins away.
+How many muffins does she have left?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">24</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="math">
+                        <div class="io-header">
+                            <div class="io-id">math_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve this word problem and return only "FINAL: <value>".
+A train travels 180 km in 3 hours, then 140 km in 2 hours.
+What is the average speed over the whole trip in km/h?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">64</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="math">
+                        <div class="io-header">
+                            <div class="io-id">math_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.7ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve this carefully and return only the final answer in the form "FINAL: <value>".
+A bakery sells muffins in boxes of 6 and 8.
+A customer buys 3 boxes of 6 and 2 boxes of 8.
+She gives 10 muffins away.
+How many muffins does she have left?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">24</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="math">
+                        <div class="io-header">
+                            <div class="io-id">math_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Solve this word problem and return only "FINAL: <value>".
+A train travels 180 km in 3 hours, then 140 km in 2 hours.
+What is the average speed over the whole trip in km/h?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">64</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section category-section" data-category="reasoning_chain">
+                <div class="category-header">
+                    <div class="category-title">Reasoning Chain</div>
+                    <div class="category-stats">
+                        <span class="stat-badge correct">✅ 0 Correct</span>
+                        <span class="stat-badge incorrect">❌ 4 Incorrect</span>
+                        <span class="stat-badge manual">⚠️ 0 Manual</span>
+                        <span class="stat-badge" style="background: #e0e0e0; color: #333;">📊 4 Total</span>
+                    </div>
+                </div>
+                
+                <div class="io-grid">
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="reasoning_chain">
+                        <div class="io-header">
+                            <div class="io-id">reasoning_chain_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.7ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Work step by step internally, but output only "FINAL: <value>".
+Start with 3.
+Double it.
+Add 7.
+Divide by 2.
+Subtract 1.
+What is the final result?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">5.5</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="reasoning_chain">
+                        <div class="io-header">
+                            <div class="io-id">reasoning_chain_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Output only "FINAL: <value>".
+In a group of 14 people, 5 are engineers and 4 are designers.
+The rest are analysts.
+How many analysts are there?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">5</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="reasoning_chain">
+                        <div class="io-header">
+                            <div class="io-id">reasoning_chain_1</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.6ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Work step by step internally, but output only "FINAL: <value>".
+Start with 3.
+Double it.
+Add 7.
+Divide by 2.
+Subtract 1.
+What is the final result?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">5.5</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                    <div class="io-card incorrect" data-status="incorrect" data-category="reasoning_chain">
+                        <div class="io-header">
+                            <div class="io-id">reasoning_chain_2</div>
+                            <div class="io-metrics">
+                                <span class="metric">⏱️ 1.5ms</span>
+                                <span class="metric">Numeric</span>
+                            </div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Input:</div>
+                            <div class="io-text">Output only "FINAL: <value>".
+In a group of 14 people, 5 are engineers and 4 are designers.
+The rest are analysts.
+How many analysts are there?</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">📤 Model Output:</div>
+                            <div class="io-text output"></div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">✅ Expected:</div>
+                            <div class="io-text expected">5</div>
+                        </div>
+                        
+                        <div class="io-content">
+                            <div class="io-label">🔍 Extracted:</div>
+                            <div class="io-text extracted"></div>
+                        </div>
+                        
+                        <div class="evaluation incorrect">
+                            <strong>Status:</strong> ❌ Incorrect
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        function filterCategory(category) {
+            document.querySelectorAll('.category-section').forEach(el => {
+                if (category === 'all' || el.dataset.category === category) {
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category === 'all' ? 'all' : category.replace('_', ' '))) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        function filterStatus(status) {
+            document.querySelectorAll('.io-card').forEach(el => {
+                if (status === 'all' || el.dataset.status === status) {
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(status)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "backend": "llama-cpp-python (Local)",
+  "model": "ServiceNow-AI/Nemotron-15b-Thinker-GGUF",
+  "captured_at": "2026-03-22T01:27:28.880693",
+  "notes": "Custom benchmark for GGUF model on Blackwell architecture"
+}

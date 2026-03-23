@@ -1,0 +1,678 @@
+{
+  "model_id": "deepseek_r1_7b_base",
+  "label": "DeepSeek-R1-Distill-Qwen-7B Base",
+  "family": "deepseek_r1_7b",
+  "kind": "base",
+  "notes": "Reasoning-heavy baseline; may over-answer.",
+  "timestamp": "2026-03-20T11:38:02.118952",
+  "labeled_rows": 50,
+  "correct": 19,
+  "accuracy": 0.38,
+  "max_new_tokens": 128,
+  "max_seq_length": 2048,
+  "runtime_seconds": 464.01033170600203,
+  "avg_latency_ms": 9278.761055599825,
+  "expected_counts": {
+    "Positive": 23,
+    "Neutral": 14,
+    "Negative": 13
+  },
+  "predicted_counts": {
+    "Positive": 25,
+    "Unknown": 19,
+    "Negative": 5,
+    "Neutral": 1
+  },
+  "wrong": [
+    {
+      "line": 2,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 12025.014344999363,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentioned that the project offers 3BHK and 4BHK units, which are pretty high-end and spacious. The customer responded by saying they're not sure yet and are still evaluating. \n\nHmm, the agent is clearly excited about the project, highlighting the number of bedrooms as a selling point. But the customer isn't making a decision just yet. They're considering it but haven't decided to buy. That usually means they're still in the exploration phase, maybe looking for more information or comparing with other options.\n\nSent"
+    },
+    {
+      "line": 3,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 12317.73688300018,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message to understand the context and the emotions involved.\n\nThe agent is trying to sell a real estate project called Restoria Estate. He mentions that they've already spoken about the project and the customer, who is the potential buyer, has seen some details but lacks the layout or brochure. The customer is concerned because without the layout, they can't finalize anything. The agent offers to share the exclusive layout during a short conference call and provides more details about the project.\n\nThe customer then asks about the approximate cost for a"
+    },
+    {
+      "line": 5,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14607.750981998834,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is Tina from L&T Realty, and she's trying to provide information about a residential property in Chennai. The customer is responding to her inquiries. The conversation starts with the agent asking about the project details, the customer's configuration preferences, and whether it's for investment or personal use. The customer is interested in both 3 BHK and 4 BHK options, and the agent provides details about the sizes and pricing.\n\nThe customer mentions that the project is"
+    },
+    {
+      "line": 6,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 14563.134300999081,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    },
+    {
+      "line": 7,
+      "expected": "Neutral",
+      "predicted": "Negative",
+      "correct": false,
+      "latency_ms": 14845.690907997778,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a 3 BHK apartment in the Green Reserve project in Noida. The customer is interested in a 3 BHK, not much aware of the location, but the agent provides details about the project's location, size, pricing, and possession timeline. The customer seems to be considering both personal and investment use, and the agent offers to send details via WhatsApp. The conversation ends with both parties saying thank you and good day.\n\nI don't see any negative words"
+    },
+    {
+      "line": 9,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14874.350827998569,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent starts by confirming the customer's interest in the project and mentions that some construction work is ongoing, so the sales office has been moved temporarily. The customer responds by saying they've already visited the site and are familiar with the location. They express interest in the 4 BHK option and mention that they've reviewed the project but are not interested anymore. They explain that they've decided not to proceed with L&T and are considering MAX instead, noting that the project doesn't seem very luxurious.\n\nLooking at"
+    },
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 15230.95010399993,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is trying to sell 3 BHK apartments in Bangalore's Hebbal area. They provide details about carpet areas, pricing, project features, and location. The customer is inquiring about specific details, like carpet area, pricing, and location, and seems to be looking for a property that fits their needs. The agent offers to send a brochure and mentions other options like Brigade projects, showing they're open to other possibilities.\n\nNow, looking at the customer"
+    },
+    {
+      "line": 12,
+      "expected": "Positive",
+      "predicted": "Negative",
+      "correct": false,
+      "latency_ms": 14650.448938999034,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message carefully.\n\nThe agent starts by calling the customer and asks if it's a good time to talk. The customer responds positively, saying \"Yeah.\" That's a good sign. The agent then proceeds to explain the project details, which the customer seems to understand and is interested in. The customer confirms their interest in a 3 BHK, mentions the price and timeline, and agrees to visit on a specific date. Throughout the conversation, the customer seems satisfied and responsive without any negative feedback.\n\nI don't"
+    },
+    {
+      "line": 14,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 11904.192163998232,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the conversation again to understand the context.\n\nThe agent is trying to help the customer find a property, but the customer is in Kolkata, and the agent mentions that they don't have any projects there. The agent then suggests nearby locations in Bangalore, Mumbai, Chennai, and Delhi. The customer is interested in areas near Bangalore or Manipal, specifically mentioning Phoenix Mall of Asia in Hebbal. The agent provides the price, which the customer finds acceptable at 3.3 CR (3 crore 30 lakh)."
+    },
+    {
+      "line": 16,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14825.102913997398,
+      "generated": "Okay, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the agent says, \"Good afternoon sir, I received your property inquiry. Customer: I need 2BHK, this does not work.\" \n\nFirst, I'll break down the customer's response. They're asking for a 2BHK property, which stands for two-bedroom, one-kitchen, one-bathroom. The customer then says, \"this does not work.\" The phrase \"this does not work\" is a bit ambiguous, but it could mean that the property doesn't meet their expectations or requirements.\n\nI"
+    },
+    {
+      "line": 19,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14682.076967001194,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a new premium project in Hebbal, Bangalore. They mention the project's features, pricing, and some details about the development. The customer seems to be interested but also has some concerns. They ask about the pricing, the exact area, and the project's details. The agent provides information about the pricing, starting from 2.6 to 2.7 crore for a three BHK, and mentions that the area is around thirty percent lower than the carpet area"
+    },
+    {
+      "line": 21,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 14049.238632000197,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user is a real estate sentiment classifier, so I have to analyze the text and decide if it's positive, neutral, or negative.\n\nFirst, let's look at the conversation. The agent mentions a project in Hebbal near Mall of Asia. That's a specific location, which might be appealing, but I don't know if that's enough to determine sentiment. The customer's response is, \"I am just exploring options currently.\" \n\nHmm, \"exploring options\" suggests that the customer isn't making a decision yet."
+    },
+    {
+      "line": 22,
+      "expected": "Negative",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 12871.851275001973,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user is a real estate sentiment classifier, so I have to analyze the text and decide if it's positive, neutral, or negative.\n\nFirst, let's look at the conversation. The agent mentions a project in Hebbal near Mall of Asia, which is a good location because Mall of Asia is a well-known commercial and entertainment hub. That's a positive point.\n\nThen the customer responds, saying, \"I need 2BHK, this does not work.\" Hmm, \"2BHK\" refers to a two-bedroom house"
+    },
+    {
+      "line": 23,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14528.899037999508,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is trying to help the customer find a flat in Mumbai. They mention a project called Island Cove in Mahim, which is about 15-20 minutes from Bandra by car. The customer isn't familiar with the area, so the agent is providing information about the location. The customer is looking for a flat, but they're not sure if they want a ready-to-move property or an under-construction one. The agent offers to"
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 17021.985391998896,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message to get a sense of the overall tone.\n\nThe agent is from L&T Realty and is trying to help the customer with their inquiry about the Elixir project in Powai. They go through the different configurations the customer is interested in\u20142 BHK, 3 BHK, and 4 BHK\u2014providing details about carpet areas, possession timelines, and pricing. The agent also mentions that they can send more information via WhatsApp and offers to schedule a site visit, which the customer is interested"
+    },
+    {
+      "line": 28,
+      "expected": "Negative",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 10688.300759000413,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The customer says, \"This is completely out of my budget.\" Hmm, that sounds like the customer is expressing concern or maybe disappointment. They're not happy about the situation, so the sentiment isn't positive. It's more likely negative because they're feeling that the project is beyond their financial means. I don't see any positive words here, so it's not positive. It's also not neutral because the customer is clearly expressing their feelings. So, the sentiment should be Negative.\n</think>"
+    },
+    {
+      "line": 29,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4423.188913999184,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The agent mentions that the project offers 3BHK and 4BHK units. The customer's response is, \"I am comparing with other projects.\" \n\nHmm, let's break this down. The agent is highlighting the size of the units, which is a positive aspect because bigger homes are generally appealing. However, the customer's reaction is about comparing with others, which might indicate they're looking for more information or maybe they're not sure if this is the best option for them."
+    },
+    {
+      "line": 30,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4709.533373999875,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a real estate project, specifically a 2 BHK at 1.93 Cr, which is about 1.81 Cr per square foot. The customer initially inquires about investment purposes but then mentions that the price seems high. The agent asks about the budget, and the customer responds that the price is too high for their consideration. The customer also mentions that they thought the project was in Malad but clarified it's in Mahim, which offers 2 and"
+    },
+    {
+      "line": 32,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 5063.908162999724,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a property called Crestoria Estate. They mention that the project is in the EOI phase and close to launch, which sounds positive because it's nearing completion. The price per square foot has appreciated from 15,000 to 18,000, which is an increase, so that's a good sign for the customer looking for investment properties.\n\nThe customer is interested in a 4 BHK with 1800 sq ft and above"
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4429.540008000913,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. Let me read through it carefully. The user is talking about a real estate project called Sentrona. They're looking for a 2 BHK apartment, which is a type of property. The customer is from Bangalore, so they're probably not in Mumbai, but they're interested in self-use, which might be for investment or personal use.\n\nThe agent is providing details about the project, mentioning the price, the size of the apartment, the number of floors, amenities, and parking. The customer seems to be satisfied with the information given, asking for explanations and"
+    },
+    {
+      "line": 37,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4690.432933002739,
+      "generated": "Alright, so I need to figure out the sentiment of the customer's response to the agent. The user provided a conversation where the customer says, \"Not sure yet, still evaluating.\" \n\nFirst, I'll break down the sentence. The customer is expressing uncertainty about their decision. They're not clearly in favor or against the property but are in the process of deciding. Words like \"not sure\" and \"still evaluating\" indicate that the customer is undecided. \n\nI should consider the context of real estate. In this field, customers often take their time to assess properties, maybe looking for more information or comparing options. This uncertainty doesn't"
+    },
+    {
+      "line": 41,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4821.917444001883,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is from L&T Realty and is calling to discuss a residential project in Bangalore, specifically in Hebbal. The customer responds politely and asks for more details about the project. The agent provides information about the location, size of the land, the commercial component, and the pricing. The customer seems to be interested but mentions that they're not currently interested in proceeding. The agent reassures them and thanks them for the call.\n\nLooking at the customer's"
+    },
+    {
+      "line": 43,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4934.886949002248,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a conversation where the agent is calling from L&T Realty and the customer responds, \"I am just exploring options currently.\" \n\nFirst, I should understand what sentiment classification entails. It's about determining whether the text expresses positive, negative, or neutral emotion. In this case, the customer is saying they're just exploring options, which doesn't express a strong positive or negative emotion. It's more of a neutral statement because they're not making a decision or expressing a preference, just noting that they're in the process of looking"
+    },
+    {
+      "line": 44,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4345.007824998902,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the dialogue carefully.\n\nThe customer is talking about a real estate project. They mention the price, saying it's around 2.8 to 2.9 CR all inclusive. They're interested in the carpet area, which is 715 square feet for a 2 BHK. The customer is asking if the price is negotiable, which shows some interest but also a bit of hesitation. They also inquire about the possession timeline, which is around May 2029, and ask if it will be delivered"
+    },
+    {
+      "line": 46,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4634.461661000387,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between an agent and a customer. The agent mentions that the project offers 3BHK and 4BHK units, and the customer responds by saying they want a ready property, not under construction. \n\nFirst, I should understand what each part means. 3BHK and 4BHK likely stand for 3-bedroom and 4-bedroom houses, which are common terms in real estate. The customer is specifying that they don't want a property that's still under construction. They want it ready to move into.\n\nNow, the agent is providing information about the"
+    },
+    {
+      "line": 48,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4852.097629998752,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the conversation again to understand the context.\n\nThe agent is from L&T Realty and is trying to sell a property in Bangalore. He mentions a project called Ivara Heights in Thane, but the customer is looking for something in Bangalore, not Thane. The agent then shifts to Hebbal on Bellary Road near Phoenix Mall of Asia, but the customer prefers near Whitefield. The agent asks about the budget and mentions a three-bedroom property starting at 2.7 crore, but the customer says that's too"
+    },
+    {
+      "line": 49,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4678.974497001036,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a scenario where the agent calls the customer from L&T Realty and the customer responds, \"Can you send details, I will check later.\" \n\nFirst, I'll break down the conversation. The agent is reaching out about an inquiry, which is a common real estate interaction. The customer's response is pretty straightforward: they ask for details and mention they'll check later. There's no indication of positive or negative emotion here. \n\nI should consider the context. In real estate, calls often relate to property listings, inspections,"
+    },
+    {
+      "line": 51,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 5040.136042000086,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent starts by greeting and confirming it's Mr. Joshi. He mentions a new project, Reserve, and asks if the customer is looking for a purchase. The customer responds affirmatively and asks about the location, specifically the old factory area. The agent confirms it's near Powai Garden.\n\nThen the customer mentions that the possession date is too long, saying it's too long and that the size is bigger than what they want. The agent offers a"
+    },
+    {
+      "line": 52,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4659.817685002054,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire dialogue carefully to understand the context and the emotions involved.\n\nThe agent starts by asking if it's a good time to speak, and the customer responds positively. Then the agent inquires about the customer's interest in a residential unit, and the customer asks if the project is still under construction or completed. The agent confirms it's under construction, but the customer isn't interested in that. The customer then asks about possession timelines, and the agent provides information about the expected date for the first tower. The customer is"
+    },
+    {
+      "line": 55,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4758.527459001925,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    },
+    {
+      "line": 57,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 5384.116777997406,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    }
+  ],
+  "all_results": [
+    {
+      "line": 1,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 13848.82687299978,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a conversation where the agent calls the customer from L&T Realty and the customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I should analyze the content of the conversation. The agent is calling to inquire about the customer's real estate inquiry, and the customer's response is positive. They say \"Sounds good\" and \"I want to proceed further.\" These phrases are clearly positive and indicate that the customer is interested in moving forward with the process.\n\nI should consider the context. In real estate, when"
+    },
+    {
+      "line": 2,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 12025.014344999363,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentioned that the project offers 3BHK and 4BHK units, which are pretty high-end and spacious. The customer responded by saying they're not sure yet and are still evaluating. \n\nHmm, the agent is clearly excited about the project, highlighting the number of bedrooms as a selling point. But the customer isn't making a decision just yet. They're considering it but haven't decided to buy. That usually means they're still in the exploration phase, maybe looking for more information or comparing with other options.\n\nSent"
+    },
+    {
+      "line": 3,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 12317.73688300018,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message to understand the context and the emotions involved.\n\nThe agent is trying to sell a real estate project called Restoria Estate. He mentions that they've already spoken about the project and the customer, who is the potential buyer, has seen some details but lacks the layout or brochure. The customer is concerned because without the layout, they can't finalize anything. The agent offers to share the exclusive layout during a short conference call and provides more details about the project.\n\nThe customer then asks about the approximate cost for a"
+    },
+    {
+      "line": 5,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14607.750981998834,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is Tina from L&T Realty, and she's trying to provide information about a residential property in Chennai. The customer is responding to her inquiries. The conversation starts with the agent asking about the project details, the customer's configuration preferences, and whether it's for investment or personal use. The customer is interested in both 3 BHK and 4 BHK options, and the agent provides details about the sizes and pricing.\n\nThe customer mentions that the project is"
+    },
+    {
+      "line": 6,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 14563.134300999081,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    },
+    {
+      "line": 7,
+      "expected": "Neutral",
+      "predicted": "Negative",
+      "correct": false,
+      "latency_ms": 14845.690907997778,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a 3 BHK apartment in the Green Reserve project in Noida. The customer is interested in a 3 BHK, not much aware of the location, but the agent provides details about the project's location, size, pricing, and possession timeline. The customer seems to be considering both personal and investment use, and the agent offers to send details via WhatsApp. The conversation ends with both parties saying thank you and good day.\n\nI don't see any negative words"
+    },
+    {
+      "line": 9,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14874.350827998569,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent starts by confirming the customer's interest in the project and mentions that some construction work is ongoing, so the sales office has been moved temporarily. The customer responds by saying they've already visited the site and are familiar with the location. They express interest in the 4 BHK option and mention that they've reviewed the project but are not interested anymore. They explain that they've decided not to proceed with L&T and are considering MAX instead, noting that the project doesn't seem very luxurious.\n\nLooking at"
+    },
+    {
+      "line": 10,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 14877.051307001238,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a snippet where the agent calls to confirm the customer's inquiry, and the customer responds by saying they'll visit this weekend with their family. \n\nFirst, I should analyze the content. The agent is informing the customer about an upcoming visit, which is a positive action. The customer's response is about scheduling a visit, which is a common and positive interaction. There's no negative language here, like complaints or bad news. \n\nI should consider the context. In real estate, positive interactions often indicate a good relationship between the"
+    },
+    {
+      "line": 11,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 15230.95010399993,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is trying to sell 3 BHK apartments in Bangalore's Hebbal area. They provide details about carpet areas, pricing, project features, and location. The customer is inquiring about specific details, like carpet area, pricing, and location, and seems to be looking for a property that fits their needs. The agent offers to send a brochure and mentions other options like Brigade projects, showing they're open to other possibilities.\n\nNow, looking at the customer"
+    },
+    {
+      "line": 12,
+      "expected": "Positive",
+      "predicted": "Negative",
+      "correct": false,
+      "latency_ms": 14650.448938999034,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message carefully.\n\nThe agent starts by calling the customer and asks if it's a good time to talk. The customer responds positively, saying \"Yeah.\" That's a good sign. The agent then proceeds to explain the project details, which the customer seems to understand and is interested in. The customer confirms their interest in a 3 BHK, mentions the price and timeline, and agrees to visit on a specific date. Throughout the conversation, the customer seems satisfied and responsive without any negative feedback.\n\nI don't"
+    },
+    {
+      "line": 13,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 11998.276995000197,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project in Hebbal near Mall of Asia. The customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I'll break down the conversation. The agent introduces a project location, which is a positive sign because locations in desirable areas can influence buyer interest. The customer's response is key here. They say \"Sounds good\" and \"I want to proceed further.\" Both of these phrases are positive. \"Sounds good\" indicates approval or satisfaction, and \"I want to proceed further"
+    },
+    {
+      "line": 14,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 11904.192163998232,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the conversation again to understand the context.\n\nThe agent is trying to help the customer find a property, but the customer is in Kolkata, and the agent mentions that they don't have any projects there. The agent then suggests nearby locations in Bangalore, Mumbai, Chennai, and Delhi. The customer is interested in areas near Bangalore or Manipal, specifically mentioning Phoenix Mall of Asia in Hebbal. The agent provides the price, which the customer finds acceptable at 3.3 CR (3 crore 30 lakh)."
+    },
+    {
+      "line": 15,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 12367.418510999414,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project in Hebbal near Mall of Asia. The customer responds with, \"I am planning to invest, this looks promising.\" \n\nFirst, I'll break down the customer's response. They're expressing interest in investing, which is a positive sign. The phrase \"this looks promising\" is a strong indicator of a positive sentiment. It suggests that the customer sees potential and is confident in the project's value.\n\nI should consider the context. The agent is introducing a project, and the customer's reaction"
+    },
+    {
+      "line": 16,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14825.102913997398,
+      "generated": "Okay, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the agent says, \"Good afternoon sir, I received your property inquiry. Customer: I need 2BHK, this does not work.\" \n\nFirst, I'll break down the customer's response. They're asking for a 2BHK property, which stands for two-bedroom, one-kitchen, one-bathroom. The customer then says, \"this does not work.\" The phrase \"this does not work\" is a bit ambiguous, but it could mean that the property doesn't meet their expectations or requirements.\n\nI"
+    },
+    {
+      "line": 17,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 12375.354310999683,
+      "generated": "Alright, I need to determine the sentiment of the user's response. The user is a customer who's responding to an agent's inquiry about real estate. They mention they're interested in both investment and self-use, and express that it fits their budget. \n\nFirst, I'll look at the words used. \"That fits my budget\" suggests satisfaction with the price point, which is a positive sign. They also say, \"I am interested,\" which is a direct positive statement. These phrases indicate approval and interest in the real estate option presented.\n\nThere's no negative language here. The customer isn't expressing any doubts, concerns, or"
+    },
+    {
+      "line": 19,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14682.076967001194,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a new premium project in Hebbal, Bangalore. They mention the project's features, pricing, and some details about the development. The customer seems to be interested but also has some concerns. They ask about the pricing, the exact area, and the project's details. The agent provides information about the pricing, starting from 2.6 to 2.7 crore for a three BHK, and mentions that the area is around thirty percent lower than the carpet area"
+    },
+    {
+      "line": 20,
+      "expected": "Neutral",
+      "predicted": "Neutral",
+      "correct": true,
+      "latency_ms": 12197.119552998629,
+      "generated": "Okay, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the agent says, \"Good afternoon sir, I received your property inquiry.\" The customer responds, \"I am comparing with other projects.\" \n\nFirst, I should analyze the customer's statement. The customer is mentioning that they are comparing their current inquiry with other projects. Comparing with others usually indicates that the customer is looking for more information or considering alternatives. This might suggest that they're not in a hurry to make a decision, which could be seen as a neutral sentiment.\n\nI should consider the context. The customer hasn't expressed"
+    },
+    {
+      "line": 21,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 14049.238632000197,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user is a real estate sentiment classifier, so I have to analyze the text and decide if it's positive, neutral, or negative.\n\nFirst, let's look at the conversation. The agent mentions a project in Hebbal near Mall of Asia. That's a specific location, which might be appealing, but I don't know if that's enough to determine sentiment. The customer's response is, \"I am just exploring options currently.\" \n\nHmm, \"exploring options\" suggests that the customer isn't making a decision yet."
+    },
+    {
+      "line": 22,
+      "expected": "Negative",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 12871.851275001973,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user is a real estate sentiment classifier, so I have to analyze the text and decide if it's positive, neutral, or negative.\n\nFirst, let's look at the conversation. The agent mentions a project in Hebbal near Mall of Asia, which is a good location because Mall of Asia is a well-known commercial and entertainment hub. That's a positive point.\n\nThen the customer responds, saying, \"I need 2BHK, this does not work.\" Hmm, \"2BHK\" refers to a two-bedroom house"
+    },
+    {
+      "line": 23,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 14528.899037999508,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is trying to help the customer find a flat in Mumbai. They mention a project called Island Cove in Mahim, which is about 15-20 minutes from Bandra by car. The customer isn't familiar with the area, so the agent is providing information about the location. The customer is looking for a flat, but they're not sure if they want a ready-to-move property or an under-construction one. The agent offers to"
+    },
+    {
+      "line": 24,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 14850.628904001496,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a conversation where the agent calls the customer from L&T Realty and the customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I should analyze the content of the conversation. The agent is calling to inquire about the customer's real estate inquiry, and the customer's response is positive. They say \"Sounds good\" and \"I want to proceed further.\" These phrases are clearly positive and indicate that the customer is interested in moving forward with the process.\n\nI should consider the context. In real estate, when"
+    },
+    {
+      "line": 25,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 17021.985391998896,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message to get a sense of the overall tone.\n\nThe agent is from L&T Realty and is trying to help the customer with their inquiry about the Elixir project in Powai. They go through the different configurations the customer is interested in\u20142 BHK, 3 BHK, and 4 BHK\u2014providing details about carpet areas, possession timelines, and pricing. The agent also mentions that they can send more information via WhatsApp and offers to schedule a site visit, which the customer is interested"
+    },
+    {
+      "line": 26,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 12981.503407998389,
+      "generated": "Okay, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the agent says, \"Good afternoon sir, I received your property inquiry.\" The customer responds, \"I am not interested in this location.\" \n\nFirst, I'll break down the customer's statement. They're saying they don't want to look at this particular property. The word \"not\" is key here\u2014it indicates a negative sentiment. They're expressing disinterest, which suggests they're either not considering the property or might be moving on to other options.\n\nI should consider the context. The agent is just informing them that the"
+    },
+    {
+      "line": 27,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 14501.33194099908,
+      "generated": "Alright, so I need to figure out the sentiment of the user's response. The user is an agent talking about a real estate project offering 3BHK and 4BHK units. The customer's response is, \"I am planning to invest, this looks promising.\" \n\nFirst, I'll break down the key elements. The agent mentions specific unit sizes, which is positive because it shows the project is offering a variety of options, appealing to different buyers. The customer's response starts with \"I am planning to invest,\" which indicates a serious consideration. Then they say \"this looks promising,\" which is a strong positive sentiment."
+    },
+    {
+      "line": 28,
+      "expected": "Negative",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 10688.300759000413,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The customer says, \"This is completely out of my budget.\" Hmm, that sounds like the customer is expressing concern or maybe disappointment. They're not happy about the situation, so the sentiment isn't positive. It's more likely negative because they're feeling that the project is beyond their financial means. I don't see any positive words here, so it's not positive. It's also not neutral because the customer is clearly expressing their feelings. So, the sentiment should be Negative.\n</think>"
+    },
+    {
+      "line": 29,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4423.188913999184,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The agent mentions that the project offers 3BHK and 4BHK units. The customer's response is, \"I am comparing with other projects.\" \n\nHmm, let's break this down. The agent is highlighting the size of the units, which is a positive aspect because bigger homes are generally appealing. However, the customer's reaction is about comparing with others, which might indicate they're looking for more information or maybe they're not sure if this is the best option for them."
+    },
+    {
+      "line": 30,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4709.533373999875,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a real estate project, specifically a 2 BHK at 1.93 Cr, which is about 1.81 Cr per square foot. The customer initially inquires about investment purposes but then mentions that the price seems high. The agent asks about the budget, and the customer responds that the price is too high for their consideration. The customer also mentions that they thought the project was in Malad but clarified it's in Mahim, which offers 2 and"
+    },
+    {
+      "line": 31,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4782.608007000817,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The agent mentions that the project offers 3BHK and 4BHK units, which I think stands for 3-Bedroom and 4-Bedroom houses. Then the customer says, \"I will visit this weekend with family.\" \n\nHmm, the agent is trying to sell the property, and the customer is expressing interest by saying they'll come this weekend. That sounds positive. The customer is planning a visit, which is a common action when someone is interested in viewing properties"
+    },
+    {
+      "line": 32,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 5063.908162999724,
+      "generated": "Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.\n\nThe agent is trying to sell a property called Crestoria Estate. They mention that the project is in the EOI phase and close to launch, which sounds positive because it's nearing completion. The price per square foot has appreciated from 15,000 to 18,000, which is an increase, so that's a good sign for the customer looking for investment properties.\n\nThe customer is interested in a 4 BHK with 1800 sq ft and above"
+    },
+    {
+      "line": 33,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 4557.9920089985535,
+      "generated": "Okay, so I'm trying to figure out the sentiment of this conversation. The user is an agent talking to a customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"I need 2BHK, this does not work.\" \n\nHmm, the customer is clearly expressing a need for a different type of property than what's being offered. They're not happy with the options. The agent is trying to sell, but the customer is rejecting the offer because it doesn't meet their needs. \n\nI think the sentiment here is negative. The customer is dissatisfied because"
+    },
+    {
+      "line": 34,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4951.054956996813,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project in Hebbal near Mall of Asia. The customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I'll break down the conversation. The agent introduces a project location, which is a positive sign because locations in desirable areas can influence buyer interest. The customer's response is key here. They say \"Sounds good\" and \"I want to proceed further.\" Both of these phrases are positive. \"Sounds good\" indicates approval or satisfaction, and \"I want to proceed further"
+    },
+    {
+      "line": 35,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4429.540008000913,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. Let me read through it carefully. The user is talking about a real estate project called Sentrona. They're looking for a 2 BHK apartment, which is a type of property. The customer is from Bangalore, so they're probably not in Mumbai, but they're interested in self-use, which might be for investment or personal use.\n\nThe agent is providing details about the project, mentioning the price, the size of the apartment, the number of floors, amenities, and parking. The customer seems to be satisfied with the information given, asking for explanations and"
+    },
+    {
+      "line": 37,
+      "expected": "Neutral",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4690.432933002739,
+      "generated": "Alright, so I need to figure out the sentiment of the customer's response to the agent. The user provided a conversation where the customer says, \"Not sure yet, still evaluating.\" \n\nFirst, I'll break down the sentence. The customer is expressing uncertainty about their decision. They're not clearly in favor or against the property but are in the process of deciding. Words like \"not sure\" and \"still evaluating\" indicate that the customer is undecided. \n\nI should consider the context of real estate. In this field, customers often take their time to assess properties, maybe looking for more information or comparing options. This uncertainty doesn't"
+    },
+    {
+      "line": 40,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4707.1325260003505,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The agent mentions that the project offers 3BHK and 4BHK units, which are pretty large and desirable in many markets. The customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I should analyze the customer's response. \"Sounds good\" is a positive statement, indicating approval. The customer also expresses a desire to proceed, which suggests they're interested and possibly motivated to take the next steps. Both parts of the response are encouraging and supportive.\n\nI"
+    },
+    {
+      "line": 41,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4821.917444001883,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent is from L&T Realty and is calling to discuss a residential project in Bangalore, specifically in Hebbal. The customer responds politely and asks for more details about the project. The agent provides information about the location, size of the land, the commercial component, and the pricing. The customer seems to be interested but mentions that they're not currently interested in proceeding. The agent reassures them and thanks them for the call.\n\nLooking at the customer's"
+    },
+    {
+      "line": 43,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4934.886949002248,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a conversation where the agent is calling from L&T Realty and the customer responds, \"I am just exploring options currently.\" \n\nFirst, I should understand what sentiment classification entails. It's about determining whether the text expresses positive, negative, or neutral emotion. In this case, the customer is saying they're just exploring options, which doesn't express a strong positive or negative emotion. It's more of a neutral statement because they're not making a decision or expressing a preference, just noting that they're in the process of looking"
+    },
+    {
+      "line": 44,
+      "expected": "Positive",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4345.007824998902,
+      "generated": "Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the dialogue carefully.\n\nThe customer is talking about a real estate project. They mention the price, saying it's around 2.8 to 2.9 CR all inclusive. They're interested in the carpet area, which is 715 square feet for a 2 BHK. The customer is asking if the price is negotiable, which shows some interest but also a bit of hesitation. They also inquire about the possession timeline, which is around May 2029, and ask if it will be delivered"
+    },
+    {
+      "line": 45,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4880.283569000312,
+      "generated": "Alright, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the customer says, \"I am planning to invest, this looks promising.\" \n\nFirst, I'll break down the sentence. The customer is talking about investing and mentions that it looks promising. The word \"promising\" is a key indicator here. It suggests that the customer has a positive outlook or expectation about the situation.\n\nI should consider the context. The customer is in the planning phase of an investment, which is a positive sign. They're expressing confidence, which is a strong indicator of a positive sentiment.\n\nAre there any"
+    },
+    {
+      "line": 46,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4634.461661000387,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between an agent and a customer. The agent mentions that the project offers 3BHK and 4BHK units, and the customer responds by saying they want a ready property, not under construction. \n\nFirst, I should understand what each part means. 3BHK and 4BHK likely stand for 3-bedroom and 4-bedroom houses, which are common terms in real estate. The customer is specifying that they don't want a property that's still under construction. They want it ready to move into.\n\nNow, the agent is providing information about the"
+    },
+    {
+      "line": 47,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4489.773151999543,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project in Hebbal near Mall of Asia. The customer responds with \"Sounds good, I want to proceed further.\" \n\nFirst, I'll break down the conversation. The agent introduces a project location, which is a positive sign because locations in desirable areas can influence buyer interest. The customer's response is key here. They say \"Sounds good\" and \"I want to proceed further.\" Both of these phrases are positive. \"Sounds good\" indicates approval or satisfaction, and \"I want to proceed further"
+    },
+    {
+      "line": 48,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4852.097629998752,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the conversation again to understand the context.\n\nThe agent is from L&T Realty and is trying to sell a property in Bangalore. He mentions a project called Ivara Heights in Thane, but the customer is looking for something in Bangalore, not Thane. The agent then shifts to Hebbal on Bellary Road near Phoenix Mall of Asia, but the customer prefers near Whitefield. The agent asks about the budget and mentions a three-bedroom property starting at 2.7 crore, but the customer says that's too"
+    },
+    {
+      "line": 49,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4678.974497001036,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a scenario where the agent calls the customer from L&T Realty and the customer responds, \"Can you send details, I will check later.\" \n\nFirst, I'll break down the conversation. The agent is reaching out about an inquiry, which is a common real estate interaction. The customer's response is pretty straightforward: they ask for details and mention they'll check later. There's no indication of positive or negative emotion here. \n\nI should consider the context. In real estate, calls often relate to property listings, inspections,"
+    },
+    {
+      "line": 50,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 4964.889353999752,
+      "generated": "Alright, so I need to figure out the sentiment of the customer's response. The user provided a conversation where the customer says, \"I am planning to invest, this looks promising.\" \n\nFirst, I'll break down the sentence. The customer is talking about investing and mentions that it looks promising. The word \"promising\" is a key indicator here. It suggests that the customer has a positive outlook or expectation about the situation.\n\nI should consider the context. The customer is in the planning phase of an investment, which is a positive sign. They're expressing confidence, which is a strong indicator of a positive sentiment.\n\nAre there any"
+    },
+    {
+      "line": 51,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 5040.136042000086,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.\n\nThe agent starts by greeting and confirming it's Mr. Joshi. He mentions a new project, Reserve, and asks if the customer is looking for a purchase. The customer responds affirmatively and asks about the location, specifically the old factory area. The agent confirms it's near Powai Garden.\n\nThen the customer mentions that the possession date is too long, saying it's too long and that the size is bigger than what they want. The agent offers a"
+    },
+    {
+      "line": 52,
+      "expected": "Negative",
+      "predicted": "Unknown",
+      "correct": false,
+      "latency_ms": 4659.817685002054,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire dialogue carefully to understand the context and the emotions involved.\n\nThe agent starts by asking if it's a good time to speak, and the customer responds positively. Then the agent inquires about the customer's interest in a residential unit, and the customer asks if the project is still under construction or completed. The agent confirms it's under construction, but the customer isn't interested in that. The customer then asks about possession timelines, and the agent provides information about the expected date for the first tower. The customer is"
+    },
+    {
+      "line": 54,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 5163.718247000361,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The user provided a snippet where the agent calls to confirm the customer's inquiry, and the customer responds by saying they'll visit this weekend with their family. \n\nFirst, I should analyze the content. The agent is informing the customer about an upcoming visit, which is a positive action. The customer's response is about scheduling a visit, which is a common and positive interaction. There's no negative language here, like complaints or bad news. \n\nI should consider the context. In real estate, positive interactions often indicate a good relationship between the"
+    },
+    {
+      "line": 55,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 4758.527459001925,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    },
+    {
+      "line": 56,
+      "expected": "Positive",
+      "predicted": "Positive",
+      "correct": true,
+      "latency_ms": 5209.631695001008,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer about a real estate project. The customer mentions that the 3BHK and 4BHK units fit their budget and express interest. The agent then asks if they can schedule a visit. \n\nFirst, I should analyze the content. The customer is clearly interested and positive about the project because they're considering it within their budget. They're expressing a desire to visit, which usually indicates enthusiasm. \n\nI should consider the possible sentiments: Positive, Neutral, or Negative. Since the customer is interested and the agent is pro"
+    },
+    {
+      "line": 57,
+      "expected": "Neutral",
+      "predicted": "Positive",
+      "correct": false,
+      "latency_ms": 5384.116777997406,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, \"Let me think about it and get back.\" \n\nFirst, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and"
+    },
+    {
+      "line": 58,
+      "expected": "Negative",
+      "predicted": "Negative",
+      "correct": true,
+      "latency_ms": 5120.185667998157,
+      "generated": "Okay, so I need to figure out the sentiment of this conversation. The user is an agent talking to a customer. The agent mentions that the project offers 3BHK and 4BHK units, which are probably big, luxury apartments. The customer responds by saying, \"Price is too high for my budget.\" \n\nHmm, the customer is expressing concern about the price being too high, which suggests they're not happy with the price point. That's a negative sentiment. The agent is trying to address this concern, but the customer's reaction is clearly indicating dissatisfaction. \n\nI don't see any positive language here. The customer"
+    }
+  ]
+}

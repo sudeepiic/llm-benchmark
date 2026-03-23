@@ -1,0 +1,31 @@
+[
+  {
+    "test_name": "reasoning_nemotron_local",
+    "model": "ServiceNow-AI/Nemotron-15b-Thinker-GGUF",
+    "timestamp": "20260322_012728",
+    "concurrency": 1,
+    "context_length": 0,
+    "total_requests": 5,
+    "successful_requests": 5,
+    "failed_requests": 0,
+    "total_input_tokens": 126,
+    "total_output_tokens": 2426,
+    "total_time_seconds": 32.685546875,
+    "requests_per_second": 0.15297281147296085,
+    "tokens_per_second": 74.2224081266806,
+    "input_tps": 0.0,
+    "output_tps": 74.2224081266806,
+    "latency_mean_ms": 6537.096977233887,
+    "latency_median_ms": 7296.149492263794,
+    "latency_p95_ms": 7477.768659591675,
+    "latency_p99_ms": 0.0,
+    "ttft_mean_ms": -459.3792915344238,
+    "ttft_median_ms": 0.0,
+    "ttft_p95_ms": 0.0,
+    "tpot_mean_ms": 14.449805016406998,
+    "tpot_median_ms": 0.0,
+    "gpu_utilization": 100.0,
+    "gpu_memory_used_gb": 16.0,
+    "error_messages": []
+  }
+]

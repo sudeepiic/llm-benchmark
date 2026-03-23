@@ -1,0 +1,31 @@
+[
+  {
+    "test_name": "Single Q&A Performance",
+    "model": "/home/syd/models/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-Q8_0.gguf",
+    "timestamp": "2026-03-22T01:43:38.684375",
+    "concurrency": 1,
+    "context_length": 0,
+    "total_requests": 50,
+    "successful_requests": 50,
+    "failed_requests": 0,
+    "total_input_tokens": 5285,
+    "total_output_tokens": 12654,
+    "total_time_seconds": 173.800536,
+    "requests_per_second": 0.2876861093224707,
+    "tokens_per_second": 103.21602230271603,
+    "input_tps": 30.408421755385152,
+    "output_tps": 72.80760054733088,
+    "latency_mean_ms": 3780.5584360202192,
+    "latency_median_ms": 3809.040920998086,
+    "latency_p95_ms": 3896.118896002008,
+    "latency_p99_ms": 4418.286984000588,
+    "ttft_mean_ms": 3780.5584360202192,
+    "ttft_median_ms": 3809.040920998086,
+    "ttft_p95_ms": 3896.118896002008,
+    "tpot_mean_ms": 14.937547810605665,
+    "tpot_median_ms": 14.89335266796843,
+    "gpu_utilization": 85.0,
+    "gpu_memory_used_gb": 17.4755859375,
+    "error_messages": []
+  }
+]

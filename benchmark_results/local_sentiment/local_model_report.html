@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Model Benchmark Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; background: #f5f5f7; color: #222; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 32px; }
+    .hero { background: #fff; color: #111827; padding: 24px 32px; border-radius: 12px; border: 1px solid #d1d5db; box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+    .hero p { color: #6b7280; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; margin-top: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+    th { background: #eef2f7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .stat { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .stat .value { font-size: 28px; font-weight: 700; }
+    .model-block { margin-bottom: 28px; }
+    .sample { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 12px 0; }
+    pre { white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; font-size: 13px; }
+    .error { color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Local Sentiment Benchmark Report</h1>
+      <p>Generated 2026-03-20 17:25:06</p>
+      <p>Results directory: /home/syd/vllm-benchmarks/benchmark_results/local_sentiment</p>
+    </div>
+
+    <div class="grid" style="margin-top:24px;">
+      <div class="stat">
+        <div class="value">8</div>
+        <div>Successful model runs</div>
+      </div>
+      <div class="stat">
+        <div class="value">92.0%</div>
+        <div>Best accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="value">4</div>
+        <div>Fine-tuned models</div>
+      </div>
+      <div class="stat">
+        <div class="value">4</div>
+        <div>Base models</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Backend And Software</h2>
+      <p>Runtime metadata was not captured in the older result JSON files. These local benchmarks were run through `benchmark_local_models.py` using local Transformers-based inference.</p>
+    </div>
+
+    <div class="card">
+      <h2>Summary Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Kind</th>
+            <th>Family</th>
+            <th>Score</th>
+            <th>Accuracy</th>
+            <th>Avg Latency (ms)</th>
+            <th>Total Runtime (s)</th>
+            <th>Unknown</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+                <td><strong>Qwen3.5-9B Base</strong></td>
+                <td>base</td>
+                <td>qwen35_9b</td>
+                <td>46 / 50</td>
+                <td>92.0%</td>
+                <td>517.7</td>
+                <td>26.0</td>
+                <td>0</td>
+                <td>Current main baseline.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>Qwen2.5-14B Fine-Tuned</strong></td>
+                <td>adapter</td>
+                <td>qwen25_14b</td>
+                <td>44 / 50</td>
+                <td>88.0%</td>
+                <td>459.2</td>
+                <td>23.0</td>
+                <td>0</td>
+                <td>Current 14B Unsloth LoRA run on the real-estate dataset.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>Qwen3.5-9B Fine-Tuned</strong></td>
+                <td>adapter</td>
+                <td>qwen35_9b</td>
+                <td>44 / 50</td>
+                <td>88.0%</td>
+                <td>501.1</td>
+                <td>25.1</td>
+                <td>0</td>
+                <td>Latest completed fine-tune; PEFT load may warn on missing keys.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>Qwen2.5-7B Fine-Tuned</strong></td>
+                <td>adapter</td>
+                <td>qwen25_7b</td>
+                <td>42 / 50</td>
+                <td>84.0%</td>
+                <td>2459.2</td>
+                <td>123.0</td>
+                <td>0</td>
+                <td>Legacy LoRA trained on the real-estate dataset.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>Qwen2.5-7B Base</strong></td>
+                <td>base</td>
+                <td>qwen25_7b</td>
+                <td>38 / 50</td>
+                <td>76.0%</td>
+                <td>557.2</td>
+                <td>28.1</td>
+                <td>0</td>
+                <td>Strong baseline for instruction following.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>Qwen2.5-14B Unsloth 4bit Base</strong></td>
+                <td>base</td>
+                <td>qwen25_14b</td>
+                <td>35 / 50</td>
+                <td>70.0%</td>
+                <td>401.9</td>
+                <td>20.2</td>
+                <td>0</td>
+                <td>Most practical local 14B training/inference candidate.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>DeepSeek-R1-Distill-Qwen-7B Base</strong></td>
+                <td>base</td>
+                <td>deepseek_r1_7b</td>
+                <td>19 / 50</td>
+                <td>38.0%</td>
+                <td>9278.8</td>
+                <td>464.0</td>
+                <td>19</td>
+                <td>Reasoning-heavy baseline; may over-answer.</td>
+            </tr>
+            
+            <tr>
+                <td><strong>DeepSeek-R1-Distill-Qwen-7B Fine-Tuned</strong></td>
+                <td>adapter</td>
+                <td>deepseek_r1_7b</td>
+                <td>0 / 50</td>
+                <td>0.0%</td>
+                <td>9514.9</td>
+                <td>475.8</td>
+                <td>48</td>
+                <td>Legacy LoRA trained on the real-estate dataset.</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Fine-Tuning Decisions</h2>
+      <div class="grid">
+        <div>
+          <h3>Worth Fine-Tuning</h3>
+          <p><strong>qwen25_14b</strong>: Qwen2.5-14B Unsloth 4bit Base 70.0% -> Qwen2.5-14B Fine-Tuned 88.0% (+18.0%)</p><p><strong>qwen25_7b</strong>: Qwen2.5-7B Base 76.0% -> Qwen2.5-7B Fine-Tuned 84.0% (+8.0%)</p>
+        </div>
+        <div>
+          <h3>Do Not Fine-Tune</h3>
+          <p><strong>deepseek_r1_7b</strong>: DeepSeek-R1-Distill-Qwen-7B Base 38.0% -> DeepSeek-R1-Distill-Qwen-7B Fine-Tuned 0.0% (-38.0%)</p><p><strong>qwen35_9b</strong>: Qwen3.5-9B Base 92.0% -> Qwen3.5-9B Fine-Tuned 88.0% (-4.0%)</p>
+        </div>
+      </div>
+      <table style="margin-top:20px;">
+        <thead>
+          <tr>
+            <th>Family</th>
+            <th>Base Model</th>
+            <th>Base Accuracy</th>
+            <th>Fine-Tuned Model</th>
+            <th>Fine-Tuned Accuracy</th>
+            <th>Delta</th>
+            <th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+                <td><strong>deepseek_r1_7b</strong></td>
+                <td>DeepSeek-R1-Distill-Qwen-7B Base</td>
+                <td>38.0%</td>
+                <td>DeepSeek-R1-Distill-Qwen-7B Fine-Tuned</td>
+                <td>0.0%</td>
+                <td>-38.0%</td>
+                <td>Do not fine-tune</td>
+            </tr>
+            
+            <tr>
+                <td><strong>qwen25_14b</strong></td>
+                <td>Qwen2.5-14B Unsloth 4bit Base</td>
+                <td>70.0%</td>
+                <td>Qwen2.5-14B Fine-Tuned</td>
+                <td>88.0%</td>
+                <td>+18.0%</td>
+                <td>Worth fine-tuning</td>
+            </tr>
+            
+            <tr>
+                <td><strong>qwen25_7b</strong></td>
+                <td>Qwen2.5-7B Base</td>
+                <td>76.0%</td>
+                <td>Qwen2.5-7B Fine-Tuned</td>
+                <td>84.0%</td>
+                <td>+8.0%</td>
+                <td>Worth fine-tuning</td>
+            </tr>
+            
+            <tr>
+                <td><strong>qwen35_9b</strong></td>
+                <td>Qwen3.5-9B Base</td>
+                <td>92.0%</td>
+                <td>Qwen3.5-9B Fine-Tuned</td>
+                <td>88.0%</td>
+                <td>-4.0%</td>
+                <td>Do not fine-tune</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Wrong Prediction Samples</h2>
+      
+            <section class="model-block">
+                <h3>Qwen3.5-9B Base</h3>
+                <p>Accuracy: 92.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 25</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 32</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Positive</div>
+                <pre>Sentiment: Positive</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 35</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>Qwen2.5-14B Fine-Tuned</h3>
+                <p>Accuracy: 88.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 25</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 35</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 44</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>Qwen3.5-9B Fine-Tuned</h3>
+                <p>Accuracy: 88.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 25</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 31</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 32</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Positive</div>
+                <pre>Sentiment: Positive</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 41</div>
+                <div><strong>Expected:</strong> Negative</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>Qwen2.5-7B Fine-Tuned</h3>
+                <p>Accuracy: 84.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 3</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral
+Reason: The conversation was a routine sales interaction with basic property information exchange and tentative scheduling of a follow-up discussion. There were no strong positive or negative emotions expressed by the customer.</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral
+Reason: The conversation primarily involved basic property information and pricing without any clear positive or negative sentiment expressed by the customer.</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral
+Reason: The conversation was a routine sales interaction with basic property details and pricing discussed. The customer showed interest but no clear commitment indicating neutral sentiment.</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 23</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral
+Reason: The conversation is a standard real estate sales interaction with basic product information, pricing, and scheduling. There is no strong positive or negative emotional response from the customer.</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 25</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral
+Reason: The conversation was a routine sales interaction with basic product information exchange and no clear positive or negative sentiment expressed by the customer.</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>Qwen2.5-7B Base</h3>
+                <p>Accuracy: 76.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 3</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 12</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 14</div>
+                <div><strong>Expected:</strong> Negative</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>Qwen2.5-14B Unsloth 4bit Base</h3>
+                <p>Accuracy: 70.0% | Unknown predictions: 0</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 3</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 10</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 11</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 12</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Neutral</div>
+                <pre>Sentiment: Neutral</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>DeepSeek-R1-Distill-Qwen-7B Base</h3>
+                <p>Accuracy: 38.0% | Unknown predictions: 19</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 2</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentioned that the project offers 3BHK and 4BHK units, which are pretty high-end and spacious. The customer responded by saying they're not sure yet and are still evaluating. 
+
+Hmm, the agent is clearly excited about the project, highlighting the number of bedrooms as a selling point. But the customer isn't making a decision just yet. They're considering it but haven't decided to buy. That usually means they're still in the exploration phase, maybe looking for more information or comparing with other options.
+
+Sent</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 3</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. Let me read through the entire message to understand the context and the emotions involved.
+
+The agent is trying to sell a real estate project called Restoria Estate. He mentions that they've already spoken about the project and the customer, who is the potential buyer, has seen some details but lacks the layout or brochure. The customer is concerned because without the layout, they can't finalize anything. The agent offers to share the exclusive layout during a short conference call and provides more details about the project.
+
+The customer then asks about the approximate cost for a</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>Alright, I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the entire exchange to understand the context and the emotions involved.
+
+The agent is Tina from L&T Realty, and she's trying to provide information about a residential property in Chennai. The customer is responding to her inquiries. The conversation starts with the agent asking about the project details, the customer's configuration preferences, and whether it's for investment or personal use. The customer is interested in both 3 BHK and 4 BHK options, and the agent provides details about the sizes and pricing.
+
+The customer mentions that the project is</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 6</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Positive</div>
+                <pre>Okay, so I need to figure out the sentiment of this conversation between the agent and the customer. The agent mentions that the project offers 3BHK and 4BHK units. Then the customer says, "Let me think about it and get back." 
+
+First, I'll break down what each part means. The agent is talking about the number of bedrooms in the units available. 3BHK and 4BHK are standard terms in real estate, meaning 3-Bedroom and 4-Bedroom units. The agent is providing information about the product, which is a positive sign because it's informative and</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 7</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Negative</div>
+                <pre>Okay, so I need to classify the sentiment of this conversation between the agent and the customer. Let me read through the conversation carefully.
+
+The agent is trying to sell a 3 BHK apartment in the Green Reserve project in Noida. The customer is interested in a 3 BHK, not much aware of the location, but the agent provides details about the project's location, size, pricing, and possession timeline. The customer seems to be considering both personal and investment use, and the agent offers to send details via WhatsApp. The conversation ends with both parties saying thank you and good day.
+
+I don't see any negative words</pre>
+            </div>
+            
+            </section>
+            
+            <section class="model-block">
+                <h3>DeepSeek-R1-Distill-Qwen-7B Fine-Tuned</h3>
+                <p>Accuracy: 0.0% | Unknown predictions: 48</p>
+                
+            <div class="sample">
+                <div><strong>Line:</strong> 1</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>ĊOkay,ĠsoĠIĠneedĠtoĠdetermineĠtheĠsentimentĠofĠthisĠcustomerĠinteraction.ĠTheĠconversationĠisĠbetweenĠaĠcustomerĠandĠanĠagentĠfromĠL&TĠRealty.ĠTheĠcustomerĠrespondsĠpositivelyĠbyĠsayingĠ"Soundsgood,Iwanttoproceedfurther."ĠI'mĠsupposedĠtoĠclassifyĠthisĠsentimentĠasĠPositive,ĠNeutral,ĠorĠNegative.ĊĊFirst,ĠI'llĠbreakĠdownĠtheĠconversation.ĠTheĠagentĠgreetsĠtheĠcustomerĠandĠmentionsĠthatĠit'sĠregardingĠanĠinquiry.ĠTheĠcustomerĠacknowledgesĠtheĠcallĠandĠstatesĠthatĠtheĠsoundĠisĠgoodĠandĠwantsĠtoĠproceedĠfurther.ĠTheĠcustomerĠdoesn'tĠexpressĠanyĠdissatisfactionĠorĠnegativeĠemotionĠhere.ĠInstead,ĠtheyĠconfirmĠinterestĠandĠwantĠtoĠcontinueĠtheĠconversation.ĊĊ</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 2</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Positive</div>
+                <pre>ĊOkay,ĠsoĠIĠneedĠtoĠdetermineĠtheĠsentimentĠofĠthisĠcustomerĠinteraction.ĠTheĠconversationĠisĠbetweenĠanĠagentĠandĠaĠcustomer.ĠTheĠagentĠisĠintroducingĠaĠprojectĠofferingĠ3BHKĠandĠ4BHKĠunits,ĠandĠtheĠcustomerĠrespondsĠbyĠsayingĠtheyĠareĠnotĠsureĠyetĠandĠareĠstillĠevaluating.ĠĊĊFirst,ĠIĠshouldĠunderstandĠwhatĠsentimentĠclassificationĠentails.ĠSentimentĠclassificationĠtypicallyĠcategorizesĠtheĠemotionalĠtoneĠofĠtheĠtextĠintoĠpositive,Ġnegative,ĠorĠneutral.ĠInĠthisĠcase,ĠtheĠoptionsĠareĠ'Sentiment:Positive',Ġ'Sentiment:Neutral',ĠorĠ'Sentiment:Negative'.ĠĊĊLookingĠatĠtheĠconversation,ĠtheĠagentĠisĠclearlyĠexplainingĠthe</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 3</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>ĊOkay,ĠsoĠIĠneedĠtoĠfigureĠoutĠtheĠsentimentĠofĠthisĠcustomerĠinteraction.ĠLetĠmeĠreadĠthroughĠtheĠconversationĠagain.ĠTheĠagentĠisĠtryingĠtoĠsellĠaĠproperty,ĠandĠtheĠcustomerĠisĠexpressingĠinterestĠbutĠalsoĠaskingĠforĠmoreĠdetails.ĠTheĠcustomerĠisĠcomparingĠwithĠanotherĠprojectĠandĠwantsĠtoĠknowĠtheĠexactĠpricingĠandĠpaymentĠplan.ĠTheĠagentĠprovidesĠsomeĠinformationĠbutĠtheĠcustomerĠstillĠseemsĠunsureĠandĠwantsĠtoĠconfirmĠeverythingĠbeforeĠdeciding.ĠĊĊIĠthinkĠtheĠsentimentĠhereĠisĠNeutralĠbecauseĠtheĠcustomerĠisĠactivelyĠengagingĠandĠaskingĠquestionsĠratherĠthanĠexpressingĠstrongĠpositiveĠorĠnegativeĠemotions.ĠTheĠconversationĠisĠstraightforwardĠandĠfactual,ĠwithoutĠanyĠobviousĠpositiveĠorĠnegativeĠslant.ĠTheĠagentĠis</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 5</div>
+                <div><strong>Expected:</strong> Positive</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>ĊOkay,ĠsoĠIĠneedĠtoĠclassifyĠtheĠsentimentĠofĠthisĠcustomerĠinteraction.ĠLetĠmeĠreadĠthroughĠtheĠconversationĠagainĠtoĠunderstandĠwhat'sĠgoingĠon.ĊĊTheĠagentĠisĠcallingĠfromĠL&TĠRealtyĠandĠtheĠcustomerĠisĠaĠpotentialĠbuyer.ĠTheĠconversationĠstartsĠwithĠtheĠagentĠgreetingĠandĠinformingĠtheĠcustomerĠthatĠtheĠprojectĠisĠnotĠlaunchedĠyetĠbutĠtheĠsiteĠisĠoperational.ĠTheĠcustomerĠasksĠaboutĠtheĠconfigurationĠtheyĠareĠlookingĠfor,ĠspecificallyĠ3BHKĠandĠ4BHKĠunits.ĠTheĠagentĠexplainsĠthatĠthereĠareĠtwoĠvariantsĠavailable:ĠaĠsmallerĠoneĠaroundĠ1350ĠtoĠ1450ĠsqftĠandĠaĠlargerĠoneĠbetweenĠ165</pre>
+            </div>
+            
+            <div class="sample">
+                <div><strong>Line:</strong> 6</div>
+                <div><strong>Expected:</strong> Neutral</div>
+                <div><strong>Predicted:</strong> Unknown</div>
+                <pre>ĊOkay,ĠsoĠIĠneedĠtoĠdetermineĠtheĠsentimentĠofĠtheĠcustomer'sĠresponseĠtoĠtheĠrealĠestateĠagent'sĠmessage.ĠTheĠconversationĠisĠbetweenĠanĠagentĠandĠaĠcustomer.ĠTheĠagentĠsentĠaĠmessageĠaboutĠtheĠprojectĠofferingĠ3BHKĠandĠ4BHKĠunits.ĠTheĠcustomer'sĠreplyĠis,Ġ"LetĠmeĠthinkĠaboutĠitĠandĠgetĠback."ĠĊĊFirst,ĠIĠshouldĠunderstandĠwhatĠsentimentĠclassificationĠmeans.ĠSentimentĠclassificationĠisĠaboutĠdeterminingĠwhetherĠtheĠsentimentĠexpressedĠinĠaĠpieceĠofĠtextĠisĠpositive,Ġnegative,ĠorĠneutral.ĠInĠthisĠcase,ĠtheĠtaskĠisĠtoĠclassifyĠtheĠsentimentĠofĠtheĠcustomer'sĠreply.ĊĊLookingĠatĠtheĠcustomer'sĠresponse:Ġ"</pre>
+            </div>
+            
+            </section>
+            
+    </div>
+
+    <div class="card">
+      <h2>Run Errors</h2>
+      <p class='error'><strong>Phi-4 Reasoning+ 4bit Base:</strong> RuntimeError('CUDA error: no kernel image is available for execution on the device\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n')</p><p class='error'><strong>Qwen2.5-14B-Instruct-AWQ Base:</strong> ImportError('Loading an AWQ quantized model requires gptqmodel. Please install it with `pip install gptqmodel`')</p><p class='error'><strong>Qwen2.5-14B Fine-Tuned Step-50:</strong> OSError("Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/home/syd/qwen25_14b_real_estate_lora_step50'. Use `repo_type` argument if needed.")</p><p class='error'><strong>Qwen3-30B-A3B Base:</strong> FileNotFoundError('No such file or directory: /home/syd/.cache/huggingface/hub/models--Qwen--Qwen3-30B-A3B/snapshots/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/model-00011-of-00016.safetensors')</p>
+    </div>
+  </div>
+</body>
+</html>
